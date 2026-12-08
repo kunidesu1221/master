@@ -109,8 +109,9 @@ Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs ar
 	本研究では、では、分野Aにおける手法Xの精度改善を行う。以下に本論文の構成を示す。第\ref{chap:introduction}章では、分野Aにおける手法の概観を紹介し、手法Xが広く用いられていることを示した。第\ref{chap:method}章では、本研究で用いる手法X、及びその改善手法であるX'について説明する。第\ref{chap:results}章では、本研究で提案した手法X'と、もととなった手法Xとの精度の比較を行う。第\ref{chap:summary}章では本研究で得られた知見を総括し、結論と今後の展望について述べる。
 \end{quotation}
 
+
 \chapter{サイドローブエネルギー最小のタイト窓} \label{chap:method}
-本章では，まず第2.1節で本論文で使う記号を定義する．その後第2.2節ではSTFTとISTFTの理論を説明し，第2.3節では既存の窓関数とその性質について説明する．～
+本章では，まず第2.1節で本論文で使う記号を定義する．その後第2.2節ではSTFTとISTFTの理論を説明し，第2.3節では既存の窓関数とその性質について説明する．第2.4節では標準タイト窓について述べ，第2.5節ではリーマン多様体上のニュートン法によるサイドローブエネルギー最小のタイト窓（TMSE窓）の設計法を説明する．さらに第2.6節では，設計されたTMSE窓が大域的最適解であるための十分条件を示し，第2.7節ではTMSE窓の対称性を利用した計算量削減手法について述べる．
 \section{数学的表記}
 $\mathbb R$，$\mathbb C$，$\mathbb N$をそれぞれ実数, 複素数, 自然数全体の集合とする. $\mathbbm i \in \mathbb C$は$\mathbbm i ^2 = -1$を満たす虚数単位とし，任意の$c \in \mathbb C$に対してその複素共役を$\bar c$で表す．ベクトルと行列をそれぞれボールド体の小文字と大文字で表し，ベクトル$\bm{x}:=(x[l])\in\mathbb C^{L}$の$\ell_2$ノルムを$\lVert\bm{x}\rVert_2:=\sqrt{\sum_{l}|x[l]|^2}$と定義する．ベクトルと行列の転置を$(\cdot)^{\mathrm{T}}$，複素共役転置を$(\cdot)^{\mathrm{H}}$で表し，床関数と天井関数をそれぞれ$\lfloor \cdot \rfloor$，$\lceil \cdot \rceil$で表す．$N$次の単位行列を$\bm{I}_{N}\in\{0,1\}^{N\times N}$で表し，すべての成分が0の行列を$\bm{O}_{M\times N}$で表す．$\mathbb R^N$に含まれる半径$r$の球面を$\mathcal S^{N-1}_{r}=\{\bm{x}\in\mathbb R^{N}\,|\,\lVert \bm{x}\rVert_{2}=r\}$と表し，関数のオーダーを$\mathcal O(\cdot)$で表す．
 \section{短時間フーリエ変換・逆短時間フーリエ変換}
@@ -128,10 +129,12 @@ STFTは有限次元の線形変換であるため，行列演算によって表�
 $M \times N$行列$\bm X$の第$n$列を
 \begin{equation}
     \bm{y}_n = (X[0,n],X[1,n],\cdots,X[M-1,n])^{\mathrm T} \in \mathbb{C}^M
+    \label{eq:yn}
 \end{equation}
 とし，これらを縦に$N$個連結した
 \begin{equation}
     \bm{y} = (\bm{y}_0^{\mathrm T},\bm{y}_1^{\mathrm T},\cdots,\bm{y}_{N-1}^{\mathrm T})^{\mathrm T} \in \mathbb{C}^{MN}
+    \label{eq:yvec}
 \end{equation}
 によって複素スペクトログラム$\bm{X}$をベクトル表現する．
 STFTの演算は，行列 \(\bm{G}_w\in\mathbb{C}^{MN\times L}\) を用いて
@@ -156,16 +159,17 @@ ISTFTではSTFTで用いた窓関数$\bm w$に対して適切な窓関数$\bm{\g
     \label{istft}
 \end{equation}
 と計算する．
-ISTFTは，式(2,2)，(2.3)と同様の表現を用いて
+ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
 \begin{equation} \label{matistft}
     \bm{x} = \bm{G_{\gamma}}^{\mathrm{H}} \bm{y}
 \end{equation}
 のように表現できる．ISTFTによって元の時間信号が完全に復元できる，つまり
 \begin{equation}
     \bm x = \bm {G_{\gamma}}^{\mathrm H}\bm{G_w} \bm x
+    \label{eq:dual_condition}
 \end{equation}
 が成り立つとき，$\bm \gamma$を$\bm w$の双対窓と呼ぶ．
-$a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため式(2.6)を満たす$\bm \gamma$は無数に存在する\cite{inverse2}．
+$a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため式\eqref{eq:dual_condition}を満たす$\bm \gamma$は無数に存在する\cite{inverse2}．
 そのため双対窓$\bm \gamma$は何らかの基準に応じて一意に設計していくことになる．通常は，信号処理などの結果として与えられたスペクトログラム$\bm y \in \mathbb C^{MN}$がSTFTの値域から外れている，つまり
 \begin{equation}
     \forall \bm x \in \mathbb C^L \quad \bm{G_w}\bm x \neq \bm y
@@ -173,20 +177,21 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
 である場合も考慮して，スペクトログラム領域で二乗誤差を最小にする時間信号$\bm{x}^{*}$
 \begin{equation}
     \bm{x}^{*} = \arg \min_{\bm{x}} \lVert \bm{G_w x} - \bm{y} \rVert ^2 _2 =\bm{G_{\gamma^{*}}}^{\mathrm{H}} \bm{y}
+    \label{eq:ls_problem}
 \end{equation}
 をISTFTによって与える双対窓$\bm \gamma^*$を用いることが多い．
-このときの双対窓は$\bm w$に対する標準双対窓と呼ばれる．式(2.8)の解ではコスト関数の勾配が$\bm 0$となる．
+このときの双対窓は$\bm w$に対する標準双対窓と呼ばれる．式\eqref{eq:ls_problem}の解ではコスト関数の勾配が$\bm 0$となる．
 勾配は具体的に
 \begin{align*}
     \nabla (\lVert \bm{G_w x} - \bm{y} \rVert ^2 _2) &= \nabla (\bm x ^{\mathrm H} \bm{G_w}^{\mathrm H} \bm{G_w x} - \bm x ^{\mathrm H} \bm{G_w}^{\mathrm H} \bm y - \bm y ^{\mathrm H} \bm{G_w x} + \bm y ^{\mathrm H} \bm y) \\
     &= 2 \bm{G_w}^{\mathrm H} \bm{G_w x} -2 \bm{G_w}^{\mathrm H} \bm y \\
     &= 2(\bm{G_w}^{\mathrm H} \bm{G_w x} - \bm{G_w}^{\mathrm H} \bm y)
 \end{align*}
-と計算できるため，式(2.8)の最小二乗解$\bm{x}^{*}$は$\bm{G_w}^{\mathrm H} \bm{G_w x}^{*} - \bm{G_w}^{\mathrm H} \bm y = \bm 0$を満たす．窓関数$\bm w$が$w[k] \neq 0$ $(K=0,1,\ldots,K-1)$を満たすとき，$\bm{G_w}^{\mathrm H} \bm{G_w}$の逆行列が常に存在するため，$\bm{x}^{*}$は
+と計算できるため，式\eqref{eq:ls_problem}の最小二乗解$\bm{x}^{*}$は$\bm{G_w}^{\mathrm H} \bm{G_w x}^{*} - \bm{G_w}^{\mathrm H} \bm y = \bm 0$を満たす．窓関数$\bm w$が$w[k] \neq 0$ $(K=0,1,\ldots,K-1)$を満たすとき，$\bm{G_w}^{\mathrm H} \bm{G_w}$の逆行列が常に存在するため，$\bm{x}^{*}$は
 \begin{equation} \label{canokai}
         \bm{x}^* = (\bm{G_w}^{\mathrm{H}} \bm{G_w})^{-1} \bm{G_w}^{\mathrm{H}} \bm{y} 
 \end{equation}
-と求まる．式(2.8)と式(2.9)を比べると，$\bm{G_{\gamma^*}}^{\mathrm{H}}$は$\bm{G_w}$の擬似逆行列であることが分かる．標準双対窓$\bm \gamma^{*}$は具体的に$\bm w$から
+と求まる．式\eqref{eq:ls_problem}と式\eqref{canokai}を比べると，$\bm{G_{\gamma^*}}^{\mathrm{H}}$は$\bm{G_w}$の擬似逆行列であることが分かる．標準双対窓$\bm \gamma^{*}$は具体的に$\bm w$から
 \begin{equation}
     \gamma^* [l] \coloneq w[l] \left( M \sum _{n=-\lfloor \frac{l}{a} \rfloor} ^{\lfloor \frac{K-1-l}{a} \rfloor} |w[l+an]|^2 \right)^{-1} \label{canonical_dual}
 \end{equation}
@@ -239,11 +244,11 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \begin{equation}
         \mathop{\mathrm{maximize}}_{\bm{w}\,\in\,\mathbb R^{K}\setminus\{\bm{0}\}}\,\frac{\int_{-p /2}^{p /2}|\widehat{w}(f)|^2\,\mathrm{d}f}{\int_{-1/2}^{1/2}|\widehat{w}(f)|^2\,\mathrm{d}f}\label{scp}
     \end{equation}
-    を考える．式(2.14)の分母は周波数応答の全エネルギーであり，分子はユーザが指定した幅$p$で定義されるメインローブのエネルギーである．サイドローブのエネルギーは
+    を考える．式\eqref{scp}の分母は周波数応答の全エネルギーであり，分子はユーザが指定した幅$p$で定義されるメインローブのエネルギーである．サイドローブのエネルギーは
     \begin{equation}
         \int_{-1/2}^{1/2}|\widehat{w}(f)|^2\,\mathrm{d}f -\int_{-p /2}^{p /2}|\widehat{w}(f)|^2\,\mathrm{d}f
     \end{equation}
-    であることから，式(2.14)のメインローブエネルギーの最大化は，サイドローブエネルギーの最小化と等価である．
+    であることから，式\eqref{scp}のメインローブエネルギーの最大化は，サイドローブエネルギーの最小化と等価である．
     式(\ref{scp})の分子を計算していくと
         \begin{align}
             \int_{-p /2}^{p /2}|\widehat{w}(f)|^2\,\mathrm{d}f&=\sum_{l=0}^{K-1}\sum_{l'=0}^{K-1}w[l]w[l']\int_{-p /2}^{p /2}\mathrm{e}^{-2\pi \mathbbm{i} f(l-l')}\,\mathrm{d}f\nonumber\\
@@ -266,7 +271,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \end{equation}
     と表せる．これはレイリー商最大化問題であり，最適解は行列$\bm{Q}_{p}$の最大固有値に属する固有ベクトル$\bm w_{\mathcal S ,p}$となる．この$\bm w_{\mathcal S ,p}$がSlepian窓である．$\bm{Q}_{p}$は実対称テプリッツ行列であり，Slepian窓$\bm w_{\mathcal S ,p}$は
     $w_{\mathcal S,p}[l]=w_{\mathcal S,p}[K-1-l]>0$ ($l=0,1,\ldots,\lfloor\frac{L}{2}\rfloor$)のように対称性と正値性を満たすことが知られている．
-    また，式(2.18)のレイリー商最大化問題は$\bm{w}^{\mathrm{T}}\bm{w}=\lVert\bm{w}\rVert_{2}^{2}=1$という仮定の下で考えれば十分であり，この仮定の下で最適化問題はより簡潔に
+    また，式\eqref{scp2}のレイリー商最大化問題は$\bm{w}^{\mathrm{T}}\bm{w}=\lVert\bm{w}\rVert_{2}^{2}=1$という仮定の下で考えれば十分であり，この仮定の下で最適化問題はより簡潔に
     \begin{equation}
         \mathop{\mathrm{maximize}}_{\bm{w}\,\in\, \mathcal S_{1}^{K-1}}\,\bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}\label{scp_sphere}
     \end{equation}
@@ -278,6 +283,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     STFTの際にタイト窓を用いると，周波数成分をノイズに頑健な状態で解析でき，かつ，ISTFTの際に不自然なノイズやアーチファクトを生じさせないことが知られている\cite{tight,robust1,robust2}．タイト窓とは，標準双対窓がSTFTの窓関数の定数倍になる，つまり，ある$\lambda>0$に対して
     \begin{equation}
         \gamma^* [l] = w[l] \left( M \sum _{n=-\lfloor \frac{l}{a} \rfloor} ^{\lfloor \frac{K-1-l}{a} \rfloor} |w[l+an]|^2 \right)^{-1} = \lambda  w[l]
+        \label{eq:tight_def}
     \end{equation}
     が成り立つような窓関数$\bm w$のことである．
     %したがって，何らかの尺度で最適なタイト窓を設計することができれば，スペクトログラム領域での信号処理全般に渡る性能向上をもたらすことが期待される．任意の窓関数に対して二乗誤差の意味で最も近いタイト窓を設計するには，タイト窓の集合への距離射影を計算すればよい．タイト窓の集合は，窓長とシフト量によって定義される非凸な集合ではあるが，距離射影は容易に計算できることが知られている．距離射影によって得られたタイト窓は標準タイト窓と呼ばれる．これを利用すると，以下の2ステップのタイト窓設計手法が考えられる．まず第1ステップでは，タイト性を考慮しない状態で何らかの尺度で最適な窓関数を設計する．第2ステップでは，第1ステップで得られた窓関数の標準タイト窓を計算する．このアプローチは分かりやすいが，タイト窓の集合の中で与えられた尺度で最適な窓関数を設計しているわけではない．特に，第1ステップで得られた窓関数がタイト窓の集合からかけ離れているとき，距離射影によって窓関数の形状が大きく変更され，第1ステップのときに有していた窓関数の性質も大きく損なわれてしまう．したがって窓長$K$とシフト量$a$に対して目的に応じた最適なタイト窓を設計することができれば，スペクトログラム領域における信号処理全般に性能向上をもたらすことが期待される．
@@ -287,28 +293,28 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \end{equation}\label{make_tight}
     が知られている．$\bm{w}_\text{t}$は$\bm w$に対する標準タイト窓と呼ばれる．
 
-    窓関数$\bm w$がタイト窓であるための条件は，式(2.20)の真ん中と右辺を比べることで，
+    窓関数$\bm w$がタイト窓であるための条件は，式\eqref{eq:tight_def}の真ん中と右辺を比べることで，
     \begin{equation}
         M\sum_{n=0}^{J_l - 1}|w[l+an]|^2 = \lambda\quad\mbox{(}l=0,1,\ldots,a-1\mbox{)}\label{condition_tight}
     \end{equation}
     であることが分かる．ここで，$J_l:=\lfloor \frac{K+a-1-l}{a}\rfloor$である．
-    式(2.22)では$l$の範囲が$K-1$までではなく$a-1$までに変更されている．これは，$\sum_{n=-\lfloor l/a \rfloor}^{\lfloor (K-1-l)/a\rfloor}|w[l+an]|^2$の値が$l$に関して周期$a$の周期性を持つことを利用したためである．さらに，式(2.22)のタイト性条件を満たす窓関数の集合を
+    式\eqref{condition_tight}では$l$の範囲が$K-1$までではなく$a-1$までに変更されている．これは，$\sum_{n=-\lfloor l/a \rfloor}^{\lfloor (K-1-l)/a\rfloor}|w[l+an]|^2$の値が$l$に関して周期$a$の周期性を持つことを利用したためである．さらに，式\eqref{condition_tight}のタイト性条件を満たす窓関数の集合を
     %表されるタイト窓の集合がリーマン多様体であることを用いた最適化によってサイドローブエネルギー最小のタイト窓を設計している．
     \begin{align}
-        \mathcal M_{\lambda}:=\left\{\bm{w}\in\mathbb R^{K}\ \Biggl|\ \sum_{n=0}^{J_l-1}|w[l+an]|^2=\frac{\lambda}{M} \quad\mbox{(}l=0,1,\ldots,a-1\mbox{)}\right\}
+        \mathcal M_{\lambda}:=\left\{\bm{w}\in\mathbb R^{K}\ \Biggl|\ \sum_{n=0}^{J_l-1}|w[l+an]|^2=\frac{\lambda}{M} \quad\mbox{(}l=0,1,\ldots,a-1\mbox{)}\right\} \label{eq:tight_set}
 %       \bigl\{(\bm{w}^{\mathrm T}_{0},\bm{w}^{\mathrm T}_{1},\ldots,\bm{w}^{\mathrm T}_{a-1})^{\mathrm T}\in\mathbb R^{K}\,\bigl|\,\forall l\ \bm{w}_{l}\in \mathcal S^{J-1}_{1/\sqrt{a}}\bigr\}
     \end{align}
-    で表すと，式(2.21)の標準タイト窓の計算は単に集合$\mathcal M_{\lambda}$への距離射影
+    で表すと，式\eqref{make_tight}の標準タイト窓の計算は単に集合$\mathcal M_{\lambda}$への距離射影
     \begin{equation}
         \bm{w}_\text{t} = P _{\mathcal M_{\lambda}}(\bm w) := \arg \min_{\bm{w}' \in \mathcal M_{\lambda}} \lVert \bm{w} - \bm{w}' \rVert ^2 _2
     \end{equation}
-    を適用しているに過ぎない．式(2.23)のタイト窓の集合$\mathcal M_{\lambda}$は，非凸な集合ではあるものの，球面$\mathcal S_r ^{K-1}$と同様に距離射影が簡単に計算可能である．
+    を適用しているに過ぎない．式\eqref{eq:tight_set}のタイト窓の集合$\mathcal M_{\lambda}$は，非凸な集合ではあるものの，球面$\mathcal S_r ^{K-1}$と同様に距離射影が簡単に計算可能である．
 
     標準タイト窓を利用することで，以下の2ステップのタイト窓設計手法が考えられる．まず第1ステップでは，タイト性を考慮しない状態で何らかの尺度で最適な窓関数を設計する．具体例としては，第2.3.2節で紹介したSlepian窓や，凸関数で評価できる何らかの尺度での最適な窓関数\cite{inverse3}などが挙げられる．第2ステップでは，第1ステップで得られた窓関数の標準タイト窓を計算する．これにより，第1ステップの窓関数に二乗誤差の意味で最も近いタイト窓が得られる．このアプローチは分かりやすいが，タイト窓の集合の中で与えられた尺度で最適な窓関数を設計しているわけではない．特に，第1ステップで得られた窓関数がタイト窓の集合$\mathcal M_{\lambda}$からかけ離れているとき，距離射影$P _{\mathcal M_{\lambda}}$によって窓関数の形状が大きく変更され，第1ステップのときに有していた窓関数の性質も大きく損なわれてしまう．
 
 \section{サイドローブエネルギー最小のタイト窓}
-    上記のような2ステップの設計手法では，最後の距離射影$P _{\mathcal M_{\lambda}}$の計算時に窓関数の性質が大きく変更してしまう恐れがあった．これを防ぐためには，最初からタイト性条件を課した状態で，何らかの尺度において最適な窓関数を求める必要がある．文献\cite{tms}では式(2.19)のスペクトル集中問題をタイト性条件下で解くことを提案している．この節では，表記の添え字を簡単にするために,
-    $K/a =: J = J_0 = J_1 = \cdots = J_{a-1} \in \mathbb N $のように窓長$K$がシフト量$a$で割り切れるとする．ただし，割り切れない場合に対しても各数式を容易に一般化できる．まず，窓関数$\bm w$の$a$個の長さ$J$の部分ベクトルを$\bm{w}_l \coloneq (w[l],w[l+a], \cdots,w[l+a(J-1)])^{\mathrm{T}} \in \mathbb{R}^J (l=0,1,\cdots,a-1)$と定義する．この部分ベクトルを用いると，式(2.22)のタイト性条件は
+    上記のような2ステップの設計手法では，最後の距離射影$P _{\mathcal M_{\lambda}}$の計算時に窓関数の性質が大きく変更してしまう恐れがあった．これを防ぐためには，最初からタイト性条件を課した状態で，何らかの尺度において最適な窓関数を求める必要がある．文献\cite{tms}では式\eqref{scp_sphere}のスペクトル集中問題をタイト性条件下で解くことを提案している．この節では，表記の添え字を簡単にするために,
+    $K/a =: J = J_0 = J_1 = \cdots = J_{a-1} \in \mathbb N $のように窓長$K$がシフト量$a$で割り切れるとする．ただし，割り切れない場合に対しても各数式を容易に一般化できる．まず，窓関数$\bm w$の$a$個の長さ$J$の部分ベクトルを$\bm{w}_l \coloneq (w[l],w[l+a], \cdots,w[l+a(J-1)])^{\mathrm{T}} \in \mathbb{R}^J (l=0,1,\cdots,a-1)$と定義する．この部分ベクトルを用いると，式\eqref{condition_tight}のタイト性条件は
     \[
     \sum_{n=0}^{J-1}|w[l+an]|^2=\lVert \bm{w}_{l}\rVert_{2}^{2}=\frac{\lambda}{M}\quad\mbox{(}l=0,1,\ldots,a-1\mbox{)}
     \]
@@ -316,11 +322,11 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \begin{equation}\label{condition_tight2}
         \lVert \bm{w}_l \rVert ^2 _2 = \frac{1}{a} \quad\mbox{(}l=0,1,\ldots,a-1\mbox{)}
     \end{equation}
-    と表せる．文献\cite{tms}では，式(2.19)に式\eqref{condition_tight2}のタイト性条件を付与した以下の最適化問題
+    と表せる．文献\cite{tms}では，式\eqref{scp_sphere}に式\eqref{condition_tight2}のタイト性条件を付与した以下の最適化問題
     \begin{equation}
         \mathop{\mathrm{maximize}}_{\bm{w}\,\in\, \mathcal S_{1}^{K-1}}\,\bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}\quad\mbox{subject to }\forall l\  \lVert \bm{w}_{l}\rVert_{2}^{2}=\frac{1}{a}\label{proposed_problem}
     \end{equation}
-    をタイト性条件下でのスペクトル集中問題とした．これは文献\cite{research_tight}で現れる最適化問題を任意の窓長$K$とシフト量$a$に対して一般化したものである．文献\cite{tms}では式(2.26)の最適化問題をリーマン多様体上の最適化問題\cite{riemannian_opt}に帰着させて，リーマン多様体上のニュートン法\cite{riemannian_newton}を用いて解を計算した．次節で，リーマン多様体上のニュートン法を説明する．
+    をタイト性条件下でのスペクトル集中問題とした．これは文献\cite{research_tight}で現れる最適化問題を任意の窓長$K$とシフト量$a$に対して一般化したものである．文献\cite{tms}では式\eqref{proposed_problem}の最適化問題をリーマン多様体上の最適化問題\cite{riemannian_opt}に帰着させて，リーマン多様体上のニュートン法\cite{zhang2010}を用いて解を計算した．次節で，リーマン多様体上のニュートン法を説明する．
 
 \subsection{リーマン多様体上のニュートン法}
     ユークリッド空間に埋め込まれたリーマン多様体を$\mathcal M$ ($\subset \mathbb R^{N}$)とし，$\mathcal M$上のベクトル$\bm{x} \in \mathcal M$における接空間を$T_{\bm x} \mathcal M$ ($\subset \mathbb R^{N}$)で表す．
@@ -360,10 +366,10 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     を$(\bm{x}^{(i)})_{i\in \mathbb N}$が収束するまで繰り返す．初期値$\bm{x}^{(0)}\in\mathcal M$が停留点$\bm x ^* \in \mathcal M$に十分近ければ，式(\ref{Newton})で作られる点列$(\bm{x}^{(i)})_{i\in \mathbb N}$は少なくとも2次収束の速さで，ある停留点に収束する．
 
 
-\subsection{リーマン多様体上のニュートン法によるT-MS窓の設計}
+\subsection{リーマン多様体上のニュートン法によるTMSE窓の設計}
     リーマン多様体上のニュートン法を適用するために，式(\ref{proposed_problem})の最適化問題を書き換える．
     まず表記を簡単にするため，$\bm w$の成分を並べ替えて$\widetilde{\bm{w}}:=(\bm{w}^{\mathrm T}_{0},\bm{w}^{\mathrm T}_{1},\ldots,\bm{w}^{\mathrm T}_{a-1})^{\mathrm T}\in\mathbb R^{K}$とする．それに合わせて行列$\bm{Q}_{p}$の成分を$\bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}=\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}$を満たすように並べ替えたものを$\widetilde{\bm{Q}}_{p}\in\mathbb R^{K\times K}$とする．
-    さらに制約条件$\lVert \bm{w}_{l}\rVert_{2}^{2}=1/a$ ($\Leftrightarrow\lVert \bm{w}_{l}\rVert_{2}=1/\sqrt{a}$)より，$\bm{w}_{l}$が$\bm{w}_{l}\in \mathcal S^{J-1}_{1/\sqrt{a}}$($l = 0,1,\cdots,a-1$)を満たすことから，式(2.23)のタイト窓の集合(を$\lambda = M/a$として$\bm w$の各成分を並べ替えて$\widetilde{\bm w}$にしたもの)は
+    さらに制約条件$\lVert \bm{w}_{l}\rVert_{2}^{2}=1/a$ ($\Leftrightarrow\lVert \bm{w}_{l}\rVert_{2}=1/\sqrt{a}$)より，$\bm{w}_{l}$が$\bm{w}_{l}\in \mathcal S^{J-1}_{1/\sqrt{a}}$($l = 0,1,\cdots,a-1$)を満たすことから，式\eqref{eq:tight_set}のタイト窓の集合(を$\lambda = M/a$として$\bm w$の各成分を並べ替えて$\widetilde{\bm w}$にしたもの)は
     \begin{align}
         \mathcal M:={}&\bigl\{(\bm{w}^{\mathrm T}_{0},\bm{w}^{\mathrm T}_{1},\ldots,\bm{w}^{\mathrm T}_{a-1})^{\mathrm T}\in\mathbb R^{K}\,\bigl|\,\forall l\ \bm{w}_{l}\in \mathcal S^{J-1}_{1/\sqrt{a}}\bigr\}\nonumber\\
         ={}&\mathcal S^{J-1}_{1/\sqrt{a}}\times \mathcal S^{J-1}_{1/\sqrt{a}}\times\cdots\times \mathcal S^{J-1}_{1/\sqrt{a}}=\bigl(\mathcal S^{J-1}_{1/\sqrt{a}}\bigr)^{a}\label{oblique}
@@ -372,7 +378,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \begin{equation}
         \mathop{\mathrm{minimize}}_{\widetilde{\bm{w}}\,\in\,\mathcal M}\,-\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}} \label{scp_manifold}
     \end{equation}
-    に帰着できる．ただし，式(2.27)の最小化問題の形式に合わせて，式(2.26)の最大化問題を式(2.33)では最小化問題で表している．また，勾配計算が簡潔になるようにコスト関数に$1/2$を乗じている．
+    に帰着できる．ただし，式\eqref{opt_on_M}の最小化問題の形式に合わせて，式\eqref{proposed_problem}の最大化問題を式\eqref{scp_manifold}では最小化問題で表している．また，勾配計算が簡潔になるようにコスト関数に$1/2$を乗じている．
     
     コスト関数である$h(\widetilde{\bm{w}}) = -\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}$はユークリッド空間において2回連続微分可能であり，式(\ref{Newton})のリーマン多様体上のニュートン法を適用することができる. 
     式(\ref{oblique})で示したように$\mathcal M$は球面の直積集合であるため，$\mathcal M$の接空間$T_{\widetilde{\bm{w}}}\mathcal M$も球面$\mathcal S^{J-1}_{1/\sqrt{a}}$の接空間$T_{\bm{w}_l}\mathcal S^{J-1}_{1/\sqrt{a}}$の直積集合
@@ -383,7 +389,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \begin{equation}
         \bm{P}_{\bm{w}_l}=\bm{I}_{J}-a\bm{w}_{l}\bm{w}^{\mathrm T}_{l}\label{tangent_sphere}
     \end{equation}
-    のように表される行列となる．式(\ref{tangent_oblique})と式(2.35)より，$\mathcal M$の接空間
+    のように表される行列となる．式(\ref{tangent_oblique})と式\eqref{tangent_sphere}より，$\mathcal M$の接空間
     $T_{\widetilde{\bm{w}}}\mathcal M$への直交射影$\bm{P}_{\widetilde{\bm{w}}}:\mathbb R^{K}\to T_{\widetilde{\bm{w}}}\mathcal M$はブロック対角行列
     \begin{align}
         \bm{P}_{\widetilde{\bm{w}}}&=\bm{I}_K-a\,\mathrm{blkdiag}\bigl(\bm{w}_{0}\bm{w}^{\mathrm T}_{0},\bm{w}_{1}\bm{w}^{\mathrm T}_{1},\ldots,\bm{w}_{a-1}\bm{w}^{\mathrm T}_{a-1}\bigr)\nonumber\\
@@ -423,101 +429,190 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \begin{equation}
         \bm{w}^{(i+1)}_{l}=P_{\mathcal S^{J-1}_{1/\sqrt{a}}}\bigl(\bm{w}^{(i)}_{l}+ \bm{v}^{(i)}_{l}\bigr)=\frac{\bm{w}^{(i)}_{l}+\bm{v}^{(i)}_{l}}{\sqrt{a}\,\bigl\lVert \bm{w}^{(i)}_{l}+\bm{v}^{(i)}_{l}\bigr\rVert_{2}}\label{pro_update}
     \end{equation}
-    となる．ここで，$\bm{v}^{(i)}=(\bm{v}^{(i)\mathrm{T}}_{0},\bm{v}^{(i)\mathrm{T}}_{1},\ldots,\bm{v}^{(i)\mathrm{T}}_{a-1})^{\mathrm{T}}\in T_{\widetilde{\bm{w}}^{(i)}}\mathcal M$は，式(2.39)によって計算された停留点のベクトルである．リーマン勾配$\bm{g}_{\widetilde{\bm{w}}^{(i)}}$の$\ell_2$ノルムの値が一定値以下となったときに収束条件を満たしたと判定し，更新を終了してT-MS窓$\bm w_{\mathcal M,p}$の設計が完了する．
+    となる．ここで，$\bm{v}^{(i)}=(\bm{v}^{(i)\mathrm{T}}_{0},\bm{v}^{(i)\mathrm{T}}_{1},\ldots,\bm{v}^{(i)\mathrm{T}}_{a-1})^{\mathrm{T}}\in T_{\widetilde{\bm{w}}^{(i)}}\mathcal M$は，式\eqref{solve}によって計算された停留点のベクトルである．リーマン勾配$\bm{g}_{\widetilde{\bm{w}}^{(i)}}$の$\ell_2$ノルムの値が一定値以下となったときに収束条件を満たしたと判定し，更新を終了してTMSE窓$\bm w_{\mathcal M,p}$の設計が完了する．
 
     2次収束での設計を行うためには，停留点$\widetilde{\bm w}^* \in \mathcal M$に十分近い初期値$\widetilde{\bm w}^{(0)} \in \mathcal M$を選択することが必要となる．
-    文献\cite{tms}では，上記のアルゴリズムの初期値$\widetilde{\bm w}^{(0)} \in \mathcal M$として2つの候補を提案している．1つはSlepian窓$\widetilde{\bm{w}}_{\mathcal S,p}$の標準タイト窓$P_{\mathcal M}(\widetilde{\bm{w}}_{\mathcal S,p})$である．Slepian窓$\bm{w}_{\mathcal S,p}$は式\eqref{scp_sphere}の最適解であるため，$P_{\mathcal M}(\widetilde{\bm{w}}_{\mathcal S,p})\approx\widetilde{\bm{w}}_{\mathcal S,p}$となるならば，式(2.33)の解は$\widetilde{\bm w}^{(0)}=P_{\mathcal M}(\widetilde{\bm{w}}_{\mathcal S,p})$の近傍に存在することが予想される．
-    もう1つは異なるメインローブ幅$p'$で設計したT-MS窓$\widetilde{\bm w}_{\mathcal M,p'}$である．
-    式(2.33)の解は$p$の値とともに連続的に変化すると考えられるので，$p' \approx p$ならばメインローブ幅$p$に対する解はメインローブ幅$p'$に対する解$\widetilde{\bm w}^{(0)}=\widetilde{\bm w}_{\mathcal M,p'}$の近傍に存在すると予想される．
+    文献\cite{tms}では，上記のアルゴリズムの初期値$\widetilde{\bm w}^{(0)} \in \mathcal M$として2つの候補を提案している．1つはSlepian窓$\widetilde{\bm{w}}_{\mathcal S,p}$の標準タイト窓$P_{\mathcal M}(\widetilde{\bm{w}}_{\mathcal S,p})$である．Slepian窓$\bm{w}_{\mathcal S,p}$は式\eqref{scp_sphere}の最適解であるため，$P_{\mathcal M}(\widetilde{\bm{w}}_{\mathcal S,p})\approx\widetilde{\bm{w}}_{\mathcal S,p}$となるならば，式\eqref{scp_manifold}の解は$\widetilde{\bm w}^{(0)}=P_{\mathcal M}(\widetilde{\bm{w}}_{\mathcal S,p})$の近傍に存在することが予想される．
+    もう1つは異なるメインローブ幅$p'$で設計したTMSE窓$\widetilde{\bm w}_{\mathcal M,p'}$である．
+    式\eqref{scp_manifold}の解は$p$の値とともに連続的に変化すると考えられるので，$p' \approx p$ならばメインローブ幅$p$に対する解はメインローブ幅$p'$に対する解$\widetilde{\bm w}^{(0)}=\widetilde{\bm w}_{\mathcal M,p'}$の近傍に存在すると予想される．
 
-\subsection{TMSE窓の設計における数値不安定性}
+\section{TMSE窓の大域的最適性に対する十分条件}
+\label{sec:global_optimality}
 
+リーマン多様体上のニュートン法によって得られるTMSE窓は，最適化問題\eqref{proposed_problem}の停留点であることは保証されているが，大域的最適性は保証されていない\cite{tms}．本節では，文献\cite{jeyakumar2007}と同様の議論により，設計されたTMSE窓が大域的最適解であるための十分条件を導出する\cite{takahashi2025}．
 
+まず，式\eqref{proposed_problem}の最適化問題のコスト関数と制約が二次関数であることを明確にするため，コスト関数に$1/2$を乗じ，最大化を最小化に書き換えて，次のように表す．
+\begin{equation}
+    \mathop{\mathrm{minimize}}_{\widetilde{\bm{w}}\,\in\,\mathbb R^{K}}\,-\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}\quad\mbox{subject to }\forall l\ \frac{1}{2}\lVert \bm{w}_{l}\rVert_{2}^{2}=\frac{1}{2a}
+    \label{eq:global_qcqp}
+\end{equation}
+コスト関数は二次形式であり，タイト性条件も各部分ベクトル$\bm{w}_{l}$に対する二次の等式制約となるため，式\eqref{eq:global_qcqp}の問題は非凸な二次制約付き二次計画問題（Quadratically Constrained Quadratic Program: QCQP）と見なせる．式\eqref{eq:global_qcqp}の等式制約を不等式制約に置き換えたQCQP
+\begin{equation}
+    \mathop{\mathrm{minimize}}_{\widetilde{\bm{w}}\,\in\,\mathbb R^{K}}\,-\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}\quad\mbox{subject to }\forall l\ \frac{1}{2}\lVert \bm{w}_{l}\rVert_{2}^{2}\leq\frac{1}{2a}
+    \label{eq:global_qcqp_ineq}
+\end{equation}
+を考える．コスト関数を$h(\widetilde{\bm{w}}):=-\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}$と表すと，不等式制約は等式が成り立つ場合も含むため，式\eqref{eq:global_qcqp_ineq}の問題の最適値は，式\eqref{eq:global_qcqp}の問題の最適値と同等か，それよりも小さくなる．式\eqref{eq:global_qcqp_ineq}の問題の不等式制約を$g_{l}(\widetilde{\bm{w}}):=\frac{1}{2}\lVert\bm{w}_{l}\rVert_{2}^{2}-\frac{1}{2a}\leq0$（$l=0,1,\ldots,a-1$）のように表すと，$g_{l}(\widetilde{\bm{w}})$の勾配は$\nabla g_{l}(\widetilde{\bm{w}})=(\bm{0}^{\mathrm T},\ldots,\bm{0}^{\mathrm T},\bm{w}_{l}^{\mathrm T},\bm{0}^{\mathrm T},\ldots,\bm{0}^{\mathrm T})^{\mathrm T}\in\mathbb R^{K}$であることから，任意の$\widetilde{\bm{w}}\neq\bm{0}$で$\{\nabla g_{l}(\widetilde{\bm{w}})\}_{l=0}^{a-1}$が線形独立となる．したがって，式\eqref{eq:global_qcqp_ineq}のQCQPの局所解で線形独立制約想定（Linear Independence Constraint Qualification: LICQ）が成立するので，カルーシュ・クーン・タッカー（Karush--Kuhn--Tucker: KKT）条件が局所解$\widetilde{\bm{w}}^{*}$に対する必要条件となる\cite{zheng2012}．KKT条件は以下である．
+\begin{equation}
+    \exists\lambda_{l}\geq0\ \mbox{s.t.}\ 
+    \begin{cases}
+        \nabla h(\widetilde{\bm{w}}^{*})+\sum_{l=0}^{a-1}\lambda_{l}\nabla g_{l}(\widetilde{\bm{w}}^{*})=\bm{0}\\
+        \forall l\ g_{l}(\widetilde{\bm{w}}^{*})\leq0\ \mbox{and}\ \lambda_{l}g_{l}(\widetilde{\bm{w}}^{*})=0
+    \end{cases}
+    \label{eq:global_kkt}
+\end{equation}
+式\eqref{eq:global_kkt}と$\widetilde{\bm{Q}}_{p}$の正定値性から以下の補題が証明できる．
 
-\chapter{打ち切り特異値分解を用いたTMSE窓設計の数値安定化} \label{chap:results}
-前章では，TMSE窓をリーマン多様体上のニュートン法により設計する手法について述べた．しかし，メインローブ幅を大きくすると，反復計算の過程でリーマンヘシアンの条件数が増大し，数値的にランク落ちした状態に陥りやすいことが実験的に知られている．式()の逆行列計算が不安定になることで，探索方向の計算が数値的に不安定となり，サイドローブエネルギーの大きく不自然な形を持つ窓関数が設計されてしまう[][]．本章では，まず第3.1節で悪条件な行列を含む線形最小二乗問題に対する正則化手法の一つである打ち切り特異値分解について述べ，その後第3.2節では打ち切り特異値分解を条件数が大きい場合にリーマン多様体上のニュートン法に適用することで，メインローブ幅が大きい場合にもTMSE窓を安定的に設計する手法を提案する．
-\section{打ち切り特異値分解}
-実数値行列$\bm{A}\in \mathbb{R}^{m\times n} \ (m\geq n)$に対する制約のない優決定な線形最小二乗問題
-\begin{equation}
-  \underset{\bm{x}\in\mathbb{R}^{n}}{\operatorname{minimize}}\quad
-  \|\bm{A}\bm{x}-\bm{b}\|_2^2,
-  \qquad \bm{b}\in\mathbb{R}^{m}
-  \label{eq:tsvd_ls}
-\end{equation}
-を考える．行列$\bm{A}$が悪条件である場合，$\bm{A}$や$\bm b$に含まれる微小な誤差が$\bm x$に大きな影響を与える可能性がある．このような問題に対する正則化手法の一つとして，打ち切り特異値分解(Trunacted Singular Value Decomposition: TSVD)が知られている[]．
+［補題 2.1］$\widetilde{\bm{w}}^{*}$が式\eqref{eq:global_qcqp_ineq}の問題の局所解ならば，$\forall l\ g_{l}(\widetilde{\bm{w}}^{*})=0$，つまり，$\forall l\ \lVert\bm{w}_{l}^{*}\rVert_{2}^{2}=1/a$が成り立つ．
 
-行列$\bm A$の特異値分解は
+［証明］ある$l$に対して$\lVert\bm{w}_{l}^{*}\rVert_{2}^{2}<1/a$と仮定する．このとき，式\eqref{eq:global_kkt}の相補性条件より$\lambda_{l}=0$を得る．第$l$ブロックのみに成分を持つ方向ベクトル$\bm{\epsilon}\in\mathbb R^{K}\setminus\{\bm{0}\}$を，$g_{l}(\widetilde{\bm{w}}^{*}+\bm{\epsilon})=0$を満たすように選ぶことができる．このとき，式\eqref{eq:global_kkt}の停留条件と$\lambda_{l}=0$より，$\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}^{*}$の第$l$ブロックは$\bm{0}$であるため，コスト関数の差は
 \begin{equation}
-  \bm{A}=\bm{U}\bm{\Sigma}\bm{V}^{\mathrm T}
-  \label{eq:tsvd_svd}
+    h(\widetilde{\bm{w}}^{*}+\bm{\epsilon})-h(\widetilde{\bm{w}}^{*})=-\frac{1}{2}\bm{\epsilon}^{\mathrm T}\widetilde{\bm{Q}}_{p}\bm{\epsilon}<0
+    \label{eq:global_lemma_proof}
 \end{equation}
-と表される．ここで，$\bm{U}\in\mathbb{R}^{m\times m}$ および
-$\bm{V}\in\mathbb{R}^{n\times n}$ は直交行列であり，
-$\bm{\Sigma}\in\mathbb{R}^{m\times n}$ は
-$\sigma_1\geq\sigma_2\geq\cdots\geq\sigma_n\geq0$ を対角成分に持つ行列である．
-$\bm{A}$ のランクを $r:=\operatorname{rank}(\bm{A})$ とすると，
-\begin{equation}
-  \sigma_1\geq\cdots\geq\sigma_r>0,
-  \qquad \sigma_{r+1}=\cdots=\sigma_n=0
-  \label{eq:tsvd_rank}
-\end{equation}
-が成り立つ（$r=n$ の場合，後半の等式は不要である）．ここで，$\bm U $と$\bm V$の第$j$列をそれぞれ$\bm u_j$と$\bm v_j$とすると，行列$\bm A$は
-\begin{equation}
-    \bm{A}
-    =\sum_{j=1}^{r}\sigma_j\bm{u}_j\bm{v}_j^{\mathrm T}
-\end{equation}
-と表される．そして，行列$A$のMoore--Penroseの擬似逆行列$\bm{A}^{\dagger}$は
-\begin{equation}
-    \bm{A}^{\dagger}
-    =\sum_{j=1}^{r}\frac{1}{\sigma_j}
-                 \bm{v}_j\bm{u}_j^{\mathrm T}
-\end{equation}
-と表され，式(3.1)の最小二乗解は擬似逆行列$\bm{A}^{\dagger}$を用いて
-\begin{equation}
-  \bm{x}=\bm{A}^{\dagger}\bm{b}
-  =\sum_{j=1}^{r}\frac{\bm{u}_j^{\mathrm T}\bm{b}}{\sigma_j}\bm{v}_j
-  \label{eq:tsvd_ls_solution}
-\end{equation}
-ことが知られている[]．特に，$m=n=r$の場合には$\bm{A}^{\dagger}=\bm{A}^{-1}$であり，式(3.6)は連立一次方程式$\bm{Ax=b}$の解に一致する．
+となる．これは$\widetilde{\bm{w}}^{*}$が局所解であることに矛盾する．■
 
-ここで，ランクが$r$の行列$\bm A$の条件数を
+補題2.1から，不等式制約に緩和された式\eqref{eq:global_qcqp_ineq}のQCQPと元の式\eqref{eq:global_qcqp}の問題の局所解は一致することが分かる．補題2.1を踏まえて局所解$\widetilde{\bm{w}}^{*}$の必要条件を整理すると，
 \begin{equation}
-  \kappa_r(\bm{A})
-  :=\|\bm{A}\|_\text{op}\|\bm{A}^{\dagger}\|_\text{op}
-  =\frac{\sigma_1}{\sigma_r}
+    \exists\lambda_{l}\geq0\ \mbox{s.t.}\ 
+    \begin{cases}
+        \widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}^{*}=(\lambda_{0}{\bm{w}_{0}^{*}}^{\mathrm T},\lambda_{1}{\bm{w}_{1}^{*}}^{\mathrm T},\ldots,\lambda_{a-1}{\bm{w}_{a-1}^{*}}^{\mathrm T})^{\mathrm T}\\
+        \lVert\bm{w}_{l}^{*}\rVert_{2}^{2}=\frac{1}{a}\quad(l=0,1,\ldots,a-1)
+    \end{cases}
+    \label{eq:global_kkt_reduced}
 \end{equation}
-と定義する．ただし，$\|\cdot\|_\text{op}$は作用素ノルムであり，行列の最大特異値と一致する．ここで，式(3.6)の右辺$\bm b$に誤差$\bm e \in \mathbb{R}^m$が加わったとき，係数行列を固定した場合の推定誤差は
+となる．このときのコスト関数の値は
+\begin{equation}
+    h(\widetilde{\bm{w}}^{*})=-\frac{1}{2}\widetilde{\bm{w}}^{*\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}^{*}=-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}
+    \label{eq:global_cost}
+\end{equation}
+となる．式\eqref{eq:global_kkt_reduced}を満たす$\widetilde{\bm{w}}^{*}$と$\bm{\lambda}:=(\lambda_{0},\lambda_{1},\ldots,\lambda_{a-1})^{\mathrm T}$を探す問題は，多変数固有値問題（Multivariate Eigenvalue Problem: MEP）\cite{zhang2010,liu2013,chu1993}と呼ばれ，$\widetilde{\bm{w}}^{*}$を多変数固有値$\bm{\lambda}$に属する固有ベクトルと呼ぶ．式\eqref{eq:global_cost}から，コスト関数の最小化を達成するには多変数固有値の総和$\sum_{l=0}^{a-1}\lambda_{l}$を最大にすればよいことが分かる．
+
+式\eqref{eq:global_qcqp_ineq}のQCQPに対するラグランジュ双対関数は
+\begin{equation}
+    d(\bm{\lambda}):=\inf_{\widetilde{\bm{w}}\in\mathbb R^{K}}\left\{-\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}+\frac{1}{2}\sum_{l=0}^{a-1}\lambda_{l}\lVert\bm{w}_{l}\rVert_{2}^{2}-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}\right\}
+    \label{eq:global_dual_func}
+\end{equation}
+であり，ラグランジュ双対問題は
+\begin{equation}
+    \mathop{\mathrm{maximize}}_{\bm{\lambda}\in\mathbb R^{a}_{+}}\,d(\bm{\lambda})
+    \label{eq:global_dual}
+\end{equation}
+と定義される．ただし，$\mathbb R_{+}$は非負実数全体の集合である．式\eqref{eq:global_dual_func}の$\widetilde{\bm{w}}$の二次式は
+\begin{equation}
+    -\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}+\frac{1}{2}\sum_{l=0}^{a-1}\lambda_{l}\lVert\bm{w}_{l}\rVert_{2}^{2}=\frac{1}{2}\widetilde{\bm{w}}^{\mathrm T}\left(-\widetilde{\bm{Q}}_{p}+\sum_{l=0}^{a-1}\lambda_{l}\bm{A}_{l}\right)\widetilde{\bm{w}}
+    \label{eq:global_dual_quad}
+\end{equation}
+と表せる．ただし，第2.5節と同様に窓長$K$がシフト量$a$で割り切れるとし，すべての$l$に対して$J_{l}=J$として，
+\begin{equation}
+    \bm{A}_{l}:=\mathrm{blkdiag}(\bm{O}_{J},\ldots,\bm{O}_{J},\bm{I}_{J},\bm{O}_{J},\ldots,\bm{O}_{J})\in\mathbb R^{K\times K}
+    \label{eq:global_Al}
+\end{equation}
+であり，$\bm{I}_{J}$は第$l$番目のブロックに現れる．ここで，$\bm{\Lambda}:=\sum_{l=0}^{a-1}\lambda_{l}\bm{A}_{l}$とおく．$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}$が負の固有値を持つ場合，$\widetilde{\bm{w}}$としてその固有値に属する固有ベクトルを選ぶことで$d(\bm{\lambda})=-\infty$となる．一方で，$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}\succeq\bm{O}_{K}$（半正定値）のとき，任意の$\widetilde{\bm{w}}$に対して$\widetilde{\bm{w}}^{\mathrm T}(-\widetilde{\bm{Q}}_{p}+\bm{\Lambda})\widetilde{\bm{w}}\geq0$であり，等式が成立するのは$\widetilde{\bm{w}}=\bm{0}$または固有値$0$に属する固有ベクトルを$\widetilde{\bm{w}}$とした場合である．TMSE窓は$\widetilde{\bm{w}}\neq\bm{0}$であるため，固有値$0$に属する固有ベクトルを$\widetilde{\bm{w}}$としたとき，$d(\bm{\lambda})=-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}$となる．なお，各$\lambda_{l}$の値を大きくしていけば，$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}$は優対角行列となり半正定値となるため，後述する双対問題の制約を満たす$\bm{\lambda}$は常に存在することに注意されたい．したがって，式\eqref{eq:global_dual}のラグランジュ双対問題は
+\begin{equation}
+    \mathop{\mathrm{maximize}}_{\bm{\lambda}\in\mathbb R^{a}_{+}}\,-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}\quad\mbox{subject to }\bm{\Lambda}-\widetilde{\bm{Q}}_{p}\succeq\bm{O}_{K}
+    \label{eq:global_dual_reduced}
+\end{equation}
+と表せる．弱双対定理より，式\eqref{eq:global_qcqp_ineq}の問題の最適解を$\widetilde{\bm{w}}^{*}$，式\eqref{eq:global_dual_reduced}の問題の最適解を$\bm{\lambda}^{*}$とすると
+\begin{equation}
+    h(\widetilde{\bm{w}}^{*})\geq d(\bm{\lambda}^{*})
+    \label{eq:global_weak_duality}
+\end{equation}
+が成り立つ．式\eqref{eq:global_weak_duality}に基づいて，文献\cite{jeyakumar2007}と同様の議論で，式\eqref{eq:global_qcqp_ineq}の非凸なQCQPの大域的最適解，すなわち式\eqref{eq:global_qcqp}の問題の大域的最適解に対する十分条件が以下のように導かれる．
+
+［定理 2.2］$\widetilde{\bm{w}}^{*}$が以下を満たすならば，$\widetilde{\bm{w}}^{*}$は式\eqref{eq:global_qcqp_ineq}の非凸なQCQPの最適解であり，式\eqref{eq:global_qcqp}の問題の最適解でもある．
+\begin{equation}
+    \exists\lambda_{l}\geq0\ \mbox{s.t.}\ 
+    \begin{cases}
+        \widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}^{*}=(\lambda_{0}{\bm{w}_{0}^{*}}^{\mathrm T},\lambda_{1}{\bm{w}_{1}^{*}}^{\mathrm T},\ldots,\lambda_{a-1}{\bm{w}_{a-1}^{*}}^{\mathrm T})^{\mathrm T}\\
+        \lVert\bm{w}_{l}^{*}\rVert_{2}^{2}=\frac{1}{a}\quad(l=0,1,\ldots,a-1)\\
+        \bm{\Lambda}-\widetilde{\bm{Q}}_{p}\succeq\bm{O}_{K}
+    \end{cases}
+    \label{eq:global_sufficient}
+\end{equation}
+
+［証明］式\eqref{eq:global_sufficient}を満たす$\bm{\lambda}=(\lambda_{0},\lambda_{1},\ldots,\lambda_{a-1})^{\mathrm T}\in\mathbb R^{a}_{+}$に対し，式\eqref{eq:global_cost}と式\eqref{eq:global_dual_reduced}から，$d(\bm{\lambda})=-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}=h(\widetilde{\bm{w}}^{*})$となる．式\eqref{eq:global_weak_duality}から，$h(\widetilde{\bm{w}})$の値は$d(\bm{\lambda})$の値より小さくならないので，$\widetilde{\bm{w}}^{*}$が式\eqref{eq:global_qcqp_ineq}の問題の最適解となる．また，$\bm{\lambda}$も式\eqref{eq:global_dual}の問題の最適解$\bm{\lambda}^{*}$であり，双対ギャップ$h(\widetilde{\bm{w}}^{*})-d(\bm{\lambda}^{*})$が$0$になるため，式\eqref{eq:global_sufficient}は強双対性\cite{zheng2012}の十分条件でもある．■
+
+設計されたTMSE窓が大域的最適解であるかどうかは，定理2.2の十分条件を検証することで調べることができる．リーマン多様体上のニュートン法で得られたTMSE窓は局所解であるため，式\eqref{eq:global_sufficient}の第1式と第2式は満たされる．したがって，第3式の半正定値条件$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}\succeq\bm{O}_{K}$を満たすかどうかを調べればよい．実際には，$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}$の固有値を計算し，その最小固有値がほぼ$0$以上であるかどうかを確認することで，大域的最適性を検証できる\cite{takahashi2025}．
+
+\section{TMSE窓の対称性を利用した計算量削減手法}
+\label{sec:symmetry_reduction}
+
+第2.3.2節で述べたように，Slepian窓は対称性と正値性を満たすことが知られている．リーマン多様体上のニュートン法で設計されたTMSE窓も，窓の中心を基準に対称になることが知られている\cite{tms}．本節では，その対称性を利用して，窓関数の前半部分のみを計算することで計算量を削減する手法について述べる\cite{takahashi2025}．
+
+本節では，$K':=K/2\in\mathbb N$，$J':=K/2a\in\mathbb N$，$a':=a/2\in\mathbb N$のように，窓長$K$がシフト量の2倍$2a$で割り切れ，シフト量$a$が2で割り切れると仮定する．多くの応用において，窓長$K$はシフト量の2倍で割り切れる値に設定されている．
+
+窓関数$\bm{w}$の対称性より，$\bm{w}$の前半部分を$\bm{w}':=(w'[0],w'[1],\ldots,w'[K'-1])^{\mathrm T}\in\mathbb R^{K'}$と定義することで，$\bm{w}=({\bm{w}'}^{\mathrm T},{\bm{w}'}^{\mathrm{flip}\mathrm T})^{\mathrm T}$と表すことができる．ただし，${\bm{w}'}^{\mathrm{flip}}:=(w'[K'-1],w'[K'-2],\ldots,w'[0])^{\mathrm T}\in\mathbb R^{K'}$は$\bm{w}'$の要素の順番を逆にしたものであり，反対角成分がすべて$1$の置換行列$\bm{P}\in\{0,1\}^{K'\times K'}$を用いて${\bm{w}'}^{\mathrm{flip}}=\bm{P}\bm{w}'$と表せる．また，式\eqref{Q_p}で定義した$\bm{Q}_{p}\in\mathbb R^{K\times K}$を4つの行列$\bm{Q}_{p,1,1},\bm{Q}_{p,1,2},\bm{Q}_{p,2,1},\bm{Q}_{p,2,2}\in\mathbb R^{K'\times K'}$を用いて
+\begin{equation}
+    \bm{Q}_{p}=
+    \begin{pmatrix}
+        \bm{Q}_{p,1,1} & \bm{Q}_{p,1,2}\\
+        \bm{Q}_{p,2,1} & \bm{Q}_{p,2,2}
+    \end{pmatrix}
+    \label{eq:sym_qp_blocks}
+\end{equation}
+と表したとき，
 \begin{align}
-  \Delta\bm{x}:=& \bm{A}^{\dagger} ( \bm b+ \bm e) - \bm{A}^{\dagger}\bm b \\
-  =&\bm{A}^{\dagger}\bm{e}
-  =\sum_{j=1}^{r}\frac{\bm{u}_j^{\mathrm T}\bm{e}}{\sigma_j}\bm{v}_j
-  \label{eq:tsvd_rhs_pert}
+    \bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}
+    &= {\bm{w}'}^{\mathrm T}\bm{Q}_{p,1,1}\bm{w}'+{\bm{w}'}^{\mathrm T}\bm{Q}_{p,1,2}{\bm{w}'}^{\mathrm{flip}}+{\bm{w}'}^{\mathrm{flip}\mathrm T}\bm{Q}_{p,2,1}\bm{w}'+{\bm{w}'}^{\mathrm{flip}\mathrm T}\bm{Q}_{p,2,2}{\bm{w}'}^{\mathrm{flip}}\nonumber\\
+    &= {\bm{w}'}^{\mathrm T}\left(\bm{Q}_{p,1,1}+\bm{Q}_{p,1,2}\bm{P}+\bm{P}\bm{Q}_{p,2,1}+\bm{P}\bm{Q}_{p,2,2}\bm{P}\right)\bm{w}'
+    \label{eq:sym_qp_reduced}
 \end{align}
-となる．$r\geq1$ のとき，そのノルムは
+となる．ただし，$\bm{P}^{\mathrm T}=\bm{P}$を用いた．ここで行列$\bm{Q}'_{p}\in\mathbb R^{K'\times K'}$を
 \begin{equation}
-  \|\Delta\bm{x}\|_2
-  \leq\|\bm{A}^{\dagger}\|_\text{op}\|\bm{e}\|_2
-  =\frac{\|\bm{e}\|_2}{\sigma_r}
-  \label{eq:tsvd_rhs_pert_bound}
+    \bm{Q}'_{p}:=\bm{Q}_{p,1,1}+\bm{Q}_{p,1,2}\bm{P}+\bm{P}\bm{Q}_{p,2,1}+\bm{P}\bm{Q}_{p,2,2}\bm{P}
+    \label{eq:sym_qp_prime}
 \end{equation}
-で抑えられる．さらに，
-$\bm{b}\neq\bm{0}$ のもとで
+と定義することで，式\eqref{proposed_problem}のコスト関数を半分のサイズの行列とベクトルを用いて
 \begin{equation}
-  \frac{\|\Delta\bm{x}\|_2}{\|\bm{x}\|_2}
-  \leq\kappa_r(\bm{A})\frac{\|\bm{e}\|_2}{\|\bm{b}\|_2}
-  \label{eq:tsvd_relative_rhs}
+    -\frac{1}{2}\bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}=-\frac{1}{2}{\bm{w}'}^{\mathrm T}\bm{Q}'_{p}\bm{w}'
+    \label{eq:sym_cost}
 \end{equation}
-が成り立ち，相対誤差の条件に関する不等式が得られる．ここで，式(3.11)の右辺には係数行列$\bm A$の条件数$\leq\kappa_r(\bm{A})$が含まれており，条件数が大きいほど相対誤差が大きくなりやすいことが分かる．
-% 第3章 本文（UTF-8）
-% amsmath, amssymb, bm をプリアンブルで読み込むこと．
-% 参考文献キー：Hansen1987, KitaharaYatabe2021, TakahashiKitahara2026
-% 既存の第2章の記号・ラベルおよび参考文献キーに応じて調整すること．
-\chapter{Truncated SVDを用いたTMSE窓設計の数値安定化}
-\label{chap:tsvd}
+と表すことができる．
 
-前章では，サイドローブエネルギー最小のタイト窓（Tight Minimum Sidelobe Energy Window: TMSE窓）を，リーマン多様体上のニュートン法によって設計する手法について述べた．この手法では，リーマン勾配およびリーマンヘシアンを用いて更新方向を求めることで，TMSE窓を設計することができる．しかしながら，メインローブ幅を大きく設定した場合には，反復計算の過程でリーマンヘシアンの条件数が増大し，ニュートン方向の計算において数値不安定性が生じることがある．その結果，窓の形状が歪み，サイドローブエネルギーの大きなタイト窓が求まってしまう．
+第2.5節で定義した$a$個の部分ベクトル$\bm{w}_{l}$は，窓関数の対称性から
+\begin{equation}
+    \bm{w}_{l}=(w'[l],w'[l+a],\ldots,w'[l+a(J'-1)],w'[aJ'-1-l],w'[a(J'-1)-1-l],\ldots,w'[a-1-l])^{\mathrm T}\in\mathbb R^{J}
+    \label{eq:sym_subvectors}
+\end{equation}
+と表せる．ここで，$\bm{w}'$は$\bm{w}$の半分のサイズのベクトルであるが，部分ベクトル$\bm{w}'_{l}$と$\bm{w}_{l}$のサイズは同じであることに注意されたい．$\lVert\bm{w}'_{l}\rVert_{2}^{2}=\lVert\bm{w}'_{a-1-l}\rVert_{2}^{2}$（$l=0,1,\ldots,a'-1$）が自動的に成立するため，タイト性条件は$\lVert\bm{w}'_{l}\rVert_{2}^{2}=1/a$（$l=0,1,\ldots,a'-1$）のみを考えればよいことが分かる．$\bm{w}'_{l}$（$l=0,1,\ldots,a'-1$）を用いて$\bm{w}'$の成分を並べ替えたものを$\widetilde{\bm{w}}'$としたとき，式\eqref{proposed_problem}から，対称性を持つタイト窓の前半部分$\widetilde{\bm{w}}'$の集合は
+\begin{equation}
+    \mathcal{M}':=\left\{\widetilde{\bm{w}}'=({\bm{w}'_{0}}^{\mathrm T},{\bm{w}'_{1}}^{\mathrm T},\ldots,{\bm{w}'_{a'-1}}^{\mathrm T})^{\mathrm T}\in\mathbb R^{K'}\ \middle|\ \forall l\ \bm{w}'_{l}\in\mathcal S^{J-1}_{1/\sqrt{a}}\right\}
+    \label{eq:sym_manifold}
+\end{equation}
+となる．したがって，式\eqref{proposed_problem}の最適化問題を$\bm{w}$の半分のサイズのベクトル$\widetilde{\bm{w}}'$を用いて
+\begin{equation}
+    \mathop{\mathrm{minimize}}_{\widetilde{\bm{w}}'\in\mathcal{M}'}\,-\frac{1}{2}\widetilde{\bm{w}}'^{\mathrm T}\widetilde{\bm{Q}}'_{p}\widetilde{\bm{w}}'
+    \label{eq:sym_half_problem}
+\end{equation}
+と表せる．ただし，対称行列$\widetilde{\bm{Q}}'_{p}\in\mathbb R^{K'\times K'}$は$\bm{Q}'_{p}$の成分を並べ替えたもので，${\bm{w}'}^{\mathrm T}\bm{Q}'_{p}\bm{w}'=\widetilde{\bm{w}}'^{\mathrm T}\widetilde{\bm{Q}}'_{p}\widetilde{\bm{w}}'$を満たす．
 
-本章では，この問題を解消するために，打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）を用いたTMSE窓設計の数値安定化手法を提案する．まず，線形逆問題における摂動と条件数の関係を示し，TSVDによって微小特異値に起因する誤差の増幅を抑制する原理について述べる．さらに，Hansenの摂動解析\cite{Hansen1987}に基づき，TSVDを用いる際の特異値の打ち切りについて考察する．その後，これらの議論をTMSE窓設計におけるニュートン方向の計算に適用する．
+式\eqref{eq:sym_half_problem}の最適化問題は，式\eqref{proposed_problem}の問題と同じクラスの最適化問題であり，同様にリーマン多様体上のニュートン法によって解を求めることができる．すなわち，窓関数の前半部分のみを計算することで，TMSE窓を設計する際の計算量を約半分に削減できる．
+
+本節で説明した手法を用いて設計したTMSE窓の前半部分$\widetilde{\bm{w}}'^{*}$が，式\eqref{eq:sym_half_problem}の問題の大域的最適解であるために満たすべき十分条件も，第2.6節と同様の議論から得ることができ，その十分条件は
+\begin{equation}
+    \exists\lambda'_{l}\geq0\ \mbox{s.t.}\ 
+    \begin{cases}
+        \widetilde{\bm{Q}}'_{p}\widetilde{\bm{w}}'^{*}=(\lambda'_{0}{\bm{w}'_{0}^{*}}^{\mathrm T},\lambda'_{1}{\bm{w}'_{1}^{*}}^{\mathrm T},\ldots,\lambda'_{a'-1}{\bm{w}'_{a'-1}^{*}}^{\mathrm T})^{\mathrm T}\\
+        \lVert\bm{w}'^{*}_{l}\rVert_{2}^{2}=\frac{1}{a}\quad(l=0,1,\ldots,a'-1)\\
+        \sum_{l=0}^{a'-1}\lambda'_{l}\bm{A}'_{l}-\widetilde{\bm{Q}}'_{p}\succeq\bm{O}_{K'}
+    \end{cases}
+    \label{eq:sym_sufficient}
+\end{equation}
+となる．ただし，$\bm{A}'_{l}$は$\bm{A}_{l}$と同様に，第$l$番目のブロックが$\bm{I}_{J}$であるブロック対角行列である．
+
+なお，本節の手法は，窓長$K$がシフト量の2倍$2a$で割り切れ，シフト量$a$が2で割り切れるという仮定のもとで成り立つ．この仮定が成り立たない場合には，半分サイズの問題への帰着はそのままでは適用できないため，式\eqref{proposed_problem}の問題を直接解く必要がある．また，本節で述べた手法は，TMSE窓の設計に関する既存の知見であり，本論文で提案する手法は次章以降で述べるTSVDによる数値安定化である．
+
+以上，本章では，STFTとタイト窓の基礎から，TMSE窓の設計法，設計された窓の大域的最適性，および対称性を利用した計算量削減手法について述べた．しかしながら，第2.5節で述べた設計法では，メインローブ幅$p$を大きく設定した場合に，リーマンヘシアンの条件数が増大し，数値不安定性が生じることがある．次章では，この数値不安定性の原因を条件数と摂動の観点から整理し，TSVDによる安定化の理論的背景について述べる．
+
+
+\chapter{条件数と打ち切り特異値分解による安定化の理論的背景} \label{chap:tsvd_theory}
+前章では，サイドローブエネルギー最小のタイト窓（Tight Minimum Sidelobe Energy Window: TMSE窓）を，リーマン多様体上のニュートン法によって設計する手法について述べた．この手法では，リーマン勾配およびリーマンヘシアンを用いて更新方向を求めることで，TMSE窓を設計することができる．しかしながら，メインローブ幅を大きく設定した場合には，反復計算の過程でリーマンヘシアンの条件数が増大し，ニュートン方向の計算において数値不安定性が生じることがある．その結果，窓の形状が歪み，サイドローブエネルギーの大きなタイト窓が求まってしまう\cite{TakahashiKitahara2026}．
+
+線形逆問題において，観測行列の条件数は推定精度を決める重要な量である．観測データに含まれる微小な誤差は，最小特異値の逆数に比例して増幅されるため，最小特異値が小さいほど，すなわち条件数が大きいほど，推定誤差は大きくなりやすい．条件数の最小値は$1$であり，そのとき観測行列はタイト性を有する．STFTにおいては，タイト窓を用いることでSTFT行列の条件数が$1$になることが知られており，タイト性は数値的な安定性と深く関わっている．TMSE窓の設計においても，ニュートン方向の計算に現れるリーマンヘシアンの条件数が，設計の数値安定性を決める．
+
+ここで，本研究のアプローチの位置づけを述べておく．観測行列そのものをタイトにすることで条件数を$1$に近づけるという方向性も考えられるが，本研究では異なるアプローチをとる．リーマンヘシアンが悪条件のままであっても，逆演算の側で微小な特異値を切り捨てることで，誤差の増幅を抑制する．すなわち，行列を良い条件に整えるのではなく，逆演算を安定化させることで数値安定化を図る．本章では，そのための理論的背景として，まず線形逆問題における摂動と条件数の関係を整理し，打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）による正則化の原理とその摂動解析について述べる．
+
+本章の構成は以下のとおりである．第3.1節では，線形逆問題における摂動と条件数，TSVDによる逆問題の正則化，Hansen\cite{Hansen1987}の摂動解析，および特異値の打ち切り閾値と数値ランクについて述べる．次章では，これらの議論をTMSE窓設計におけるニュートン方向の計算に適用し，TSVDを用いた数値安定化手法を提案する．
 
 \section{打ち切り特異値分解（Truncated SVD）}
 \label{sec:tsvd_theory}
@@ -728,6 +823,13 @@ TSVD後の擬似逆行列の作用素ノルムは $\|\bm{A}_k^{\dagger}\|_2=1/\s
 \end{equation}
 となる．したがって，TSVDを適用する際には，摂動の影響の抑制と，打ち切りによる解および残差の変化との間にトレードオフが存在することを考慮する必要がある．
 
+ここで，観測が$\bm{b}=\bm{A}\bm{x}+\bm{e}$と表され，$\bm{A}$が列フルランクである場合を考えると，TSVD解の誤差は
+\begin{equation}
+    \bm{x}_{k}-\bm{x}=-\sum_{j=k+1}^{n}(\bm{v}_{j}^{\mathrm T}\bm{x})\bm{v}_{j}+\sum_{j=1}^{k}\frac{\bm{u}_{j}^{\mathrm T}\bm{e}}{\sigma_{j}}\bm{v}_{j}
+    \label{eq:tsvd_error_decomp}
+\end{equation}
+と分解される．右辺第1項は打ち切りによって失われる真の解の成分であり，第2項は観測誤差が増幅された成分である．$k$を小さくすると第2項は抑えられるが，第1項が大きくなる．したがって，TSVDの打ち切り位置は，この2つの誤差のトレードオフを考慮して選ぶ必要がある．
+
 \subsection{打ち切り特異値分解を用いた場合の摂動解析}
 \label{subsec:tsvd_perturbation}
 
@@ -903,13 +1005,18 @@ $\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\ov
 
 以上の議論より，TSVDの閾値は，行列の摂動の大きさ，特異値の分布および打ち切りによって失われる解の成分を考慮して設定する必要がある．特に，条件数の上限を小さくすることのみを目的として多くの特異値を打ち切ると，必要な解の成分まで除去される可能性がある．本研究では，これらの性質を利用して，TMSE窓設計におけるリーマンヘシアンの逆演算の数値安定化を行う．
 
-\section{Truncated SVDを用いたTMSE窓設計の数値安定化手法}
-\label{sec:tsvd_tmse}
+\chapter{Truncated SVDを用いたTMSE窓設計の数値安定化}
+\label{chap:tsvd}
+\label{chap:results}
+前章では，線形逆問題における条件数と摂動の関係，および打ち切り特異値分解（TSVD）による正則化の原理について述べた．本章では，これらの議論をTMSE窓設計におけるニュートン方向の計算に適用し，TSVDを用いたTMSE窓設計の数値安定化手法を提案する．
 
-\subsection{従来のTMSE窓設計における数値不安定性}
-\label{subsec:tmse_instability}
+本章の構成は以下のとおりである．まず第4.1節で，従来のTMSE窓設計における数値不安定性の原因を述べる．次に第4.2節で，TSVDに基づくニュートン方向の計算方法を示し，第4.3節で条件数に基づく計算手法の切り替えを導入する．第4.4節では，提案手法の数値安定化について前章の摂動解析を用いて考察する．最後に第4.5節で，提案手法の有効性を検証するための数値実験の設計について述べる．
 
-長さ $K$ の実数値窓関数を $\bm{w}=(w[0],w[1],\ldots,w[K-1])^{\mathrm{T}}$ とし，シフト量を $a$（$0<a<K$）とする．前章と同様に，$J_l=\lfloor(K+a-1-l)/a\rfloor$ とし，部分ベクトル
+
+\section{従来のTMSE窓設計における数値不安定性}
+\label{sec:tmse_instability}
+
+長さ $K$ の実数値窓関数を $\bm{w}=(w[0],w[1],\ldots,w[K-1])^{\mathrm{T}}$ とし，シフト量を $a$（$0<a<K$）とする．第2章と同様に，$J_l=\lfloor(K+a-1-l)/a\rfloor$ とし，部分ベクトル
 \begin{equation}
     \bm{w}_l=(w[l],w[l+a],\ldots,w[l+a(J_l-1)])^{\mathrm{T}}
     \in\mathbb{R}^{J_l},\qquad l=0,\ldots,a-1
@@ -925,16 +1032,16 @@ $\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\ov
     \quad F_p(\widetilde{\bm{w}})
     :=-\frac{1}{2}\widetilde{\bm{w}}^{\mathrm{T}}
     \widetilde{\bm{Q}}_p\widetilde{\bm{w}}
-    \label{eq:tmse_cost_ch3}
+    \label{eq:tmse_cost}
 \end{equation}
-の解として求められる\cite{KitaharaYatabe2021}．ここで，$\bm{Q}_p=(p\operatorname{sinc}(p(l-l')))_{l,l'=0}^{K-1}$，$\operatorname{sinc}(t)=\sin(\pi t)/(\pi t)$（$\operatorname{sinc}(0)=1$）とし，$\widetilde{\bm{Q}}_p$ は $\bm{Q}_p$ の行および列を $\widetilde{\bm{w}}$ に対応するように並べ替えた行列である．窓のエネルギーが1であることから，式\eqref{eq:tmse_cost_ch3}の最小化は，メインローブエネルギーの最大化，すなわちサイドローブエネルギーの最小化に等価である．
+の解として求められる\cite{tms}．ここで，$\bm{Q}_p=(p\operatorname{sinc}(p(l-l')))_{l,l'=0}^{K-1}$，$\operatorname{sinc}(t)=\sin(\pi t)/(\pi t)$（$\operatorname{sinc}(0)=1$）とし，$\widetilde{\bm{Q}}_p$ は $\bm{Q}_p$ の行および列を $\widetilde{\bm{w}}$ に対応するように並べ替えた行列である．窓のエネルギーが1であることから，式\eqref{eq:tmse_cost}の最小化は，メインローブエネルギーの最大化，すなわちサイドローブエネルギーの最小化に等価である．
 
-$\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\times a}$ とし，$\widetilde{\bm{Q}}_p\widetilde{\bm{w}}=(\bm{q}_0^{\mathrm{T}},\ldots,\bm{q}_{a-1}^{\mathrm{T}})^{\mathrm{T}}$ と表す．このとき，前章で用いた行列表現に従うと，リーマン勾配 $\bm{g}_{\widetilde{\bm{w}}}$ およびニュートン方向の計算に用いるリーマンヘシアンの行列表現 $\bm{H}_{\widetilde{\bm{w}}}$ は
+$\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\times a}$ とし，$\widetilde{\bm{Q}}_p\widetilde{\bm{w}}=(\bm{q}_0^{\mathrm{T}},\ldots,\bm{q}_{a-1}^{\mathrm{T}})^{\mathrm{T}}$ と表す．このとき，第2章で用いた行列表現に従うと，リーマン勾配 $\bm{g}_{\widetilde{\bm{w}}}$ およびニュートン方向の計算に用いるリーマンヘシアンの行列表現 $\bm{H}_{\widetilde{\bm{w}}}$ は
 \begin{align}
     \bm{g}_{\widetilde{\bm{w}}}&=\bm{U}_{\widetilde{\bm{w}}}\widetilde{\bm{w}},\\
     \bm{H}_{\widetilde{\bm{w}}}&=\bm{U}_{\widetilde{\bm{w}}}
     +a\bm{W}\bm{W}^{\mathrm{T}}\widetilde{\bm{Q}}_p,
-    \label{eq:tmse_hessian_ch3}\\
+    \label{eq:tmse_hessian}\\
     \bm{U}_{\widetilde{\bm{w}}}&=a\operatorname{blkdiag}
     (\bm{w}_0^{\mathrm{T}}\bm{q}_0\bm{I}_{J_0},\ldots,
     \bm{w}_{a-1}^{\mathrm{T}}\bm{q}_{a-1}\bm{I}_{J_{a-1}})
@@ -958,24 +1065,24 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \frac{\bm{w}_l^{(i)}+\bm{v}_l^{(i)}}
     {\sqrt{a}\|\bm{w}_l^{(i)}+\bm{v}_l^{(i)}\|_2},
     \qquad l=0,\ldots,a-1
-    \label{eq:tmse_update_ch3}
+    \label{eq:tmse_update}
 \end{equation}
 のように窓を更新する（各分母が非零であるとする）．
 
-しかしながら，メインローブ幅 $p$ が大きい場合には，反復計算の過程で $\bm{H}_{\widetilde{\bm{w}}}$ の条件数が増大し，数値的にランク落ちした状態に陥りやすいことが実験的に確認されている\cite{TakahashiKitahara2026}．このとき，式\eqref{eq:tmse_newton_system}を数値的に解く過程において，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が増幅される可能性がある．特に，式\eqref{eq:tsvd_joint_error}における $\bm{A}$，$\bm{b}$ および $\bm{x}$ をそれぞれ $\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$ および $\bm{v}^{(i)}$ とみなすことで，リーマンヘシアンの条件数の増大がニュートン方向の数値誤差につながり得ることを説明できる．更新方向に大きな誤差が含まれる場合には，式\eqref{eq:tmse_update_ch3}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．
+しかしながら，メインローブ幅 $p$ が大きい場合には，反復計算の過程で $\bm{H}_{\widetilde{\bm{w}}}$ の条件数が増大し，数値的にランク落ちした状態に陥りやすいことが実験的に確認されている\cite{TakahashiKitahara2026}．このとき，式\eqref{eq:tmse_newton_system}を数値的に解く過程において，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が増幅される可能性がある．特に，式\eqref{eq:tsvd_joint_error}における $\bm{A}$，$\bm{b}$ および $\bm{x}$ をそれぞれ $\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$ および $\bm{v}^{(i)}$ とみなすことで，リーマンヘシアンの条件数の増大がニュートン方向の数値誤差につながり得ることを説明できる．更新方向に大きな誤差が含まれる場合には，式\eqref{eq:tmse_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．
 
-この現象の一因は，$p$ が1に近づいた場合の式\eqref{eq:tmse_hessian_ch3}の挙動からも考察できる．$p\to1$ のとき，$\bm{Q}_p\to\bm{I}_K$ であり，したがって $\widetilde{\bm{Q}}_p\to\bm{I}_K$ となる．固定した $\widetilde{\bm{w}}\in\mathcal{M}$ に対して，$\bm{q}_l\to\bm{w}_l$ であり，$a\|\bm{w}_l\|_2^2=1$ より，
+この現象の一因は，$p$ が1に近づいた場合の式\eqref{eq:tmse_hessian}の挙動からも考察できる．$p\to1$ のとき，$\bm{Q}_p\to\bm{I}_K$ であり，したがって $\widetilde{\bm{Q}}_p\to\bm{I}_K$ となる．固定した $\widetilde{\bm{w}}\in\mathcal{M}$ に対して，$\bm{q}_l\to\bm{w}_l$ であり，$a\|\bm{w}_l\|_2^2=1$ より，
 \begin{equation}
     \bm{U}_{\widetilde{\bm{w}}}\to\bm{O},\qquad
     \bm{H}_{\widetilde{\bm{w}}}\to a\bm{W}\bm{W}^{\mathrm{T}}
     \label{eq:tmse_hessian_limit}
 \end{equation}
-となる．$\bm{W}^{\mathrm{T}}\bm{W}=\bm{I}_a/a$ であることから，極限の行列 $a\bm{W}\bm{W}^{\mathrm{T}}$ はランク $a$ の直交射影行列である．したがって，$K-a$ 個の特異値は0に近づき，残りの $a$ 個の特異値は1に近づく．また，接空間上の方向 $\bm{z}$ は $\bm{W}^{\mathrm{T}}\bm{z}=\bm{0}$ を満たすため，極限では $a\bm{W}\bm{W}^{\mathrm{T}}\bm{z}=\bm{0}$ となる．これは，$p=1$ では式\eqref{eq:tmse_cost_ch3}の目的関数が多様体上で一定となることとも整合する．この議論は，$p$ が1に近づくにつれて当該行列表現が特異な行列に近づくことを示すものであり，任意の $p$ や反復点で条件数が単調に増大することを保証するものではない．
+となる．$\bm{W}^{\mathrm{T}}\bm{W}=\bm{I}_a/a$ であることから，極限の行列 $a\bm{W}\bm{W}^{\mathrm{T}}$ はランク $a$ の直交射影行列である．したがって，$K-a$ 個の特異値は0に近づき，残りの $a$ 個の特異値は1に近づく．また，接空間上の方向 $\bm{z}$ は $\bm{W}^{\mathrm{T}}\bm{z}=\bm{0}$ を満たすため，極限では $a\bm{W}\bm{W}^{\mathrm{T}}\bm{z}=\bm{0}$ となる．これは，$p=1$ では式\eqref{eq:tmse_cost}の目的関数が多様体上で一定となることとも整合する．この議論は，$p$ が1に近づくにつれて当該行列表現が特異な行列に近づくことを示すものであり，任意の $p$ や反復点で条件数が単調に増大することを保証するものではない．
 
-\subsection{Truncated SVDに基づくニュートン方向の計算}
-\label{subsec:tmse_tsvd_direction}
+\section{Truncated SVDに基づくニュートン方向の計算}
+\label{sec:tmse_tsvd_direction}
 
-本研究では，前節で述べたTSVDをリーマンヘシアンの逆演算に適用し，微小な特異値に起因するニュートン方向の数値不安定性を抑制する\cite{TakahashiKitahara2026}．以下では，表記の簡略化のために，反復番号 $i$ を一時的に省略する．リーマンヘシアンの行列表現を
+本研究では，前章で述べたTSVDをリーマンヘシアンの逆演算に適用し，微小な特異値に起因するニュートン方向の数値不安定性を抑制する\cite{TakahashiKitahara2026}．以下では，表記の簡略化のために，反復番号 $i$ を一時的に省略する．リーマンヘシアンの行列表現を
 \begin{equation}
     \bm{H}_{\widetilde{\bm{w}}}=\bm{V}_1\bm{\Sigma}\bm{V}_2^{\mathrm{T}},\qquad
     \bm{\Sigma}=\operatorname{diag}(\sigma_1,\ldots,\sigma_K)
@@ -1013,10 +1120,10 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \bm{v}_{2,j}
     \label{eq:tmse_newton_expanded}
 \end{equation}
-と表すことができる．したがって，提案手法では，微小特異値に対応する方向の成分を更新方向から除去し，それらの特異値の逆数によって誤差が過度に増幅されることを防ぐ．その後の窓の更新には従来手法と同じ式\eqref{eq:tmse_update_ch3}を用いる．すなわち，提案手法は目的関数やタイト窓の制約条件を変更するものではなく，ニュートン方程式の解の計算方法を変更するものである．
+と表すことができる．したがって，提案手法では，微小特異値に対応する方向の成分を更新方向から除去し，それらの特異値の逆数によって誤差が過度に増幅されることを防ぐ．その後の窓の更新には従来手法と同じ式\eqref{eq:tmse_update}を用いる．すなわち，提案手法は目的関数やタイト窓の制約条件を変更するものではなく，ニュートン方程式の解の計算方法を変更するものである．
 
-\subsection{条件数に基づく計算手法の切り替え}
-\label{subsec:tmse_tsvd_switch}
+\section{条件数に基づく計算手法の切り替え}
+\label{sec:tmse_tsvd_switch}
 
 リーマンヘシアンの条件数が十分小さい場合には，従来のニュートン方向の計算をそのまま利用することが考えられる．一方で，条件数が大きい場合には，微小特異値に起因する数値誤差が顕著になる可能性がある．そこで，提案手法では，各反復におけるリーマンヘシアンの条件数に応じて，従来のニュートン方向の計算とTSVDを用いた計算を切り替える．
 
@@ -1060,15 +1167,15 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \item 現在の窓 $\widetilde{\bm{w}}^{(i)}$ におけるリーマン勾配 $\bm{g}_{\widetilde{\bm{w}}^{(i)}}$ およびリーマンヘシアン $\bm{H}_{\widetilde{\bm{w}}^{(i)}}$ を計算する．
     \item リーマンヘシアンの特異値を用いて条件数を評価する．
     \item 条件数が $c$ 以下であれば式\eqref{eq:tmse_newton_original}により，$c$ より大きければ式\eqref{eq:tmse_newton_proposed}により更新方向を求める．後者では式\eqref{eq:tmse_threshold}により閾値を設定する．
-    \item 式\eqref{eq:tmse_update_ch3}により各部分ベクトルを更新する．
+    \item 式\eqref{eq:tmse_update}により各部分ベクトルを更新する．
     \item 所定の終了条件を満たすまで以上の計算を繰り返す．
 \end{enumerate}
 なお，式\eqref{eq:tmse_newton_original}は逆行列を用いた数学的表現であり，数値計算上は必ずしも逆行列を陽に形成する必要はない．
 
-\subsection{提案手法の数値安定化に関する考察}
-\label{subsec:tmse_tsvd_discussion}
+\section{提案手法の数値安定化に関する考察}
+\label{sec:tmse_tsvd_discussion}
 
-提案手法による数値安定化について，前節の摂動解析を用いて考察する．ここでは反復番号を省略し，リーマンヘシアンの行列表現とリーマン勾配をそれぞれ $\bm{H}$ および $\bm{g}$ と表す．閾値 $\tau$ 以上の特異値の個数を $k$（$k\geq1$）とすると，式\eqref{eq:tsvd_condition_cap}より，TSVD後の有効な条件数は
+提案手法による数値安定化について，第3章の第\ref{subsec:tsvd_perturbation}項の摂動解析を用いて考察する．ここでは反復番号を省略し，リーマンヘシアンの行列表現とリーマン勾配をそれぞれ $\bm{H}$ および $\bm{g}$ と表す．閾値 $\tau$ 以上の特異値の個数を $k$（$k\geq1$）とすると，式\eqref{eq:tsvd_condition_cap}より，TSVD後の有効な条件数は
 \begin{equation}
     \|\bm{H}\|_2\|\bm{H}^{\tau,\dagger}\|_2
     =\frac{\sigma_1}{\sigma_k}\leq\frac{1}{\varepsilon}
@@ -1089,7 +1196,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 \end{equation}
 が成り立つ．一方，正則な $\bm{H}$ に対して従来手法を用いた場合の上界は $\|\Delta\bm{g}\|_2/\sigma_K$ となる．したがって，特異値が実際に打ち切られる場合，提案手法ではリーマン勾配の摂動に対する更新方向の最大増幅率を低減できる．なお，相対閾値は行列のスケールに対する増幅率を制御するものであり，$\sigma_1$ 自体が極めて小さい場合に絶対的な増幅率まで一定値以下に抑えるものではない．
 
-さらに，リーマンヘシアンにも摂動 $\Delta\bm{H}$ が加わる場合には，\ref{subsec:tsvd_perturbation}項における
+さらに，リーマンヘシアンにも摂動 $\Delta\bm{H}$ が加わる場合には，第3章の第\ref{subsec:tsvd_perturbation}項における
 \begin{equation}
     \eta_k=\frac{\|\Delta\bm{H}\|_2}{\sigma_k},\qquad
     \omega_k=\frac{\sigma_{k+1}}{\sigma_k}
@@ -1117,8 +1224,20 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 \end{equation}
 で与えられる．したがって，必要な方向の成分まで打ち切った場合には，更新方向の近似誤差が大きくなる可能性がある．提案手法は，このような近似誤差と引き換えに，逆演算における誤差の増幅を抑制する手法である．特に，式\eqref{eq:tmse_newton_proposed}は打ち切り行列に基づく更新であり，常に厳密な接空間上のニュートン方向を与えることや，従来のニュートン法の局所二次収束性がそのまま維持されることは，以上の摂動評価からは保証されない．
 
-以上，本章では，悪条件な線形逆問題に対するTSVDの摂動抑制効果に基づき，リーマンヘシアンの条件数に応じて逆演算をTSVDに基づく擬似逆演算へ切り替えるTMSE窓設計手法を提案した．本手法では，元の目的関数およびタイト窓の制約条件を変更することなく，微小特異値に起因するニュートン方向の数値不安定性の抑制を図る．提案手法によって広範囲のメインローブ幅に対して安定的にTMSE窓を設計できることについては，次章の数値実験により検証する．
+以上，本章では，悪条件な線形逆問題に対するTSVDの摂動抑制効果に基づき，リーマンヘシアンの条件数に応じて逆演算をTSVDに基づく擬似逆演算へ切り替えるTMSE窓設計手法を提案した．本手法では，元の目的関数およびタイト窓の制約条件を変更することなく，微小特異値に起因するニュートン方向の数値不安定性の抑制を図る．提案手法によって広範囲のメインローブ幅に対して安定的にTMSE窓を設計できることについては，第\ref{sec:experiment}節の数値実験により検証する．
 
+\section{数値実験}
+\label{sec:experiment}
+
+本節では，提案手法の有効性を検証するための数値実験の設計について述べる．実験結果については，今後本節に追加する．
+
+\subsection{実験条件}
+
+窓長を$K=29,2^{10},2^{11}$，シフト量を$a=K/8,K/4,K/2$とし，メインローブ幅を$p=1/K,2/K,\ldots,(K-1)/K$のように拡大させながらTMSE窓を設計する．提案手法における条件数とTSVDの閾値は$c=10^{7}$，$\tau=\sigma_{1}\times10^{-10}$とする．数値安定性を確認するために，ニュートン法は収束後も100回までは反復計算を行う．
+
+\subsection{評価方法}
+
+従来手法（逆行列によるニュートン方向の計算）と提案手法で設計したTMSE窓について，窓の時間領域における形状と周波数応答を比較する．メインローブ幅$p$が大きい場合に，従来手法では窓の形状が歪み，サイドローブが増大するのに対し，提案手法では全ての$p$に対して歪みのない自然な形状の窓が求まり，低いサイドローブを維持できることを確認する．また，窓長$K$，シフト量$a$，メインローブ幅$p$の組み合わせごとに，提案手法が安定的にTMSE窓を設計できることを確認する．
 
 \chapter{考察および結論} \label{chap:summary}
 
