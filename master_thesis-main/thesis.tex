@@ -112,7 +112,7 @@ Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs ar
 \chapter{サイドローブエネルギー最小のタイト窓} \label{chap:method}
 本章では，まず第2.1節で本論文で用いる記号を定義する．その後，第2.2節ではSTFTとISTFTの理論を説明し，第2.3節では既存の窓関数とその性質について説明する．第2.4節では標準タイト窓について述べ，第2.5節ではリーマン多様体上のニュートン法によるサイドローブエネルギー最小のタイト窓（Tight Minimum Sidelobe Energy Window: TMSE窓）の設計法を説明する．さらに第2.6節では，設計されたTMSE窓が大域的最適解であるための十分条件を示し，第2.7節ではTMSE窓の対称性を利用した計算量削減手法について述べる．
 \section{数学的表記}
-$\mathbb R$，$\mathbb C$，$\mathbb N$をそれぞれ実数，複素数，自然数全体の集合とする． $\mathbbm i \in \mathbb C$は$\mathbbm i ^2 = -1$を満たす虚数単位とし，任意の$c \in \mathbb C$に対してその複素共役を$\bar c$で表す．ベクトルと行列をそれぞれ太字の小文字と大文字で表し，ベクトル$\bm{x}:=(x[l])\in\mathbb C^{L}$の$\ell_2$ノルムを$\lVert\bm{x}\rVert_2:=\sqrt{\sum_{l}|x[l]|^2}$と定義する．ベクトルと行列の転置を$(\cdot)^{\mathrm{T}}$，複素共役転置を$(\cdot)^{\mathrm{H}}$で表し，床関数と天井関数をそれぞれ$\lfloor \cdot \rfloor$，$\lceil \cdot \rceil$で表す．$N$次の単位行列を$\bm{I}_{N}\in\{0,1\}^{N\times N}$で表し，すべての成分が0である行列を$\bm{O}_{M\times N}$で表す．$\mathbb R^N$に含まれる半径$r$の球面を$\mathcal S^{N-1}_{r}=\{\bm{x}\in\mathbb R^{N}\,|\,\lVert \bm{x}\rVert_{2}=r\}$と表し，漸近的なオーダーを$\mathcal O(\cdot)$で表す．行列$\bm{A}\in\mathbb R^{m\times n}$の2-ノルム（作用素ノルム）を$\lVert\bm{A}\rVert_2:=\max_{\bm{x}\neq\bm{0}}\lVert\bm{A}\bm{x}\rVert_2/\lVert\bm{x}\rVert_2$と定義する．実対称行列$\bm{A}\in\mathbb R^{N\times N}$が半正定値であることを$\bm{A}\succeq\bm{O}_N$と表す．ただし，$\bm{O}_N:=\bm{O}_{N\times N}$とする．行列$\bm{A}$の列空間および零空間を，それぞれ$\mathcal{R}(\bm{A})$，$\mathcal{N}(\bm{A})$で表し，行列$\bm{A}$のランクを$\operatorname{rank}(\bm{A})$で表す．また，行列またはベクトル$\bm{A}_1,\ldots,\bm{A}_n$を対角ブロックに持つブロック対角行列を$\operatorname{blkdiag}(\bm{A}_1,\ldots,\bm{A}_n)$で表す．
+$\mathbb R$，$\mathbb C$，$\mathbb N$をそれぞれ実数，複素数，自然数全体の集合とする． $\mathbbm i \in \mathbb C$は$\mathbbm i ^2 = -1$を満たす虚数単位とし，任意の$c \in \mathbb C$に対してその複素共役を$\bar c$で表す．ベクトルと行列をそれぞれ太字の小文字と大文字で表し，ベクトル$\bm{x}:=(x[l])\in\mathbb C^{L}$の$\ell_2$ノルムを$\lVert\bm{x}\rVert_2:=\sqrt{\sum_{l}|x[l]|^2}$と定義する．ベクトルと行列の転置を$(\cdot)^{\mathrm{T}}$，複素共役転置を$(\cdot)^{\mathrm{H}}$で表し，床関数と天井関数をそれぞれ$\lfloor \cdot \rfloor$，$\lceil \cdot \rceil$で表す．$N$次の単位行列を$\bm{I}_{N}\in\{0,1\}^{N\times N}$で表し，すべての成分が0である行列を$\bm{O}_{M\times N}$で表す．$\mathbb R^N$に含まれる半径$r$の球面を$\mathcal S^{N-1}_{r}=\{\bm{x}\in\mathbb R^{N}\,|\,\lVert \bm{x}\rVert_{2}=r\}$と表し，漸近的なオーダーを$\mathcal O(\cdot)$で表す．行列$\bm{A}\in\mathbb R^{m\times n}$の作用素ノルムを$\lVert\bm{A}\rVert_{\mathrm{op}}:=\max_{\bm{x}\neq\bm{0}}\lVert\bm{A}\bm{x}\rVert_2/\lVert\bm{x}\rVert_2$と定義する．これは$\bm{A}$の最大特異値に等しい．実対称行列$\bm{A}\in\mathbb R^{N\times N}$が半正定値であることを$\bm{A}\succeq\bm{O}_N$と表す．ただし，$\bm{O}_N:=\bm{O}_{N\times N}$とする．行列$\bm{A}$の列空間および零空間を，それぞれ$\mathcal{R}(\bm{A})$，$\mathcal{N}(\bm{A})$で表し，行列$\bm{A}$のランクを$\operatorname{rank}(\bm{A})$で表す．また，行列またはベクトル$\bm{A}_1,\ldots,\bm{A}_n$を対角ブロックに持つブロック対角行列を$\operatorname{blkdiag}(\bm{A}_1,\ldots,\bm{A}_n)$で表す．
 \section{短時間フーリエ変換・逆短時間フーリエ変換}
 長さ$L$の離散時間信号をベクトル$\bm{x}:=(x[0],x[1],\ldots,x[L-1])^{\mathrm{T}}\in\mathbb C^{L}$，長さ$K( < L)$の窓関数をベクトル$\bm{w}:=(w[0],w[1],\ldots,w[K-1])^{\mathrm{T}}\in\mathbb C^{K}$で表す．
 STFTのシフト量を$a$，周波数ビン数を$M$とする．ただし本論文では，$0<a<K\leq M \leq L$を満たすものとする．このとき離散信号$\bm x$の窓関数$\bm w$を用いたSTFTは
@@ -680,400 +680,288 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
 \subsection{線形逆問題における条件数と誤差増幅の関係}
 \label{subsec:condition_error}
 
-一般に，行列 $\bm{A}\in\mathbb{R}^{m\times n}$（$m\geq n$）とベクトル $\bm{b}\in\mathbb{R}^{m}$ が与えられたとき，線形方程式
+行列 $\bm{A}\in\mathbb{R}^{m\times n}$（$m\geq n$）とベクトル $\bm{b}\in\mathbb{R}^{m}$ に対して，線形方程式
 \begin{equation}
     \bm{A}\bm{x}=\bm{b}
     \label{eq:tsvd_linear_system}
 \end{equation}
-を満たす $\bm{x}\in\mathbb{R}^{n}$ を求める線形逆問題を考える．本項では$m\geq n$の場合を扱う．
-%ただし，以下で述べる擬似逆行列の定義および最小ノルム最小二乗解の導出は$m<n$の場合にも同様に適用できる．
-特に$m=n$かつ$\bm A$が正則な場合には，式\eqref{eq:tsvd_linear_system}の解は一意に存在し，$\bm x = \bm A^{-1}\bm b$と表される．一方，$m=n$かつ$\bm A$が特異行列である場合，式\eqref{eq:tsvd_linear_system}を満たす解は存在しないか，あるいは一意には定まらない．また，$m>n$の場合には，未知数の数よりも方程式の数が多くなる．このような問題を優決定問題と呼ぶ．特に，$\bm{b}$が$\bm{A}$の列空間$\mathcal{R}(\bm{A})$に属さない場合には，式\eqref{eq:tsvd_linear_system}を厳密に満たす解は存在しない．このような場合にも解を定義するために，式\eqref{eq:tsvd_linear_system}の両辺の差である残差のノルムを最小化する最小二乗法
+を考える．$\bm{b}$ が $\bm{A}$ の列空間 $\mathcal{R}(\bm{A})$ に属さない場合には厳密解が存在しないため，残差ノルムを最小化する最小二乗問題
 \begin{equation}
     \underset{\bm{x}\in\mathbb{R}^{n}}{\operatorname{minimize}}
     \ \lVert\bm{A}\bm{x}-\bm{b}\rVert_2^2
     \label{eq:tsvd_ls}
 \end{equation}
-を考える．最小二乗解が一意に定まらない場合には，その中でユークリッドノルムが最小となる解を採用することを考える．この解は最小ノルム最小二乗解と呼ばれ，Moore--Penroseの擬似逆行列を用いて表される．
-行列 $\bm{A}$ の特異値分解（Singular Value Decomposition: SVD）を
+を考える．$\bm{A}$ が列フルランクであれば最小二乗解は一意であり，後述の擬似逆行列を用いて $\hat{\bm{x}}=\bm{A}^{\dagger}\bm{b}=(\bm{A}^{\mathrm{T}}\bm{A})^{-1}\bm{A}^{\mathrm{T}}\bm{b}$ と表される．一方，$\bm{A}$ のランクが $n$ 未満の場合には最小二乗解は一意に定まらないため，その中でノルムが最小の解（最小ノルム最小二乗解）を採用する．
+
+$\bm{A}$ の特異値分解（Singular Value Decomposition: SVD）を
 \begin{equation}
     \bm{A}=\bm{U}\bm{\Sigma}\bm{V}^{\mathrm{T}}
-    =\sum_{j=1}^{r}\sigma_j\bm{u}_j\bm{v}_j^{\mathrm{T}}
+    =\sum_{j=1}^{r}\sigma_j\bm{u}_j\bm{v}_j^{\mathrm{T}},
+    \qquad
+    \sigma_1\geq\cdots\geq\sigma_r>0,\quad \sigma_j=0\ (r<j\leq n)
     \label{eq:tsvd_svd}
 \end{equation}
-とする．ここで，$\bm{U}=(\bm{u}_1,\ldots,\bm{u}_m)\in\mathbb{R}^{m\times m}$ および $\bm{V}=(\bm{v}_1,\ldots,\bm{v}_n)\in\mathbb{R}^{n\times n}$ は直交行列，$\bm{\Sigma}\in\mathbb{R}^{m\times n}$ は対角成分に特異値を持つ矩形対角行列である．また，$r=\operatorname{rank}(\bm{A})$ とし，特異値を
-\begin{equation}
-    \sigma_1\geq\sigma_2\geq\cdots\geq\sigma_r>0,
-    \qquad \sigma_j=0\quad(r<j\leq n)
-\end{equation}
-のように降順に並べる．なお，$m\geq n$の場合，特異値は$n$個存在する．$\bm{A}$ のMoore--Penrose擬似逆行列は
+とする．ここで，$\bm{U}\in\mathbb{R}^{m\times m}$ および $\bm{V}\in\mathbb{R}^{n\times n}$ は直交行列，$r=\operatorname{rank}(\bm{A})$ である．Moore--Penrose擬似逆行列は
 \begin{equation}
     \bm{A}^{\dagger}
-    :=\bm{V}\bm \Sigma^{\dagger} \bm U^{\mathrm{T}}=\sum_{j=1}^{r}\frac{1}{\sigma_j}\bm{v}_j\bm{u}_j^{\mathrm{T}}
+    :=\bm{V}\bm{\Sigma}^{\dagger}\bm{U}^{\mathrm{T}}
+    =\sum_{j=1}^{r}\frac{1}{\sigma_j}\bm{v}_j\bm{u}_j^{\mathrm{T}}
     \label{eq:tsvd_pinv}
 \end{equation}
-と表され，行列$\bm{\Sigma}^{\dagger}\in \mathbb R^{n\times m}$は
+で定義される．ただし，$\bm{\Sigma}^{\dagger}\in\mathbb{R}^{n\times m}$ は，非零特異値の逆数を対角成分に持ち，それ以外を0とする矩形対角行列である．式\eqref{eq:tsvd_pinv}の行列はMoore--Penroseの4条件を満たす唯一の行列であり，正則な正方行列に対しては $\bm{A}^{\dagger}=\bm{A}^{-1}$ となる．最小ノルム最小二乗解は
 \begin{equation}
-    \bm{\Sigma}^{\dagger}:=\operatorname{diag}(\sigma_j^{\dagger})_j\mbox{, }\quad
-\sigma_j^{\dagger}:=
-   \left\{ \begin{aligned}
-        &1/\sigma_j && \text{if } \sigma_j>0\\
-        &0 && \text{if } \sigma_j=0
-    \end{aligned}\right.
-\end{equation}
-で与えられる．ここで，$\bm{\Sigma}^{\dagger}\in\mathbb R^{n\times m}$は，第$j$対角成分が$\sigma_j^{\dagger}$であり，非対角成分がすべて$0$である矩形対角行列である．
-    一般に，Moore--Penrose擬似逆行列$\bm{A}^{\dagger}$は，以下の4つの条件
-\begin{align}
-    \bm{A}\bm{A}^{\dagger}\bm{A}
-    &=\bm{A},\\
-    \bm{A}^{\dagger}\bm{A}\bm{A}^{\dagger}
-    &=\bm{A}^{\dagger},\\
-    (\bm{A}\bm{A}^{\dagger})^{\mathrm T}
-    &=\bm{A}\bm{A}^{\dagger},\\
-    (\bm{A}^{\dagger}\bm{A})^{\mathrm T}
-    &=\bm{A}^{\dagger}\bm{A}
-\end{align}
-を満たす唯一の行列として定義される．式\eqref{eq:tsvd_pinv}で与えられる行列はこれらの条件をすべて満たす．また，後ろの2条件より，$\bm{A}\bm{A}^{\dagger}=\sum_{j=1}^{r}\bm{u}_j\bm{u}_j^{\mathrm T}$および$\bm{A}^{\dagger}\bm{A}=\sum_{j=1}^{r}\bm{v}_j\bm{v}_j^{\mathrm T}$が成り立ち，それぞれ$\bm{A}$の列空間および行空間への直交射影を表す．
-式\eqref{eq:tsvd_ls}の最小ノルム最小二乗解は
-\begin{equation}
-    \bm{x}^{\dagger}=\bm{A}^{\dagger}\bm{b}
+    \bm{x}^{*}=\bm{A}^{\dagger}\bm{b}
     =\sum_{j=1}^{r}\frac{\bm{u}_j^{\mathrm{T}}\bm{b}}{\sigma_j}\bm{v}_j
     \label{eq:tsvd_ls_solution}
 \end{equation}
-となる．これは，直交行列によるノルムの不変性から得られる．$\bm A$が列フルランクである場合には式\eqref{eq:tsvd_pinv}は通常の最小二乗解を与え，さらに正則な正方行列の場合には$\bm A^{\\dagger}=\bm A^{-1}$となる．このように，Moore--Penroseの擬似逆行列は通常の逆行列が定義されない行列に対しても逆行列の概念を一般の行列に拡張したものである．ただし，数学的に擬似逆行列が存在することと，有限精度計算によってそれを高い精度で計算できることは異なる問題である．
-式\eqref{eq:tsvd_ls_solution}より，最小ノルム最小二乗解は，行列$\bm{A}$の非零特異値に対応する右特異ベクトルの線形結合として表されることが分かる．特に，各右特異ベクトル$\bm{v}_j$に対応する係数は，右辺ベクトル$\bm{b}$の左特異ベクトル$\bm{u}_j$方向の成分を特異値$\sigma_j$で除した値となる．したがって，非零特異値の中に極めて小さな値が存在する場合，その特異値に対応する成分が大きく増幅される可能性がある．以下では，この性質に着目し，係数行列および右辺ベクトルに含まれる摂動が，擬似逆行列および最小二乗解に与える影響について述べる．
-ここで，$\bm{b}$ に摂動 $\bm{e}\in\mathbb{R}^{m}$ が加わった場合を考える．摂動後の右辺ベクトルを$\overline{\bm{b}}:=\bm{b}+\bm{e}$とする．行列 $\bm{A}$ を固定すると，摂動後の解 $\overline{\bm{x}}^{\dagger}$ と摂動前の解との差は
-\begin{equation}
-    \overline{\bm{x}}^{\dagger}-\bm{x}^{\dagger}
-    =\bm{A}^{\dagger}\bm{e}
-    =\sum_{j=1}^{r}\frac{\bm{u}_j^{\mathrm{T}}\bm{e}}{\sigma_j}\bm{v}_j
-    \label{eq:tsvd_rhs_error_components}
-\end{equation}
-となる．式\eqref{eq:tsvd_rhs_error_components}より，$\sigma_j$ が小さい場合には，$\bm{e}$ の $\bm{u}_j$ 方向の成分が $1/\sigma_j$ 倍されるため，$\bm{b}$ に含まれる微小な誤差が解において大きく増幅される可能性がある．特に，
-\begin{equation}
-    \lVert\overline{\bm{x}}^{\dagger}-\bm{x}^{\dagger}\rVert_2
-    \leq\lVert\bm{A}^{\dagger}\rVert_2\lVert\bm{e}\rVert_2
-    =\frac{\lVert\bm{e}\rVert_2}{\sigma_r}
-    \label{eq:tsvd_rhs_error_absolute}
-\end{equation}
-が成り立つ（$r\geq1$）．
+と表される（導出は付録\ref{chap:hansen_appendix}参照）．式\eqref{eq:tsvd_ls_solution}より，解の $\bm{v}_j$ 方向成分は $\bm{b}$ の $\bm{u}_j$ 方向成分を $\sigma_j$ で除した値となるため，小さな特異値に対応する成分は大きく増幅され得る．
 
-次に，TMSE窓設計におけるニュートン方程式を想定し，$m=n$ かつ $\bm{A}$ が正則であると仮定する．このとき，$\bm{A}^{\dagger}=\bm{A}^{-1}$ であり，$\bm{A}$ の2-ノルムに関する条件数は
+以下，摂動 $\bm{E}\in\mathbb{R}^{m\times n}$，$\bm{e}\in\mathbb{R}^{m}$ に対して $\widetilde{\bm{A}}=\bm{A}+\bm{E}$，$\widetilde{\bm{b}}=\bm{b}+\bm{e}$ とし，$\widetilde{\bm{x}}^{*}=\widetilde{\bm{A}}^{\dagger}\widetilde{\bm{b}}$ とする．誤差は
 \begin{equation}
-    \kappa(\bm{A})
-    :=\lVert\bm{A}\rVert_2\lVert\bm{A}^{-1}\rVert_2
-    =\frac{\sigma_1}{\sigma_n}
+    \widetilde{\bm{x}}^{*}-\bm{x}^{*}
+    =(\widetilde{\bm{A}}^{\dagger}-\bm{A}^{\dagger})\bm{b}
+    +\widetilde{\bm{A}}^{\dagger}\bm{e}
+    \label{eq:tsvd_error_decomposition}
+\end{equation}
+と分解できる．行列の条件数および有効条件数を
+\begin{equation}
+    \kappa(\bm{A}):=
+    \begin{cases}
+        \sigma_1/\sigma_n, & r=n,\\
+        \infty, & r<n,
+    \end{cases}
+    \qquad
+    \kappa_r:=\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}
+    =\frac{\sigma_1}{\sigma_r}
     \label{eq:tsvd_cond}
 \end{equation}
-と定義される．特異な正方行列に対しては $\kappa(\bm{A})=\infty$ とする．$\bm{x}=\bm{A}^{-1}\bm{b}\neq\bm{0}$ のとき，$\lVert\bm{b}\rVert_2\leq\lVert\bm{A}\rVert_2\lVert\bm{x}\rVert_2$ と式\eqref{eq:tsvd_rhs_error_absolute}から，
+と定義する．$\kappa_r$ は非零特異値のみを考慮した条件数であり，$r=n$ のとき $\kappa_r=\kappa(\bm{A})$ である．$\kappa_r$ が大きい行列は悪条件（ill-conditioned）であるといい，摂動に対する感度が高い．
+
+まず，右辺のみに摂動がある場合（$\bm{E}=\bm{O}$）を考える．このとき
 \begin{equation}
-    \frac{\lVert\overline{\bm{x}}-\bm{x}\rVert_2}{\lVert\bm{x}\rVert_2}
-    \leq\kappa(\bm{A})\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{b}\rVert_2}
+    \widetilde{\bm{x}}^{*}-\bm{x}^{*}
+    =\bm{A}^{\dagger}\bm{e}
+    =\sum_{j=1}^{r}\frac{\bm{u}_j^{\mathrm{T}}\bm{e}}{\sigma_j}\bm{v}_j,
+    \qquad
+    \lVert\widetilde{\bm{x}}^{*}-\bm{x}^{*}\rVert_2
+    \leq\frac{\lVert\bm{e}\rVert_2}{\sigma_r}
+    \label{eq:tsvd_rhs_error_absolute}
+\end{equation}
+が成り立つ．すなわち，誤差の最大増幅率は最小非零特異値の逆数 $1/\sigma_r$ である．$\bm{b}^{*}:=\bm{A}\bm{x}^{*}$ とおくと，$\bm{x}^{*}\neq\bm{0}$ のとき相対誤差は
+\begin{equation}
+    \frac{\lVert\widetilde{\bm{x}}^{*}-\bm{x}^{*}\rVert_2}
+    {\lVert\bm{x}^{*}\rVert_2}
+    \leq\kappa_r\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{b}^{*}\rVert_2}
     \label{eq:tsvd_rhs_error_relative}
 \end{equation}
-が得られる．
+と評価できる．
 
-さらに，行列 $\bm{A}$ にも摂動 $\bm{E}\in\mathbb{R}^{n\times n}$ が加わる場合を考える．摂動後の行列およびベクトルを
+次に，行列の摂動を考える．特異値に関するWeylの不等式
 \begin{equation}
-    \overline{\bm{A}}=\bm{A}+\bm{E},\qquad
-    \overline{\bm{b}}=\bm{b}+\bm{e}
+    |\widetilde{\sigma}_j-\sigma_j|\leq\lVert\bm{E}\rVert_{\mathrm{op}},
+    \qquad j=1,\ldots,n
+    \label{eq:tsvd_weyl}
 \end{equation}
-とする．$\lVert\bm{A}^{-1}\rVert_2\lVert\bm{E}\rVert_2<1$ を仮定すると，$\overline{\bm{A}}$ は正則であり，
+が成り立つ．ただし，$\widetilde{\sigma}_j$ は $\widetilde{\bm{A}}$ の第 $j$ 特異値である．ランクが保存される場合（$\operatorname{rank}(\widetilde{\bm{A}})=\operatorname{rank}(\bm{A})=r$）に
 \begin{equation}
-    \lVert\overline{\bm{A}}^{-1}\rVert_2
-    \leq\frac{\lVert\bm{A}^{-1}\rVert_2}{1-\lVert\bm{A}^{-1}\rVert_2\lVert\bm{E}\rVert_2}
-    \label{eq:tsvd_inv_bound}
+    \eta_r:=\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}\lVert\bm{E}\rVert_{\mathrm{op}}
+    =\frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\sigma_r}
+    =\kappa_r\frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\lVert\bm{A}\rVert_{\mathrm{op}}}
+    \label{eq:tsvd_eta_r}
 \end{equation}
-が成り立つ．これは，$\overline{\bm{A}}=\bm{A}(\bm{I}_n+\bm{A}^{-1}\bm{E})$ と変形し，$\bm{I}_n+\bm{A}^{-1}\bm{E}$ の逆行列をノイマン級数で表すことにより得られる．一方，$\overline{\bm{x}}=\overline{\bm{A}}^{-1}\overline{\bm{b}}$ とすると，
-\begin{align}
-    \overline{\bm{A}}(\overline{\bm{x}}-\bm{x})
-    &=\bm{e}-\bm{E}\bm{x},\\
-    \overline{\bm{x}}-\bm{x}
-    &=\overline{\bm{A}}^{-1}(\bm{e}-\bm{E}\bm{x})
-    \label{eq:tsvd_inv_diff}
-\end{align}
-となる．よって，式\eqref{eq:tsvd_inv_bound}を用いることにより，
-\begin{align}
-    \frac{\lVert\overline{\bm{x}}-\bm{x}\rVert_2}{\lVert\bm{x}\rVert_2}
-    &\leq\lVert\overline{\bm{A}}^{-1}\rVert_2
-    \left(\lVert\bm{E}\rVert_2+\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{x}\rVert_2}\right)\\
-    &\leq\frac{\kappa(\bm{A})}
-    {1-\kappa(\bm{A})\dfrac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}}
-    \left(\frac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}
-    +\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{b}\rVert_2}\right)
-    \label{eq:tsvd_joint_error}
-\end{align}
-が得られる．ここで，係数行列および右辺ベクトルの相対摂動をそれぞれ$\varepsilon_A:=\lVert\bm{E}\rVert_2/\lVert\bm{A}\rVert_2$，$\varepsilon_b:=\lVert\bm{e}\rVert_2/\lVert\bm{b}\rVert_2$と表す．$\kappa(\bm{A})\varepsilon_A$が1よりも十分小さい場合，式\eqref{eq:tsvd_joint_error}の右辺の分母はほぼ1となるため，解の相対誤差の上界は，係数行列および右辺ベクトルの相対摂動の和を条件数倍した値によって近似できる．一方，$\kappa(\bm{A})\varepsilon_A$が1に近づくにつれて，分母は0に近づくため，相対誤差の上界は急激に増大する．さらに，$\kappa(\bm{A})\varepsilon_A\geq1$の場合には，摂動後の係数行列の正則性が本評価の仮定からは保証されず，式\eqref{eq:tsvd_joint_error}を適用することはできない．また，逆行列自体の摂動についても，
+とおく．$\eta_r<1$ であれば
 \begin{equation}
-    \overline{\bm{A}}^{-1}-\bm{A}^{-1}
-    =-\overline{\bm{A}}^{-1}\bm{E}\bm{A}^{-1}
+    \lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}
+    \leq\frac{\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}}{1-\eta_r},
+    \qquad
+    \lVert\widetilde{\bm{A}}^{\dagger}-\bm{A}^{\dagger}\rVert_{\mathrm{op}}
+    \leq\lVert\bm{E}\rVert_{\mathrm{op}}
+    \bigl(\lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}
+    +\lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}^2
+    +\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}^2\bigr)
+    \label{eq:tsvd_pinv_perturbation}
 \end{equation}
-が成り立つため，
+が成り立ち，擬似逆行列の相対摂動は
 \begin{equation}
-    \frac{\lVert\overline{\bm{A}}^{-1}-\bm{A}^{-1}\rVert_2}
-    {\lVert\bm{A}^{-1}\rVert_2}
-    \leq\frac{\kappa(\bm{A})\dfrac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}}
-    {1-\kappa(\bm{A})\dfrac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}}
+    \frac{\lVert\widetilde{\bm{A}}^{\dagger}-\bm{A}^{\dagger}\rVert_{\mathrm{op}}}
+    {\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}}
+    \leq\frac{3\eta_r}{(1-\eta_r)^2}
+    =\frac{3\kappa_r}{(1-\eta_r)^2}
+    \frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\lVert\bm{A}\rVert_{\mathrm{op}}}
     \label{eq:tsvd_inverse_relative}
 \end{equation}
-となる．以上の結果は，行列の条件数が大きい場合には，行列および右辺ベクトルの相対的に小さな摂動によっても，解や逆行列に大きな誤差が生じ得ることを示している．さらに，条件数は，行列が特異行列となるまでの距離という観点からも解釈できる．正則な行列$\bm{A}\in\mathbb R^{n\times n}$に対して，
-\begin{equation}
-    \min_{\operatorname{rank}(\bm{A}+\bm{E})<n}
-    \lVert\bm{E}\rVert_2
-    =\sigma_n
-    \label{eq:tsvd_singular_distance}
-\end{equation}
-が成り立つ．したがって，
-\begin{equation}
-    \min_{\operatorname{rank}(\bm{A}+\bm{E})<n}
-    \frac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}
-    =\frac{1}{\kappa(\bm{A})}
-    \label{eq:tsvd_singular_distance_relative}
-\end{equation}
-となる．このことから，条件数の大きな行列は，相対的に小さな摂動によって特異行列となり得る行列であることが分かる．有限精度演算においては，数学的には正則な行列であっても，数値的にはランク落ちした行列と区別することが困難になる場合がある．ただし，条件数は摂動に対する解の感度を最悪の場合における誤差増幅の程度を表す指標であり，条件数が大きい場合に必ず大きな誤差が生じることを意味するものではない．実際の誤差の大きさは，摂動のノルムだけでなく，摂動と特異ベクトルとの方向関係にも依存する．特に，有限精度演算においては，行列や右辺ベクトルの計算時に丸め誤差が生じるため，条件数の大きな行列に対する逆演算には注意が必要となる．
+と評価できる（組み立ては付録\ref{chap:hansen_appendix}参照）．式\eqref{eq:tsvd_error_decomposition}と合わせると，同時摂動に対する絶対誤差および相対誤差（$\bm{x}^{*}\neq\bm{0}$）は
+\begin{align}
+    \lVert\widetilde{\bm{x}}^{*}-\bm{x}^{*}\rVert_2
+    &\leq\frac{3\eta_r}{(1-\eta_r)^2}
+    \lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}\lVert\bm{b}\rVert_2
+    +\frac{\lVert\bm{e}\rVert_2}{\sigma_r(1-\eta_r)},
+    \label{eq:tsvd_joint_absolute_general}\\
+    \frac{\lVert\widetilde{\bm{x}}^{*}-\bm{x}^{*}\rVert_2}
+    {\lVert\bm{x}^{*}\rVert_2}
+    &\leq\frac{3\eta_r}{(1-\eta_r)^2}
+    \frac{\kappa_r\lVert\bm{b}\rVert_2}
+    {\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{x}^{*}\rVert_2}
+    +\frac{\kappa_r}{1-\eta_r}
+    \frac{\lVert\bm{e}\rVert_2}
+    {\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{x}^{*}\rVert_2}
+    \label{eq:tsvd_joint_error}
+\end{align}
+と評価できる．$\eta_r$ が1に近づくにつれてこれらの上界は急激に増大し，$\eta_r\geq1$ では本評価は適用できない．$\eta_r=\lVert\bm{E}\rVert_{\mathrm{op}}/\sigma_r$ であるため，$\sigma_r$ が小さいほど，同じ大きさの摂動でも $\eta_r$ は大きくなりやすい．
 
-また，行列のランクが摂動によって変化する場合には，擬似逆行列が不連続に変化することに注意する必要がある．例えば，
-\begin{equation}
-    \bm{A}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
-    \bm{E}=\begin{pmatrix}0&0\\0&\delta\end{pmatrix}\quad(\delta>0)
-\end{equation}
-とすると，$\bm{A}$の擬似逆行列は$\bm{A}^{\dagger}=\bm{A}$であるのに対し，摂動後の行列$\overline{\bm{A}}=\bm{A}+\bm{E}$の擬似逆行列は
-\begin{equation}
-    \overline{\bm{A}}^{\dagger}=\begin{pmatrix}1&0\\0&1/\delta\end{pmatrix}
-\end{equation}
-となる．したがって，$\delta\to0$としても$\overline{\bm{A}}^{\dagger}$は$\bm{A}^{\dagger}$に収束せず，擬似逆行列はランクが変化する摂動に対して不連続である．このことは，微小な特異値をそのまま逆演算に用いることの危険性を示している．
-
-有限精度演算では，理論上0となるべき特異値が微小な非零の値として計算される場合がある．そのような特異値をそのまま逆演算に用いると，数値計算誤差が著しく増幅される可能性がある．したがって，特異値が厳密に0であるか否かだけでなく，数値計算上十分に大きな値であるかどうかを考慮することが重要となる．
-次項では，このような微小特異値に起因する誤差増幅を抑制する手法として，TSVDによる正則化について述べる．
+なお，ランクが摂動によって変化する場合には擬似逆行列は不連続に変化し得る．例えば $\bm{A}=\operatorname{diag}(1,0)$ に $\bm{E}=\operatorname{diag}(0,\delta)$（$\delta>0$）を加えると $\widetilde{\bm{A}}^{\dagger}=\operatorname{diag}(1,1/\delta)$ となり，$\delta\to0$ でも $\bm{A}^{\dagger}$ に収束しない．有限精度演算では理論上0の特異値が微小な非零値として計算される場合があり，そのような特異値をそのまま逆演算に用いると誤差が著しく増幅される可能性がある．次項では，この増幅を抑制するTSVDによる正則化について述べる．
 
 \subsection{打ち切り特異値分解による線形逆問題の正則化}
 \label{subsec:tsvd_regularization}
 
-前項で述べたように，行列 $\bm{A}$ が微小な特異値を持つ場合，逆演算において誤差が増幅される可能性がある．このような問題に対して，Hansen\cite{Hansen1987}は，悪条件な線形最小二乗問題に対する正則化手法としてTSVDを検討している．TSVDでは，行列 $\bm{A}$ の特異値のうち小さなものを無視することで，元の問題を近似する，摂動に対してより安定な問題を構成する．ただし，TSVDによって得られる解は，元の線形方程式の厳密解あるいは最小ノルム最小二乗解とは一般に一致しないため，安定性の向上と近似精度との間にはトレードオフが存在することに注意されたい．
+Hansen\cite{Hansen1987}は，悪条件な線形最小二乗問題に対する正則化手法としてTSVDを検討している．TSVDでは小さな特異値を無視することで摂動に対して安定な近似問題を構成するが，得られる解は元の最小ノルム最小二乗解とは一般に一致しないため，安定性と近似精度の間にトレードオフが存在する．
 
-具体的には，式\eqref{eq:tsvd_svd}の特異値分解に対し，$1\leq k\leq r$ として，上位 $k$ 個の特異値のみを残した行列
+$1\leq k\leq r$ として，上位 $k$ 個の特異値のみを残した行列
 \begin{equation}
-    \bm{A}_k
-    :=\bm{U}\bm{\Sigma}_k\bm{V}^{\mathrm{T}}
-    =\sum_{j=1}^{k}\sigma_j\bm{u}_j\bm{v}_j^{\mathrm{T}}
-    \label{eq:tsvd_rankk}
-\end{equation}
-を構成する．ここで，$\bm{\Sigma}_k$ は $\bm{\Sigma}$ の第 $k+1$ 番目以降の特異値をすべて0に置き換えた行列であり，$\bm{A}_k$ のランクは $k$ となる．また，$\sigma_{n+1}:=0$ と定めると，
-\begin{equation}
-    \lVert\bm{A}-\bm{A}_k\rVert_2=\sigma_{k+1}
-    \label{eq:tsvd_approx_error}
-\end{equation}
-が成り立つ．したがって，打ち切られる特異値が十分小さい場合，行列 $\bm{A}_k$ は作用素ノルムの意味で $\bm{A}$ に近い行列となる．さらに，Eckart--Young--Mirskyの定理より，$\bm{A}_k$は作用素ノルムの意味で$\bm{A}$の最良ランク$k$近似の一つであり，
-\begin{equation}
-    \min_{\operatorname{rank}(\bm{B})\leq k}\lVert\bm{A}-\bm{B}\rVert_2=\lVert\bm{A}-\bm{A}_k\rVert_2=\sigma_{k+1}
-    \label{eq:tsvd_eym}
-\end{equation}
-が成り立つ．
-
-行列 $\bm{A}_k$ のMoore--Penrose擬似逆行列は
-\begin{equation}
+    \bm{A}_k:=\sum_{j=1}^{k}\sigma_j\bm{u}_j\bm{v}_j^{\mathrm{T}},
+    \qquad
     \bm{A}_k^{\dagger}
     =\sum_{j=1}^{k}\frac{1}{\sigma_j}\bm{v}_j\bm{u}_j^{\mathrm{T}}
-    \label{eq:tsvd_truncated_inverse}
+    \label{eq:tsvd_rankk}
 \end{equation}
-となる．TSVDを用いた解（以下，TSVD解と呼ぶ）は，$\bm{A}_k$ を係数行列とした線形最小二乗問題の最小ノルム解として
+を構成する．$\sigma_{n+1}:=0$ と定めると $\lVert\bm{A}-\bm{A}_k\rVert_{\mathrm{op}}=\sigma_{k+1}$ であり，Eckart--Young--Mirskyの定理より $\bm{A}_k$ は作用素ノルムの意味で $\bm{A}$ の最良ランク $k$ 近似の一つである．TSVD解を
 \begin{equation}
     \bm{x}_k:=\bm{A}_k^{\dagger}\bm{b}
     =\sum_{j=1}^{k}\frac{\bm{u}_j^{\mathrm{T}}\bm{b}}{\sigma_j}\bm{v}_j
     \label{eq:tsvd_solution}
 \end{equation}
-と定義される．このとき，$\bm{x}_k$ は，元の問題を $\operatorname{span}\{\bm{v}_1,\ldots,\bm{v}_k\}$ に制限した最小二乗問題の解ともみなすことができる．式\eqref{eq:tsvd_ls_solution}と式\eqref{eq:tsvd_solution}を比較すると，TSVDでは微小な特異値に対応する右特異ベクトル方向の成分が解から除去されることが分かる．すなわち，
+と定義する．式\eqref{eq:tsvd_ls_solution}と比較すると，TSVDは微小特異値に対応する成分を除去するフィルタリングと解釈できる\cite{Hansen1987}．TSVD後の有効条件数を
 \begin{equation}
-    \bm{x}_k=\sum_{j=1}^{r}f_j
-    \frac{\bm{u}_j^{\mathrm{T}}\bm{b}}{\sigma_j}\bm{v}_j,
-    \qquad
-    f_j=\begin{cases}1,&j\leq k,\\0,&j>k\end{cases}
-\end{equation}
-と表すことができ，TSVDは特異値に応じたフィルタリングとして解釈できる\cite{Hansen1987}．
-
-TSVD後の擬似逆行列の作用素ノルムは $\lVert\bm{A}_k^{\dagger}\rVert_2=1/\sigma_k$ となる．また，Hansen\cite{Hansen1987}にしたがって，TSVD後の有効条件数を
-\begin{equation}
-    \kappa_k:=\lVert\bm{A}\rVert_2\lVert\bm{A}_k^{\dagger}\rVert_2
+    \kappa_k:=\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}
     =\frac{\sigma_1}{\sigma_k}
     \label{eq:tsvd_effective_cond}
 \end{equation}
-と定義する．これは $\bm{A}_k$ の非零特異値のみを考慮した条件数であり，ランク落ちした正方行列の通常の逆行列に関する条件数とは区別する．なお，$k<n$の場合，$\bm{A}_k$は列フルランクではないため，$\bm{A}_k$そのものの通常の条件数が改善されるわけではない．ここで定義する$\kappa_k$は，TSVDによって保持された特異部分空間上における逆演算の感度を評価する量である．$k$ を小さくするほど $\kappa_k$ は単調非増加となるため，微小特異値に起因する誤差の増幅を抑制することができる．
-
-一方で，TSVD解と元の最小ノルム最小二乗解との差は
+と定義する．$\kappa_k$ は保持された特異部分空間上における逆演算の感度を表し，$k$ を小さくするほど単調非増加となる．一方，打ち切りによる解と残差の変化は
 \begin{equation}
-    \lVert\bm{x}^{\dagger}-\bm{x}_k\rVert_2^2
-    =\sum_{j=k+1}^{r}\frac{|\bm{u}_j^{\mathrm{T}}\bm{b}|^2}{\sigma_j^2}
-    \label{eq:tsvd_bias}
-\end{equation}
-となる．このため，打ち切る特異値が小さいことのみから，TSVD解が元の解に十分近いとは限らない．さらに，残差については
-\begin{equation}
+    \lVert\bm{x}^{*}-\bm{x}_k\rVert_2^2
+    =\sum_{j=k+1}^{r}\frac{|\bm{u}_j^{\mathrm{T}}\bm{b}|^2}{\sigma_j^2},
+    \qquad
     \lVert\bm{b}-\bm{A}\bm{x}_k\rVert_2^2
     =\sum_{j=k+1}^{m}|\bm{u}_j^{\mathrm{T}}\bm{b}|^2
-    \label{eq:tsvd_residual}
+    \label{eq:tsvd_bias}
 \end{equation}
-となる．したがって，TSVDを適用する際には，摂動の影響の抑制と，打ち切りによる解および残差の変化との間にトレードオフが存在することを考慮する必要がある．
-
-ここで，観測が$\bm{b}=\bm{A}\bm{x}+\bm{e}$と表され，$\bm{A}$が列フルランクである場合を考えると，TSVD解の誤差は
+となるため，打ち切る特異値が小さいことのみから $\bm{x}_k$ が元の解に近いとは限らない．観測が $\bm{b}=\bm{A}\bm{x}+\bm{e}$（$\bm{A}$ は列フルランク）と表される場合，誤差は
 \begin{equation}
-    \bm{x}_{k}-\bm{x}=-\sum_{j=k+1}^{n}(\bm{v}_{j}^{\mathrm{T}}\bm{x})\bm{v}_{j}+\sum_{j=1}^{k}\frac{\bm{u}_{j}^{\mathrm{T}}\bm{e}}{\sigma_{j}}\bm{v}_{j}
+    \bm{x}_k-\bm{x}
+    =-\sum_{j=k+1}^{n}(\bm{v}_j^{\mathrm{T}}\bm{x})\bm{v}_j
+    +\sum_{j=1}^{k}\frac{\bm{u}_j^{\mathrm{T}}\bm{e}}{\sigma_j}\bm{v}_j
     \label{eq:tsvd_error_decomp}
 \end{equation}
-と分解される．右辺第1項は打ち切りによって失われる真の解の成分であり，第2項は観測誤差が増幅された成分である．$k$を小さくするほど，第2項のノルムは単調非増加となる一方，第1項のノルムは単調非減少となる．したがって，TSVDの打ち切り位置は，この2つの誤差のトレードオフを考慮して選ぶ必要がある．なお，式\eqref{eq:tsvd_error_decomp}の右辺第1項と第2項は，互いに異なる右特異ベクトルによって張られる部分空間に属するため，直交する．したがって，
-\begin{equation}
-    \lVert\bm{x}_k-\bm{x}\rVert_2^2=\sum_{j=k+1}^{n}|\bm{v}_j^{\mathrm{T}}\bm{x}|^2+\sum_{j=1}^{k}\frac{|\bm{u}_j^{\mathrm{T}}\bm{e}|^2}{\sigma_j^2}
-    \label{eq:tsvd_squared_error}
-\end{equation}
-と表せる．
+と分解され，第1項（失われる解の成分）と第2項（増幅される観測誤差）のトレードオフを考慮して $k$ を選ぶ必要がある．
 
 \paragraph{Hansenの摂動解析}
-以下では，Hansen\cite[第3節]{Hansen1987}の摂動解析の結果を用いる．Hansenの定理3.1から定理3.4は既知の結果として成り立つ前提で用いることとし，本文ではその条件と結論のみを示す．これらの結果から評価式を組み立てる過程の詳細は付録\ref{chap:hansen_appendix}に示す．
-
-第3.1.1項と同様に $\bm{A}\in\mathbb{R}^{m\times n}$（$m\geq n$），$\bm{b}\in\mathbb{R}^{m}$ とし，摂動後の行列およびベクトルを
-\begin{equation}
-    \overline{\bm{A}}=\bm{A}+\bm{E},\qquad
-    \overline{\bm{b}}=\bm{b}+\bm{e}
-\end{equation}
-とする．摂動前後の行列を同じランク $k$ で打ち切った行列をそれぞれ $\bm{A}_k$ および $\overline{\bm{A}}_k$ とし，TSVD解を
+Hansen\cite[第3節]{Hansen1987}の定理3.1から定理3.4は既知の結果として成り立つ前提で用い，本文では条件と結論のみを示す（組み立ては付録\ref{chap:hansen_appendix}参照）．摂動前後の行列を同じランク $k$ で打ち切り，TSVD解を
 \begin{equation}
     \bm{x}_k=\bm{A}_k^{\dagger}\bm{b},\qquad
-    \overline{\bm{x}}_k=\overline{\bm{A}}_k^{\dagger}\overline{\bm{b}}
+    \widetilde{\bm{x}}_k=\widetilde{\bm{A}}_k^{\dagger}\widetilde{\bm{b}}
     \label{eq:tsvd_perturbed_solutions}
 \end{equation}
-とする．また，$\kappa_k$ に加え，以下の量を定義する．
+とする．また，
 \begin{align}
-    \eta_k&:=\lVert\bm{E}\rVert_2\lVert\bm{A}_k^{\dagger}\rVert_2
-    =\frac{\lVert\bm{E}\rVert_2}{\sigma_k}
-    =\kappa_k\frac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2},
+    \eta_k&:=\lVert\bm{E}\rVert_{\mathrm{op}}\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}
+    =\frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\sigma_k}
+    =\kappa_k\frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\lVert\bm{A}\rVert_{\mathrm{op}}},
     \label{eq:tsvd_eta}\\
-    \omega_k&:=\lVert\bm{A}-\bm{A}_k\rVert_2\lVert\bm{A}_k^{\dagger}\rVert_2
-    =\frac{\sigma_{k+1}}{\sigma_k}.
+    \omega_k&:=\lVert\bm{A}-\bm{A}_k\rVert_{\mathrm{op}}\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}
+    =\frac{\sigma_{k+1}}{\sigma_k}
     \label{eq:tsvd_omega}
 \end{align}
-ここで，$\eta_k$ は行列の摂動の大きさと保持された最小特異値との比であり，$\omega_k$ は打ち切り位置における隣接特異値の比である．$\omega_k$ が0に近いほど，$\sigma_k$ と $\sigma_{k+1}$ の間に相対的に大きなギャップが存在することを意味する．以下では，摂動後の行列も，元の行列と同じ個数$k$の特異値で打ち切られるものとする．また，$\overline{\bm{A}}$ の第 $j$ 特異値を $\overline{\sigma}_j$ とすると，特異値の摂動に関する不等式
-\begin{equation}
-    |\overline{\sigma}_j-\sigma_j|\leq\lVert\bm{E}\rVert_2,
-    \qquad j=1,\ldots,n
-    \label{eq:tsvd_weyl}
-\end{equation}
-が成り立つ．
+と定義する．$\omega_k$ が小さいほど打ち切り位置に相対的に大きな特異値のギャップが存在する．
 
-Hansenの定理3.1\cite[定理3.1]{Hansen1987}によれば，$\lVert\bm{E}\rVert_2<\sigma_k$ のとき，
+定理3.1\cite[定理3.1]{Hansen1987}によれば，$\lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k$ のとき
 \begin{equation}
-    \lVert\overline{\bm{A}}_k^{\dagger}\rVert_2
-    \leq\frac{\lVert\bm{A}_k^{\dagger}\rVert_2}{1-\eta_k}
+    \lVert\widetilde{\bm{A}}_k^{\dagger}\rVert_{\mathrm{op}}
+    \leq\frac{\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}}{1-\eta_k}
     \label{eq:tsvd_hansen31}
 \end{equation}
-が成り立つ．この不等式より，保持された最小特異値 $\sigma_k$ が摂動の大きさ $\lVert\bm{E}\rVert_2$ に比べて十分大きければ，摂動後の擬似逆行列のノルムの増大を抑制できることが分かる．
-
-Hansenの定理3.2\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
+が成り立つ．定理3.2\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
 \begin{equation}
-    \lVert\bm{E}\rVert_2<\sigma_k-\sigma_{k+1}
+    \lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k-\sigma_{k+1}
     \label{eq:tsvd_gap_condition}
 \end{equation}
-を満たすとき，摂動前後の打ち切り行列の擬似逆行列について
+のとき
 \begin{equation}
-    \frac{\lVert\bm{A}_k^{\dagger}-\overline{\bm{A}}_k^{\dagger}\rVert_2}
-    {\lVert\bm{A}_k^{\dagger}\rVert_2}
+    \frac{\lVert\bm{A}_k^{\dagger}-\widetilde{\bm{A}}_k^{\dagger}\rVert_{\mathrm{op}}}
+    {\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}}
     \leq\frac{3\eta_k}{(1-\eta_k)(1-\eta_k-\omega_k)}
+    =\frac{3\kappa_k}{(1-\eta_k)(1-\eta_k-\omega_k)}
+    \frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\lVert\bm{A}\rVert_{\mathrm{op}}}
     \label{eq:tsvd_hansen32}
 \end{equation}
-が成り立つ．式\eqref{eq:tsvd_eta}を代入すると，右辺は行列の相対摂動 $\lVert\bm{E}\rVert_2/\lVert\bm{A}\rVert_2$ と有効条件数 $\kappa_k$ を用いて
-\begin{equation}
-    \frac{3\kappa_k}{(1-\eta_k)(1-\eta_k-\omega_k)}
-    \frac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}
-\end{equation}
-と表される．したがって，TSVDによって擬似逆行列の摂動を抑制するためには，$\kappa_k$ を小さくするだけでなく，$\eta_k$ および $\omega_k$ が十分小さくなるように打ち切り位置を選ぶことが重要である．特に，$\sigma_k$ と $\sigma_{k+1}$ の差が小さい場合には，微小な摂動で保持される特異部分空間が大きく変化する可能性があり，TSVD後の擬似逆行列の安定性も保証されにくくなる．なお，式\eqref{eq:tsvd_gap_condition}は $\eta_k+\omega_k<1$ と等価である．ただし，式\eqref{eq:tsvd_gap_condition}は摂動評価を導出するための十分条件であり，この条件を満たさない場合にTSVD解が必ず不安定となることを意味するものではない．この場合には，本評価によって摂動の影響を保証することができないことに注意されたい．
+が成り立つ．式\eqref{eq:tsvd_gap_condition}は $\eta_k+\omega_k<1$ と等価な十分条件であり，満たさない場合に直ちに不安定となることを意味するものではない．
 
-次に，TSVD解に対する摂動の影響について述べる．行列 $\bm{A}$ に摂動がなく，右辺ベクトル $\bm{b}$ のみに摂動が存在する場合には，
+右辺のみに摂動がある場合には $\widetilde{\bm{x}}_k-\bm{x}_k=\bm{A}_k^{\dagger}\bm{e}$ より
 \begin{equation}
-    \overline{\bm{x}}_k-\bm{x}_k=\bm{A}_k^{\dagger}\bm{e}
-    =\sum_{j=1}^{k}\frac{\bm{u}_j^{\mathrm{T}}\bm{e}}{\sigma_j}\bm{v}_j
-\end{equation}
-となる．よって，
-\begin{equation}
-    \lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2
+    \lVert\widetilde{\bm{x}}_k-\bm{x}_k\rVert_2
     \leq\frac{\lVert\bm{e}\rVert_2}{\sigma_k}
     \label{eq:tsvd_rhs_bound_truncated}
 \end{equation}
-が成り立つ．式\eqref{eq:tsvd_rhs_error_absolute}と比較すると，TSVDにより誤差の最大増幅率が $1/\sigma_r$ から $1/\sigma_k$ に低減されることが分かる．
-
-行列と右辺ベクトルの両方に摂動が存在する場合には，Hansenの定理3.1および定理3.2から，
+となり，式\eqref{eq:tsvd_rhs_error_absolute}と比較して最大増幅率が $1/\sigma_r$ から $1/\sigma_k$ に低減される．同時摂動に対しては，定理3.1および定理3.2から
 \begin{equation}
-    \lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2
+    \lVert\widetilde{\bm{x}}_k-\bm{x}_k\rVert_2
     \leq\frac{1}{\sigma_k(1-\eta_k)}
     \left(\frac{3\eta_k}{1-\eta_k-\omega_k}\lVert\bm{b}\rVert_2
     +\lVert\bm{e}\rVert_2\right)
     \label{eq:tsvd_joint_absolute}
 \end{equation}
-が得られる（付録\ref{chap:hansen_appendix}参照）．この評価は $\bm{x}_k=\bm{0}$ の場合にも用いることができる．
-
-さらに，TSVD解の残差 $\bm{r}_k:=\bm{b}-\bm{A}\bm{x}_k$ を考慮することで，解の相対摂動について評価することもできる．$\bm{A}_k$ と $\overline{\bm{A}}_k$ の列空間および行空間の最大主角をそれぞれ $\theta_k$，$\phi_k$ とする．最大主角は，2つの部分空間の方向の違いを表す指標である．例えば，$\bm{A}_k$および$\overline{\bm{A}}_k$の列空間への直交射影行列をそれぞれ$\bm{P}_k:=\bm{A}_k\bm{A}_k^{\dagger}$，$\overline{\bm{P}}_k:=\overline{\bm{A}}_k\overline{\bm{A}}_k^{\dagger}$とすると，
-\begin{equation}
-    \sin\theta_k
-    =\lVert\bm{P}_k-\overline{\bm{P}}_k\rVert_2
-    \label{eq:tsvd_principal_angle}
-\end{equation}
-が成り立つ．したがって，$\sin\theta_k$が小さいほど，摂動前後で保持される左特異ベクトルによって張られる部分空間の変化が小さいことを意味する．Hansenの定理3.3\cite[定理3.3]{Hansen1987}によれば，条件\eqref{eq:tsvd_gap_condition}の下で，
+が得られる．さらに，$\bm{A}_k$ と $\widetilde{\bm{A}}_k$ の列空間および行空間の最大主角を $\theta_k$，$\phi_k$ とすると，定理3.3\cite[定理3.3]{Hansen1987}より，条件\eqref{eq:tsvd_gap_condition}の下で
 \begin{equation}
     \max\{\sin\theta_k,\sin\phi_k\}
-    \leq\frac{\eta_k}{1-\eta_k-\omega_k}
-    =:s_k
+    \leq\frac{\eta_k}{1-\eta_k-\omega_k}=:s_k
     \label{eq:tsvd_subspace_bound}
 \end{equation}
-が成り立つ．この上界が1を超える場合には，部分空間の変化に対する非自明な上界を与えないことに注意する．
-
-Hansenの定理3.4\cite[定理3.4]{Hansen1987}に基づくと，$\bm{x}_k\neq\bm{0}$ の場合，TSVD解の相対摂動は
+が成り立つ．残差 $\bm{r}_k:=\bm{b}-\bm{A}\bm{x}_k$ を用いると，定理3.4\cite[定理3.4]{Hansen1987}に基づき，$\bm{x}_k\neq\bm{0}$ の場合に相対摂動は
 \begin{equation}
-    \frac{\lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
+    \frac{\lVert\widetilde{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
     \leq\frac{\kappa_k}{1-\eta_k}
     \left(
-    \frac{\lVert\bm{E}\rVert_2}{\lVert\bm{A}\rVert_2}
-    +\frac{\lVert\bm{e}\rVert_2+s_k\lVert\bm{r}_k\rVert_2}{\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2}
+    \frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\lVert\bm{A}\rVert_{\mathrm{op}}}
+    +\frac{\lVert\bm{e}\rVert_2+s_k\lVert\bm{r}_k\rVert_2}
+    {\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{x}_k\rVert_2}
     \right)+s_k
     \label{eq:tsvd_hansen34}
 \end{equation}
-と評価できる（付録\ref{chap:hansen_appendix}参照）．
-
-式\eqref{eq:tsvd_joint_absolute}および式\eqref{eq:tsvd_hansen34}は，TSVD解の摂動を抑制するためには，打ち切り後の最小非零特異値を十分大きく保つことに加えて，打ち切り位置に十分な特異値のギャップが存在することが重要であることを示している．また，これらの評価は摂動前後で同じ個数 $k$ の特異値を保持する場合のものであり，閾値に基づいて $k$ を決める場合には，摂動によって保持される特異値の個数が変化する可能性も考慮する必要がある．
+と評価できる．これらの評価は摂動前後で同じ個数 $k$ の特異値を保持する場合のものである．TSVD解の摂動を抑制するには，$\sigma_k$ を十分大きく保つことに加え，打ち切り位置に十分なギャップがあることが重要である．
 
 \paragraph{打ち切り閾値と数値ランク}
-数学的なランクは，厳密に非零である特異値の個数として定義される．これに対して，数値ランクは，有限精度演算において有意であるとみなされる特異値の個数を表す量である．したがって，数値ランクは行列そのものの性質だけでなく，数値計算の精度や閾値の設定にも依存する．
-
-有限精度演算においては，行列の成分に丸め誤差などが含まれるため，理論上0となるべき特異値が微小な正の値として計算される場合がある．このような場合に，計算された特異値が厳密に0であるか否かによって行列のランクを判定することは適切ではない．そこで，ある閾値 $\tau>0$ に対して，閾値以上の特異値の個数を数値ランクとみなすことを考える．本研究では，第3.2節の提案手法\cite{TakahashiKitahara2026}の定義に合わせ，等号を保持側に含めて，
+有限精度演算では，閾値 $\tau>0$ 以上の特異値の個数を数値ランクとみなす．本研究では等号を保持側に含めて
 \begin{equation}
     k_{\tau}:=\#\{j\in\{1,\ldots,n\}\mid\sigma_j\geq\tau\}
     \label{eq:tsvd_numerical_rank}
 \end{equation}
-と定義する．Hansen\cite[第4節]{Hansen1987}では，閾値より厳密に大きい特異値の個数を数値ランクとしているが，閾値と特異値が一致しない場合には両者は等しい．
-
-式\eqref{eq:tsvd_weyl}より，計算された特異値 $\overline{\sigma}_j$ が $\lVert\bm{E}\rVert_2$ より大きければ，摂動前の特異値 $\sigma_j$ が正であることが保証される．一方，$\overline{\sigma}_j\leq\lVert\bm{E}\rVert_2$ の場合には，対応する摂動前の特異値が0である可能性を排除できない．このため，摂動の大きさと同程度の微小特異値を逆演算に利用することは，数値安定性の観点から望ましくない場合がある．
-
-また，$\sigma_k>\tau>\sigma_{k+1}$ であるとき，
+と定義する．式\eqref{eq:tsvd_weyl}より，摂動の大きさと同程度の特異値は，摂動前には0であった可能性を排除できないため，逆演算への利用には注意が必要である．$\sigma_k>\tau>\sigma_{k+1}$ のとき，
 \begin{equation}
-    \lVert\bm{E}\rVert_2<\min\{\sigma_k-\tau,\ \tau-\sigma_{k+1}\}
+    \lVert\bm{E}\rVert_{\mathrm{op}}
+    <\min\{\sigma_k-\tau,\ \tau-\sigma_{k+1}\}
     \label{eq:tsvd_threshold_margin}
 \end{equation}
-を満たせば，式\eqref{eq:tsvd_weyl}より，摂動後も $\overline{\sigma}_k>\tau>\overline{\sigma}_{k+1}$ が成り立つ．したがって，固定された閾値に対する数値ランクは変化しない．このように，打ち切り位置の前後に十分な特異値のギャップが存在する場合には，摂動や閾値の微小な変化によって数値ランクが変化しにくい．これに対して，特異値が連続的に減少する場合には，数値ランクが閾値の設定に依存しやすい．Hansen\cite[第4節，図3]{Hansen1987}では，これらを数値ランクが明確な悪条件行列と，数値ランクが明確でない悪条件行列に区別している．
+を満たせば数値ランクは摂動後も変化しない．特異値が連続的に減少する場合には数値ランクは閾値に依存しやすく，Hansen\cite[第4節，図3]{Hansen1987}ではこれを数値ランクが明確でない悪条件行列として区別している．
 
-行列全体のスケールに依存しない打ち切りを行うためには，最大特異値に対する相対的な閾値を設定する方法が考えられる．例えば，行列$\bm{A}$を非零の定数$\alpha$倍した場合，その特異値はすべて$|\alpha|$倍される．したがって，固定の絶対閾値を用いる場合には，行列全体のスケールの変化によって保持される特異値の個数が変化する可能性がある．一方，最大特異値に対する相対閾値を用いる場合には，各特異値と最大特異値の比によって打ち切りの有無が決定されるため，行列全体の非零の定数倍に対して数値ランクは不変となる．すなわち，$0<\varepsilon<1$ として，
+スケールに依存しない打ち切りには相対閾値
 \begin{equation}
     \tau=\varepsilon\sigma_1
+    \qquad (0<\varepsilon<1)
     \label{eq:tsvd_relative_tau}
 \end{equation}
-と設定する．このとき，$\sigma_1>0$ であれば少なくとも1個の特異値が保持され，$\sigma_k\geq\tau$ より
+が用いられる．このとき $\sigma_k\geq\tau$ より
 \begin{equation}
-    \kappa_k=\frac{\sigma_1}{\sigma_k}
-    \leq\frac{1}{\varepsilon}
+    \kappa_k=\frac{\sigma_1}{\sigma_k}\leq\frac{1}{\varepsilon}
     \label{eq:tsvd_condition_cap}
 \end{equation}
-が成り立つ．よって，相対閾値を用いたTSVDにより，打ち切り後の有効条件数に上限を設けることができる．ただし，式\eqref{eq:tsvd_relative_tau}に従って閾値も最大特異値の摂動に伴って変化する場合には，式\eqref{eq:tsvd_threshold_margin}の右辺に対し，$(1+\varepsilon)\lVert\bm{E}\rVert_2$ が十分小さいことが数値ランクの不変性の十分条件となる．したがって，$1\leq k<n$かつ$\sigma_k>\tau>\sigma_{k+1}$である場合には，
+となり，有効条件数に上限が設けられる．ただし，相対閾値では打ち切り位置のギャップまでは保証されないため，特異値が緩やかに減少する行列では部分空間の変化に敏感な位置で打ち切られる可能性がある．閾値も摂動に伴って変化する場合，数値ランク不変の十分条件は
 \begin{equation}
-    (1+\varepsilon)\lVert\bm{E}\rVert_2<\min\{\sigma_k-\tau,\tau-\sigma_{k+1}\}
+    (1+\varepsilon)\lVert\bm{E}\rVert_{\mathrm{op}}
+    <\min\{\sigma_k-\tau,\tau-\sigma_{k+1}\}
     \label{eq:tsvd_relative_margin}
 \end{equation}
-が，摂動前後で保持される特異値の個数が変化しないための十分条件となる．これは，閾値の変化量が $\varepsilon\lVert\bm{E}\rVert_2$ 以下であることから従う．
+となる．
 
-以上の議論より，TSVDの閾値は，行列の摂動の大きさ，特異値の分布および打ち切りによって失われる解の成分を考慮して設定する必要がある．特に，条件数の上限を小さくすることのみを目的として多くの特異値を打ち切ると，必要な解の成分まで除去される可能性がある．本研究では，これらの性質を利用して，TMSE窓設計におけるリーマンヘシアンの逆演算の数値安定化を行う．
-以上，本節では，線形逆問題における条件数と誤差増幅の関係，およびTSVDによる正則化の原理について述べた．TSVDによる数値安定化のためには，打ち切り後の有効条件数を小さくすることに加えて，打ち切り位置の前後の特異値に十分なギャップが存在すること，および摂動によって保持される特異値の個数が変化しないことが重要である．なお，相対閾値を用いた打ち切りによって，有効条件数に上限を設定することはできるが，打ち切り位置の前後に十分な特異値のギャップが存在することまでは保証されない．したがって，特異値が緩やかに減少する行列では，固定した相対閾値を用いることで，特異部分空間の変化に対して敏感な位置で打ち切りが行われる可能性がある．このことから，TSVDの閾値の設定においては，有効条件数のみならず，特異値の分布も考慮することが望ましい．次節では，これらの知見をTMSE窓設計におけるリーマンヘシアンの逆演算に適用し，TSVDを用いた数値安定化手法を提案する．
+以上，本節では条件数と誤差増幅の関係，およびTSVDによる正則化の原理について述べた．TSVDによる安定化には，有効条件数を小さくすることに加え，打ち切り位置のギャップと保持個数の不変性が重要である．次節では，これらの知見をTMSE窓設計におけるリーマンヘシアンの逆演算に適用し，TSVDを用いた数値安定化手法を提案する．
 
 \section{TMSE窓設計の数値安定化手法}
 \label{sec:tmse_stabilization}
@@ -1245,7 +1133,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 \paragraph{数値安定化に関する考察}
 提案手法による数値安定化について，第3.1.2項で前提としたHansenの摂動解析の結果を用いて考察する．ここでは反復番号を省略し，リーマンヘシアンの行列表現とリーマン勾配をそれぞれ $\bm{H}$ および $\bm{g}$ と表す．閾値 $\tau$ 以上の特異値の個数を $k$（$k\geq1$）とすると，式\eqref{eq:tsvd_condition_cap}より，TSVD後の有効条件数は
 \begin{equation}
-    \lVert\bm{H}\rVert_2\lVert\bm{H}^{\tau,\dagger}\rVert_2
+    \lVert\bm{H}\rVert_{\mathrm{op}}\lVert\bm{H}^{\tau,\dagger}\rVert_{\mathrm{op}}
     =\frac{\sigma_1}{\sigma_k}\leq\frac{1}{\varepsilon}
     \label{eq:tmse_effective_condition}
 \end{equation}
@@ -1266,12 +1154,12 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 
 さらに，リーマンヘシアンにも摂動 $\Delta\bm{H}$ が加わる場合には，第3.1.2項における
 \begin{equation}
-    \eta_k=\frac{\lVert\Delta\bm{H}\rVert_2}{\sigma_k},\qquad
+    \eta_k=\frac{\lVert\Delta\bm{H}\rVert_{\mathrm{op}}}{\sigma_k},\qquad
     \omega_k=\frac{\sigma_{k+1}}{\sigma_k}
 \end{equation}
-が数値安定性に関係する．$k<K$ で，摂動後にも同じ個数の特異値が保持され，かつ $\lVert\Delta\bm{H}\rVert_2<\sigma_k-\sigma_{k+1}$ であると仮定すれば，式\eqref{eq:tsvd_joint_absolute}を適用することで，摂動前後のTSVDによる更新方向 $\bm{v}$ および $\overline{\bm{v}}$ に対して
+が数値安定性に関係する．$k<K$ で，摂動後にも同じ個数の特異値が保持され，かつ $\lVert\Delta\bm{H}\rVert_{\mathrm{op}}<\sigma_k-\sigma_{k+1}$ であると仮定すれば，式\eqref{eq:tsvd_joint_absolute}を適用することで，摂動前後のTSVDによる更新方向 $\bm{v}$ および $\widetilde{\bm{v}}$ に対して
 \begin{equation}
-    \lVert\overline{\bm{v}}-\bm{v}\rVert_2
+    \lVert\widetilde{\bm{v}}-\bm{v}\rVert_2
     \leq\frac{1}{\sigma_k(1-\eta_k)}
     \left(\frac{3\eta_k}{1-\eta_k-\omega_k}\lVert\bm{g}\rVert_2
     +\lVert\Delta\bm{g}\rVert_2\right)
@@ -1351,7 +1239,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 \end{equation}
 と定義する．また，計算された解がどの程度近傍の線形方程式を満たしているかを評価する指標として，後方誤差
 \begin{equation}
-    R_{\mathrm{backward}}:=\frac{\lVert\bm{H}_{\widetilde{\bm{w}}}\bm{v}+\bm{g}_{\widetilde{\bm{w}}}\rVert_2}{\lVert\bm{H}_{\widetilde{\bm{w}}}\rVert_2\lVert\bm{v}\rVert_2+\lVert\bm{g}_{\widetilde{\bm{w}}}\rVert_2}
+    R_{\mathrm{backward}}:=\frac{\lVert\bm{H}_{\widetilde{\bm{w}}}\bm{v}+\bm{g}_{\widetilde{\bm{w}}}\rVert_2}{\lVert\bm{H}_{\widetilde{\bm{w}}}\rVert_{\mathrm{op}}\lVert\bm{v}\rVert_2+\lVert\bm{g}_{\widetilde{\bm{w}}}\rVert_2}
     \label{eq:exp_backward_error}
 \end{equation}
 も用いる．ただし，TSVDでは意図的に元のニュートン方程式の厳密解から離れることがあるため，残差が従来手法より大きいという理由だけで，提案手法の性能が悪いとは判断できないことに注意する．最後に，大域的最適性の十分条件については，定理2.2の第3式に現れる行列$\bm{\Lambda}-\widetilde{\bm{Q}}_p$の最小固有値
@@ -1372,51 +1260,70 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 
 \chapter{Hansenの摂動解析の詳細}
 \label{chap:hansen_appendix}
-本付録では，第3.1.2項で前提として用いたHansen\cite{Hansen1987}の摂動解析の結果について，本文の評価式を組み立てる過程を示す．Hansenの定理3.2および定理3.3自体の証明は，Hansen\cite{Hansen1987}を参照されたい．記号は第3.1.2項に従う．
+本付録では，第3.1節で用いた評価式を組み立てる過程を示す．Hansenの定理3.2および定理3.3自体の証明は，Hansen\cite{Hansen1987}を参照されたい．記号は第3.1節に従う．
+
+\section{最小ノルム最小二乗解と擬似逆行列の摂動評価}
+式\eqref{eq:tsvd_svd}に対して $\bm{y}=\bm{V}^{\mathrm{T}}\bm{x}$，$\bm{d}=\bm{U}^{\mathrm{T}}\bm{b}$ とおくと，直交行列によるノルムの不変性より
+\begin{equation}
+    \lVert\bm{A}\bm{x}-\bm{b}\rVert_2^2
+    =\sum_{j=1}^{r}(\sigma_j y_j-d_j)^2+\sum_{j=r+1}^{m}d_j^2
+\end{equation}
+となる．$j=1,\ldots,r$ に対して $y_j=d_j/\sigma_j$ とすることで残差が最小となり，$j=r+1,\ldots,n$ に対して $y_j=0$ とすることで，残差を最小とする解の中で $\lVert\bm{x}\rVert_2=\lVert\bm{y}\rVert_2$ が最小となる．$d_j=\bm{u}_j^{\mathrm{T}}\bm{b}$ より，式\eqref{eq:tsvd_ls_solution}が得られる．
+
+次に，ランク保存の下での擬似逆行列の摂動評価を示す．式\eqref{eq:tsvd_weyl}より $\widetilde{\sigma}_r\geq\sigma_r-\lVert\bm{E}\rVert_{\mathrm{op}}$ であるため，$\eta_r<1$ のとき $\lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}=1/\widetilde{\sigma}_r\leq\lVert\bm{A}^{\dagger}\rVert_{\mathrm{op}}/(1-\eta_r)$ となる．また，ランクが保存される場合には
+\begin{align}
+    \widetilde{\bm{A}}^{\dagger}-\bm{A}^{\dagger}
+    =&-\widetilde{\bm{A}}^{\dagger}\bm{E}\bm{A}^{\dagger}
+    +\widetilde{\bm{A}}^{\dagger}(\widetilde{\bm{A}}^{\dagger})^{\mathrm{T}}
+    \bm{E}^{\mathrm{T}}(\bm{I}_m-\bm{A}\bm{A}^{\dagger})\\
+    &+(\bm{I}_n-\widetilde{\bm{A}}^{\dagger}\widetilde{\bm{A}})
+    \bm{E}^{\mathrm{T}}(\bm{A}^{\dagger})^{\mathrm{T}}\bm{A}^{\dagger}
+\end{align}
+が成り立つ．直交射影のノルムが1以下であることから三角不等式を適用すると，式\eqref{eq:tsvd_pinv_perturbation}の第2式が得られ，$\lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}$ の評価と合わせることで式\eqref{eq:tsvd_inverse_relative}が得られる．
 
 \section{擬似逆行列のノルムの評価}
-式\eqref{eq:tsvd_weyl}より，$\lVert\bm{E}\rVert_2<\sigma_k$ のとき，$\overline{\sigma}_k\geq\sigma_k-\lVert\bm{E}\rVert_2>0$ である．したがって，
+式\eqref{eq:tsvd_weyl}より，$\lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k$ のとき，$\widetilde{\sigma}_k\geq\sigma_k-\lVert\bm{E}\rVert_{\mathrm{op}}>0$ である．したがって，
 \begin{align}
-    \lVert\overline{\bm{A}}_k^{\dagger}\rVert_2
-    &=\frac{1}{\overline{\sigma}_k}
-    \leq\frac{1}{\sigma_k-\lVert\bm{E}\rVert_2}
-    =\frac{\lVert\bm{A}_k^{\dagger}\rVert_2}{1-\eta_k}
+    \lVert\widetilde{\bm{A}}_k^{\dagger}\rVert_{\mathrm{op}}
+    &=\frac{1}{\widetilde{\sigma}_k}
+    \leq\frac{1}{\sigma_k-\lVert\bm{E}\rVert_{\mathrm{op}}}
+    =\frac{\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}}{1-\eta_k}
 \end{align}
 となり，Hansenの定理3.1の結論である式\eqref{eq:tsvd_hansen31}が得られる．
 
 \section{TSVD解の絶対誤差評価の組み立て}
 式\eqref{eq:tsvd_perturbed_solutions}から
 \begin{align}
-    \overline{\bm{x}}_k-\bm{x}_k
-    &=(\overline{\bm{A}}_k^{\dagger}-\bm{A}_k^{\dagger})\bm{b}
-    +\overline{\bm{A}}_k^{\dagger}\bm{e}
+    \widetilde{\bm{x}}_k-\bm{x}_k
+    &=(\widetilde{\bm{A}}_k^{\dagger}-\bm{A}_k^{\dagger})\bm{b}
+    +\widetilde{\bm{A}}_k^{\dagger}\bm{e}
 \end{align}
 となる．右辺に三角不等式を適用し，式\eqref{eq:tsvd_hansen31}および式\eqref{eq:tsvd_hansen32}を用いることで，本文の式\eqref{eq:tsvd_joint_absolute}が得られる．
 
 \section{TSVD解の相対誤差評価の組み立て}
-$\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k$ であることに留意すると，
+$\widetilde{\bm{A}}_k^{\dagger}\widetilde{\bm{A}}=\widetilde{\bm{A}}_k^{\dagger}\widetilde{\bm{A}}_k$ であることに留意すると，
 \begin{align}
-    \overline{\bm{x}}_k-\bm{x}_k
-    &=\overline{\bm{A}}_k^{\dagger}(\bm{A}\bm{x}_k+\bm{r}_k+\bm{e})-\bm{x}_k\\
-    &=\overline{\bm{A}}_k^{\dagger}(-\bm{E}\bm{x}_k+\bm{r}_k+\bm{e})
-    -(\bm{I}_n-\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k)\bm{x}_k
+    \widetilde{\bm{x}}_k-\bm{x}_k
+    &=\widetilde{\bm{A}}_k^{\dagger}(\bm{A}\bm{x}_k+\bm{r}_k+\bm{e})-\bm{x}_k\\
+    &=\widetilde{\bm{A}}_k^{\dagger}(-\bm{E}\bm{x}_k+\bm{r}_k+\bm{e})
+    -(\bm{I}_n-\widetilde{\bm{A}}_k^{\dagger}\widetilde{\bm{A}}_k)\bm{x}_k
     \label{eq:tsvd_solution_decompose}
 \end{align}
 となる．ここで，$\bm{r}_k$ は $\bm{A}_k$ の列空間に直交し，$\bm{x}_k$ は $\bm{A}_k$ の行空間に属する．したがって，摂動によるそれぞれの部分空間の変化を考慮すると，
 \begin{align}
-    \lVert\overline{\bm{A}}_k^{\dagger}\bm{r}_k\rVert_2
-    &\leq\lVert\overline{\bm{A}}_k^{\dagger}\rVert_2\lVert\bm{r}_k\rVert_2\sin\theta_k,\\
-    \lVert(\bm{I}_n-\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k)\bm{x}_k\rVert_2
+    \lVert\widetilde{\bm{A}}_k^{\dagger}\bm{r}_k\rVert_2
+    &\leq\lVert\widetilde{\bm{A}}_k^{\dagger}\rVert_{\mathrm{op}}\lVert\bm{r}_k\rVert_2\sin\theta_k,\\
+    \lVert(\bm{I}_n-\widetilde{\bm{A}}_k^{\dagger}\widetilde{\bm{A}}_k)\bm{x}_k\rVert_2
     &\leq\lVert\bm{x}_k\rVert_2\sin\phi_k
 \end{align}
 が成り立つ．以上より，$\bm{x}_k\neq\bm{0}$ の場合，式\eqref{eq:tsvd_solution_decompose}に三角不等式を適用し，式\eqref{eq:tsvd_hansen31}および式\eqref{eq:tsvd_subspace_bound}を用いることで，
 \begin{equation}
-    \frac{\lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
+    \frac{\lVert\widetilde{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
     \leq\frac{1}{\sigma_k(1-\eta_k)}
-    \left(\lVert\bm{E}\rVert_2+\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{x}_k\rVert_2}
+    \left(\lVert\bm{E}\rVert_{\mathrm{op}}+\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{x}_k\rVert_2}
     +s_k\frac{\lVert\bm{r}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}\right)+s_k
 \end{equation}
-となる．ここで，$\bm{A}\bm{x}_k$ は $\bm{b}$ の $\bm{A}_k$ の列空間への直交射影であることから，$\lVert\bm{A}\bm{x}_k\rVert_2\leq\lVert\bm{b}\rVert_2$ である．一方，TSVD解に対する残差$\bm{r}_k$は一般に非零であるため，$\lVert\bm{b}\rVert_2\leq\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2$が成立するとは限らない．そこで，本論文では，上式を直接変形することによって得られる$\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2$を基準とした相対摂動の評価を用い，本文の式\eqref{eq:tsvd_hansen34}を得る．
+となる．ここで，$\bm{A}\bm{x}_k$ は $\bm{b}$ の $\bm{A}_k$ の列空間への直交射影であることから，$\lVert\bm{A}\bm{x}_k\rVert_2\leq\lVert\bm{b}\rVert_2$ である．一方，TSVD解に対する残差$\bm{r}_k$は一般に非零であるため，$\lVert\bm{b}\rVert_2\leq\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{x}_k\rVert_2$が成立するとは限らない．そこで，本論文では，上式を直接変形することによって得られる$\lVert\bm{A}\rVert_{\mathrm{op}}\lVert\bm{x}_k\rVert_2$を基準とした相対摂動の評価を用い，本文の式\eqref{eq:tsvd_hansen34}を得る．
 
 \chapter{ソースコード}
 
