@@ -109,7 +109,6 @@ Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs ar
 	本研究では、では、分野Aにおける手法Xの精度改善を行う。以下に本論文の構成を示す。第\ref{chap:introduction}章では、分野Aにおける手法の概観を紹介し、手法Xが広く用いられていることを示した。第\ref{chap:method}章では、本研究で用いる手法X、及びその改善手法であるX'について説明する。第\ref{chap:results}章では、本研究で提案した手法X'と、もととなった手法Xとの精度の比較を行う。第\ref{chap:summary}章では本研究で得られた知見を総括し、結論と今後の展望について述べる。
 \end{quotation}
 
-
 \chapter{サイドローブエネルギー最小のタイト窓} \label{chap:method}
 本章では，まず第2.1節で本論文で用いる記号を定義する．その後，第2.2節ではSTFTとISTFTの理論を説明し，第2.3節では既存の窓関数とその性質について説明する．第2.4節では標準タイト窓について述べ，第2.5節ではリーマン多様体上のニュートン法によるサイドローブエネルギー最小のタイト窓（Tight Minimum Sidelobe Energy Window: TMSE窓）の設計法を説明する．さらに第2.6節では，設計されたTMSE窓が大域的最適解であるための十分条件を示し，第2.7節ではTMSE窓の対称性を利用した計算量削減手法について述べる．
 \section{数学的表記}
@@ -256,7 +255,6 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
     したがって，窓関数の設計においては，周波数分解能を確保するためのメインローブ幅と，スペクトル漏れを抑制するためのサイドローブの大きさの両方を考慮する必要がある．サイドローブの大きさを評価する指標としては，最大ピーク値や，サイドローブ領域におけるエネルギーなどが考えられる．本論文では，後者に着目する．
     以上をまとめると，STFTを用いた時間周波数解析においては，窓関数の周波数応答のメインローブ幅はなるべく狭いほうが隣接する周波数成分を識別でき，サイドローブのピークはなるべく小さいほうがスペクトル漏れを軽減できる．
     実際にはこれら2つはトレードオフの関係にあることが知られている\cite{uncertainty}．つまり，メインローブ幅を狭くすればサイドローブが高くなり，サイドローブの高さを抑えるとメインローブ幅は広がってしまう．実際に矩形窓とHann窓の周波数応答を比較すると，矩形窓のメインローブ幅はHann窓より狭い．一方，サイドローブの高さは矩形窓の方が大きく，スペクトル漏れの影響が大きくなるため，STFTの際にはHann窓が広く用いられている．上記のトレードオフの関係を考慮しながら，目的に応じて適切な窓関数を選択することが重要となる．
-
 
 \subsection{Slepian窓}
     周波数応答を考慮した最適な窓関数として，Slepian窓が知られている\cite{slepian}．なお，前項では周波数応答の最初の零点間の幅をメインローブ幅と定義した．一方，以下で扱うスペクトル集中問題では，エネルギーを集中させる周波数区間$[-p/2,p/2]$をあらかじめ指定する．本論文では，以降，この周波数区間の幅$p\in(0,1)$をメインローブ幅と呼ぶこととする．ただし，この幅は窓関数の周波数応答における最初の零点間の幅と必ずしも一致しない．Slepian窓の設計では，周波数応答のメインローブ幅$p\in(0,1)$をあらかじめ指定した上で，サイドローブエネルギーを最小化する以下の最適化問題
@@ -423,7 +421,6 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
         \bm{x}^{(i+1)}=R_{\bm{x}^{(i)}}\bigl(-\bm{H}_{\bm{x}^{(i)}}^{-1}\bm{g}_{\bm{x}^{(i)}}\bigr)= P_{\mathcal M}\bigl(\bm{x}^{(i)}-\bm{H}_{\bm{x}^{(i)}}^{-1}\bm{g}_{\bm{x}^{(i)}}\bigr)\label{Newton}
     \end{equation}
     を$(\bm{x}^{(i)})_{i\in \mathbb N}$が収束するまで繰り返す．停留点$\bm{x}^{*}\in\mathcal M$においてリーマンヘシアンが非特異であり，その近傍でリーマンヘシアンが適切な滑らかさの条件を満たすと仮定する．このとき，初期値$\bm{x}^{(0)}\in\mathcal M$が$\bm{x}^{*}$に十分近ければ，式\eqref{Newton}で生成される点列は$\bm{x}^{*}$に局所的に二次収束することが知られている\cite{hodai}．
-
 
 \subsection{リーマン多様体上のニュートン法によるTMSE窓の設計}
     リーマン多様体上のニュートン法を適用するために，式\eqref{proposed_problem}の最適化問題を書き換える．
@@ -663,29 +660,32 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
 \end{equation}
 となる．ただし，$\bm{A}'_{l}$は$\bm{A}_{l}$と同様に，第$l$番目のブロックが$\bm{I}_{J}$であるブロック対角行列である．なお，式\eqref{eq:sym_sufficient}の十分条件は，対称性を課した問題\eqref{eq:sym_half_problem}の大域的最適性に対するものであり，元の問題\eqref{proposed_problem}の大域的最適性を直接保証するものではないことに注意されたい．
 
-なお，本節の手法は，窓長$K$がシフト量の2倍$2a$で割り切れ，シフト量$a$が2で割り切れるという仮定の下で成り立つ．この仮定が成り立たない場合には，半分サイズの問題への帰着はそのままでは適用できないため，式\eqref{proposed_problem}の問題を直接解く必要がある．第2.6節および本節で述べた内容は，著者らの先行研究\cite{takahashi2025}において検討したものである．また，本節で述べた手法は，TMSE窓の設計に関する既存の知見であり，本論文で提案する手法は次章以降で述べるTSVDによる数値安定化である．
+なお，本節の手法は，窓長$K$がシフト量の2倍$2a$で割り切れ，シフト量$a$が2で割り切れるという仮定の下で成り立つ．この仮定が成り立たない場合には，半分サイズの問題への帰着はそのままでは適用できないため，式\eqref{proposed_problem}の問題を直接解く必要がある．第2.6節および本節で述べた内容は，著者らの先行研究\cite{takahashi2025}において検討したものである．また，本節で述べた手法は，TMSE窓の設計に関する既存の知見であり，本論文で提案する手法は次章で述べるTSVDによる数値安定化である．
 
-以上，本章では，STFTとタイト窓の基礎から，TMSE窓の設計法，設計された窓の大域的最適性，および対称性を利用した計算量削減手法について述べた．しかしながら，第2.5節で述べた設計法では，メインローブ幅$p$を大きく設定した場合に，リーマンヘシアンの条件数が増大し，数値不安定性が生じることがある．次章では，この数値不安定性の原因を条件数と摂動の観点から整理し，TSVDによる安定化の理論的背景について述べる．
+以上，本章では，STFTとタイト窓の基礎から，TMSE窓の設計法，設計された窓の大域的最適性，および対称性を利用した計算量削減手法について述べた．しかしながら，第2.5節で述べた設計法では，メインローブ幅$p$を大きく設定した場合に，リーマンヘシアンの条件数が増大し，数値不安定性が生じることがある．次章では，この数値不安定性の原因を条件数と摂動の観点から整理したうえで，TSVDによる数値安定化手法を提案する．
 
-
-\chapter{条件数と打ち切り特異値分解による安定化の理論的背景} \label{chap:tsvd_theory}
+\chapter{打ち切り特異値分解を用いたTMSE窓設計の数値安定化}
+\label{chap:tsvd_stabilization}
 前章では，サイドローブエネルギー最小のタイト窓（TMSE窓）を，リーマン多様体上のニュートン法によって設計する手法について述べた．この手法では，リーマン勾配およびリーマンヘシアンを用いて更新方向を求めることで，TMSE窓を設計することができる．しかしながら，メインローブ幅を大きく設定した場合には，反復計算の過程でリーマンヘシアンの条件数が増大し，ニュートン方向の計算において数値不安定性が生じることがある．その結果，窓関数の形状が歪み，サイドローブエネルギーの大きなタイト窓が求まってしまう\cite{TakahashiKitahara2026}．
 
 線形逆問題において，係数行列の条件数は推定精度を決める重要な量である．係数行列を固定した場合，観測データに含まれる誤差は，最大で最小非零特異値の逆数倍に増幅される．特に，係数行列が正則な正方行列である場合には，解の相対誤差は，観測データの相対誤差の条件数倍によって上から評価される．条件数の最小値は$1$であり，そのとき係数行列はタイト性を有する．STFTにおいては，タイト窓を用いることでSTFT行列の条件数が$1$になることが知られており，タイト性は数値的な安定性と深く関わっている．TMSE窓の設計においても，リーマンヘシアンの行列表現の条件数は，ニュートン方向の計算における数値安定性を評価するための重要な指標となる．
 
-ここで，本研究のアプローチの位置づけを述べておく．係数行列そのものをタイトにすることで条件数を$1$に近づけるという方向性も考えられるが，本研究では異なる方針を採用する．リーマンヘシアンは目的関数とタイト性条件から決まるため，STFT行列のように自由に設計することはできない．リーマンヘシアンが悪条件のままであっても，逆演算の側で微小な特異値を切り捨てることで，誤差の増幅を抑制する．すなわち，係数行列そのものの条件数を改善するのではなく，逆演算を安定化させることで数値安定化を図る．本章では，そのための理論的背景として，まず線形逆問題における摂動と条件数の関係を整理し，打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）による正則化の原理とその摂動解析について述べる．
+ここで，本研究のアプローチの位置づけを述べておく．係数行列そのものをタイトにすることで条件数を$1$に近づけるという方向性も考えられるが，本研究では異なる方針を採用する．リーマンヘシアンは目的関数とタイト性条件から決まるため，STFT行列のように自由に設計することはできない．リーマンヘシアンが悪条件のままであっても，逆演算の側で微小な特異値を切り捨てることで，誤差の増幅を抑制する．すなわち，係数行列そのものの条件数を改善するのではなく，逆演算を安定化させることで数値安定化を図る．
 
-本章の構成は以下のとおりである．第3.1節では，線形逆問題とMoore--Penrose擬似逆行列について述べる．第3.2節では，擬似逆行列および最小二乗解に対する摂動の影響について述べる．第3.3節では，TSVDによる逆問題の正則化について述べる．第3.4節では，Hansen\cite{Hansen1987}の摂動解析について述べる．第3.5節では，特異値の打ち切り閾値と数値ランクについて述べる．次章では，これらの議論をTMSE窓設計におけるニュートン方向の計算に適用し，TSVDを用いた数値安定化手法を提案する．
+本章では，まず第3.1節で打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）について述べる．第3.1.1項では線形逆問題における条件数と誤差増幅の関係を整理し，第3.1.2項ではTSVDによる線形逆問題の正則化について述べる．その際，Hansen\cite{Hansen1987}により示されている摂動解析の定理は，既知の結果として成り立つ前提で用いることとし，本文ではその条件と結論のみを示す．詳細な導出は付録\ref{chap:hansen_appendix}に示す．次に第3.2節でTMSE窓設計の数値安定化手法を提案する．第3.2.1項では従来のTMSE窓設計における数値不安定性について述べ，第3.2.2項ではTSVDを用いた提案アルゴリズムを示し，その数値安定化について考察する．次章では，提案手法の有効性を検証するための数値実験について述べる．
 
-\section{線形逆問題とMoore--Penrose擬似逆行列}
-\label{subsec:inverse_perturbation}
+\section{打ち切り特異値分解（Truncated SVD）}
+\label{sec:tsvd}
+
+\subsection{線形逆問題における条件数と誤差増幅の関係}
+\label{subsec:condition_error}
 
 一般に，行列 $\bm{A}\in\mathbb{R}^{m\times n}$（$m\geq n$）とベクトル $\bm{b}\in\mathbb{R}^{m}$ が与えられたとき，線形方程式
 \begin{equation}
     \bm{A}\bm{x}=\bm{b}
     \label{eq:tsvd_linear_system}
 \end{equation}
-を満たす $\bm{x}\in\mathbb{R}^{n}$ を求める線形逆問題を考える．本節では$m\geq n$の場合を扱う．
+を満たす $\bm{x}\in\mathbb{R}^{n}$ を求める線形逆問題を考える．本項では$m\geq n$の場合を扱う．
 %ただし，以下で述べる擬似逆行列の定義および最小ノルム最小二乗解の導出は$m<n$の場合にも同様に適用できる．
 特に$m=n$かつ$\bm A$が正則な場合には，式\eqref{eq:tsvd_linear_system}の解は一意に存在し，$\bm x = \bm A^{-1}\bm b$と表される．一方，$m=n$かつ$\bm A$が特異行列である場合，式\eqref{eq:tsvd_linear_system}を満たす解は存在しないか，あるいは一意には定まらない．また，$m>n$の場合には，未知数の数よりも方程式の数が多くなる．このような問題を優決定問題と呼ぶ．特に，$\bm{b}$が$\bm{A}$の列空間$\mathcal{R}(\bm{A})$に属さない場合には，式\eqref{eq:tsvd_linear_system}を厳密に満たす解は存在しない．このような場合にも解を定義するために，式\eqref{eq:tsvd_linear_system}の両辺の差である残差のノルムを最小化する最小二乗法
 \begin{equation}
@@ -693,14 +693,7 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
     \ \lVert\bm{A}\bm{x}-\bm{b}\rVert_2^2
     \label{eq:tsvd_ls}
 \end{equation}
-を考える．行列$\bm A$が列フルランク（$\operatorname{rank}(\bm A)=n$）であると仮定した場合，残差の二乗ノルムを最小化する解$\hat{\bm x}$は，擬似逆行列$\bm A ^{\dagger}\in \mathbb{R}^{n\times m}$を用いて
-\begin{equation}
-    \hat{ \bm x} = \bm A ^{\dagger}\bm b = (\bm A^{\mathrm{T}}\bm A)^{-1}\bm A^{\mathrm{T}} \bm b
-    \label{eq:tsvd_normal}
-\end{equation}
-のように一意に定まる．ここで$\bm A^{\dagger}$は，以下で述べる一般の擬似逆行列の定義と一致する．しかし，$\bm A$のランクが$n$未満の場合には，$\bm A^{\mathrm{T}}\bm A$が特異行列となるため式\eqref{eq:tsvd_normal}によって最小二乗解を求めることができない．また，$\bm A$が列フルランクではない場合，$\bm {Az}=\bm 0$を満たす非零ベクトル$\bm z$が存在し，式\eqref{eq:tsvd_ls}の任意の最小二乗解$\bm x_0$に対して$\bm A(\bm x_0 + \bm z)=\bm A\bm x_0$が成立するため，$\bm x_0 + \bm z$も最小二乗解となり，解が一意に定まらない．最小二乗解が一意に定まらない場合には，その中でユークリッドノルムが最小となる解を採用することを考える．この解は最小ノルム最小二乗解と呼ばれ，Moore--Penroseの擬似逆行列を用いて表される．
-%本節では，以降，行列の作用素ノルムを$\lVert\cdot\rVert_\text{op}$と表すこととする．
-
+を考える．最小二乗解が一意に定まらない場合には，その中でユークリッドノルムが最小となる解を採用することを考える．この解は最小ノルム最小二乗解と呼ばれ，Moore--Penroseの擬似逆行列を用いて表される．
 行列 $\bm{A}$ の特異値分解（Singular Value Decomposition: SVD）を
 \begin{equation}
     \bm{A}=\bm{U}\bm{\Sigma}\bm{V}^{\mathrm{T}}
@@ -746,20 +739,8 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
     =\sum_{j=1}^{r}\frac{\bm{u}_j^{\mathrm{T}}\bm{b}}{\sigma_j}\bm{v}_j
     \label{eq:tsvd_ls_solution}
 \end{equation}
-となる．実際，$\bm{y}=\bm{V}^{\mathrm{T}}\bm{x}$，$\bm{d}=\bm{U}^{\mathrm{T}}\bm{b}$ とおくと，直交行列によるノルムの不変性より，
-\begin{equation}
-    \lVert\bm{A}\bm{x}-\bm{b}\rVert_2^2
-    =\sum_{j=1}^{r}(\sigma_j y_j-d_j)^2
-    +\sum_{j=r+1}^{m}d_j^2
-\end{equation}
-となる．したがって，$j=1,\ldots,r$ に対して $y_j=d_j/\sigma_j$ とすることで残差が最小となる．さらに，$\bm V$ が直交行列であることから $\lVert\bm{x}\rVert_2=\lVert\bm{y}\rVert_2$ が成り立つので，$j=r+1,\ldots,n$ に対して $y_j=0$ とすることで，残差を最小とする解の中で $\lVert\bm{x}\rVert_2$ が最小となる．このとき $\bm{x}=\bm{V}\bm{y}=\sum_{j=1}^{r}(d_j/\sigma_j)\bm{v}_j$ であり，$d_j=\bm{u}_j^{\mathrm{T}}\bm{b}$ より式\eqref{eq:tsvd_ls_solution}が得られる．
-
-$\bm A$が列フルランクである場合には式\eqref{eq:tsvd_normal}と式\eqref{eq:tsvd_pinv}は一致し，さらに正則な正方行列の場合には$\bm A^{\dagger}=\bm A^{-1}$となる．このように，Moore--Penroseの擬似逆行列は通常の逆行列が定義されない行列に対しても逆行列の概念を一般の行列に拡張したものである．ただし，数学的に擬似逆行列が存在することと，有限精度計算によってそれを高い精度で計算できることは異なる問題である．
-
-以上の導出から，最小ノルム最小二乗解は，行列$\bm{A}$の非零特異値に対応する右特異ベクトルの線形結合として表されることが分かる．特に，各右特異ベクトル$\bm{v}_j$に対応する係数は，右辺ベクトル$\bm{b}$の左特異ベクトル$\bm{u}_j$方向の成分を特異値$\sigma_j$で除した値となる．したがって，非零特異値の中に極めて小さな値が存在する場合，その特異値に対応する成分が大きく増幅される可能性がある．次節では，この性質に着目し，係数行列および右辺ベクトルに含まれる摂動が，擬似逆行列および最小二乗解に与える影響について述べる．
-\section{擬似逆行列および最小二乗解に対する摂動の影響}
-\label{subsec:pinv_perturbation}
-
+となる．これは，直交行列によるノルムの不変性から得られる．$\bm A$が列フルランクである場合には式\eqref{eq:tsvd_pinv}は通常の最小二乗解を与え，さらに正則な正方行列の場合には$\bm A^{\\dagger}=\bm A^{-1}$となる．このように，Moore--Penroseの擬似逆行列は通常の逆行列が定義されない行列に対しても逆行列の概念を一般の行列に拡張したものである．ただし，数学的に擬似逆行列が存在することと，有限精度計算によってそれを高い精度で計算できることは異なる問題である．
+式\eqref{eq:tsvd_ls_solution}より，最小ノルム最小二乗解は，行列$\bm{A}$の非零特異値に対応する右特異ベクトルの線形結合として表されることが分かる．特に，各右特異ベクトル$\bm{v}_j$に対応する係数は，右辺ベクトル$\bm{b}$の左特異ベクトル$\bm{u}_j$方向の成分を特異値$\sigma_j$で除した値となる．したがって，非零特異値の中に極めて小さな値が存在する場合，その特異値に対応する成分が大きく増幅される可能性がある．以下では，この性質に着目し，係数行列および右辺ベクトルに含まれる摂動が，擬似逆行列および最小二乗解に与える影響について述べる．
 ここで，$\bm{b}$ に摂動 $\bm{e}\in\mathbb{R}^{m}$ が加わった場合を考える．摂動後の右辺ベクトルを$\overline{\bm{b}}:=\bm{b}+\bm{e}$とする．行列 $\bm{A}$ を固定すると，摂動後の解 $\overline{\bm{x}}^{\dagger}$ と摂動前の解との差は
 \begin{equation}
     \overline{\bm{x}}^{\dagger}-\bm{x}^{\dagger}
@@ -862,11 +843,12 @@ $\bm A$が列フルランクである場合には式\eqref{eq:tsvd_normal}と式
 となる．したがって，$\delta\to0$としても$\overline{\bm{A}}^{\dagger}$は$\bm{A}^{\dagger}$に収束せず，擬似逆行列はランクが変化する摂動に対して不連続である．このことは，微小な特異値をそのまま逆演算に用いることの危険性を示している．
 
 有限精度演算では，理論上0となるべき特異値が微小な非零の値として計算される場合がある．そのような特異値をそのまま逆演算に用いると，数値計算誤差が著しく増幅される可能性がある．したがって，特異値が厳密に0であるか否かだけでなく，数値計算上十分に大きな値であるかどうかを考慮することが重要となる．
+次項では，このような微小特異値に起因する誤差増幅を抑制する手法として，TSVDによる正則化について述べる．
 
-\section{打ち切り特異値分解による逆問題の正則化}
-\label{subsec:tsvd_definition}
+\subsection{打ち切り特異値分解による線形逆問題の正則化}
+\label{subsec:tsvd_regularization}
 
-前節で述べたように，行列 $\bm{A}$ が微小な特異値を持つ場合，逆演算において誤差が増幅される可能性がある．このような問題に対して，Hansen\cite{Hansen1987}は，悪条件な線形最小二乗問題に対する正則化手法としてTSVDを検討している．TSVDでは，行列 $\bm{A}$ の特異値のうち小さなものを無視することで，元の問題を近似する，摂動に対してより安定な問題を構成する．ただし，TSVDによって得られる解は，元の線形方程式の厳密解あるいは最小ノルム最小二乗解とは一般に一致しないため，安定性の向上と近似精度との間にはトレードオフが存在することに注意されたい．
+前項で述べたように，行列 $\bm{A}$ が微小な特異値を持つ場合，逆演算において誤差が増幅される可能性がある．このような問題に対して，Hansen\cite{Hansen1987}は，悪条件な線形最小二乗問題に対する正則化手法としてTSVDを検討している．TSVDでは，行列 $\bm{A}$ の特異値のうち小さなものを無視することで，元の問題を近似する，摂動に対してより安定な問題を構成する．ただし，TSVDによって得られる解は，元の線形方程式の厳密解あるいは最小ノルム最小二乗解とは一般に一致しないため，安定性の向上と近似精度との間にはトレードオフが存在することに注意されたい．
 
 具体的には，式\eqref{eq:tsvd_svd}の特異値分解に対し，$1\leq k\leq r$ として，上位 $k$ 個の特異値のみを残した行列
 \begin{equation}
@@ -942,10 +924,10 @@ TSVD後の擬似逆行列の作用素ノルムは $\lVert\bm{A}_k^{\dagger}\rVer
 \end{equation}
 と表せる．
 
-\section{打ち切り特異値分解を用いた場合の摂動解析}
-\label{subsec:tsvd_perturbation}
+\paragraph{Hansenの摂動解析}
+以下では，Hansen\cite[第3節]{Hansen1987}の摂動解析の結果を用いる．Hansenの定理3.1から定理3.4は既知の結果として成り立つ前提で用いることとし，本文ではその条件と結論のみを示す．これらの結果から評価式を組み立てる過程の詳細は付録\ref{chap:hansen_appendix}に示す．
 
-ここでは，Hansen\cite[第3節]{Hansen1987}の摂動解析に基づき，TSVD解に対する行列および右辺ベクトルの摂動の影響について述べる．第3.1節と同様に $\bm{A}\in\mathbb{R}^{m\times n}$（$m\geq n$），$\bm{b}\in\mathbb{R}^{m}$ とし，摂動後の行列およびベクトルを
+第3.1.1項と同様に $\bm{A}\in\mathbb{R}^{m\times n}$（$m\geq n$），$\bm{b}\in\mathbb{R}^{m}$ とし，摂動後の行列およびベクトルを
 \begin{equation}
     \overline{\bm{A}}=\bm{A}+\bm{E},\qquad
     \overline{\bm{b}}=\bm{b}+\bm{e}
@@ -966,29 +948,23 @@ TSVD後の擬似逆行列の作用素ノルムは $\lVert\bm{A}_k^{\dagger}\rVer
     =\frac{\sigma_{k+1}}{\sigma_k}.
     \label{eq:tsvd_omega}
 \end{align}
-ここで，$\eta_k$ は行列の摂動の大きさと保持された最小特異値との比であり，$\omega_k$ は打ち切り位置における隣接特異値の比である．$\omega_k$ が0に近いほど，$\sigma_k$ と $\sigma_{k+1}$ の間に相対的に大きなギャップが存在することを意味する．以下では，摂動後の行列も，元の行列と同じ個数$k$の特異値で打ち切られるものとする．
-
-\paragraph{擬似逆行列のノルムに対する摂動の影響}
-
-$\overline{\bm{A}}$ の第 $j$ 特異値を $\overline{\sigma}_j$ とすると，特異値の摂動に関する不等式
+ここで，$\eta_k$ は行列の摂動の大きさと保持された最小特異値との比であり，$\omega_k$ は打ち切り位置における隣接特異値の比である．$\omega_k$ が0に近いほど，$\sigma_k$ と $\sigma_{k+1}$ の間に相対的に大きなギャップが存在することを意味する．以下では，摂動後の行列も，元の行列と同じ個数$k$の特異値で打ち切られるものとする．また，$\overline{\bm{A}}$ の第 $j$ 特異値を $\overline{\sigma}_j$ とすると，特異値の摂動に関する不等式
 \begin{equation}
     |\overline{\sigma}_j-\sigma_j|\leq\lVert\bm{E}\rVert_2,
     \qquad j=1,\ldots,n
     \label{eq:tsvd_weyl}
 \end{equation}
-が成り立つ．したがって，$\lVert\bm{E}\rVert_2<\sigma_k$ のとき，$\overline{\sigma}_k\geq\sigma_k-\lVert\bm{E}\rVert_2>0$ より，
-\begin{align}
+が成り立つ．
+
+Hansenの定理3.1\cite[定理3.1]{Hansen1987}によれば，$\lVert\bm{E}\rVert_2<\sigma_k$ のとき，
+\begin{equation}
     \lVert\overline{\bm{A}}_k^{\dagger}\rVert_2
-    &=\frac{1}{\overline{\sigma}_k}
-    \leq\frac{1}{\sigma_k-\lVert\bm{E}\rVert_2}
-    =\frac{\lVert\bm{A}_k^{\dagger}\rVert_2}{1-\eta_k}
+    \leq\frac{\lVert\bm{A}_k^{\dagger}\rVert_2}{1-\eta_k}
     \label{eq:tsvd_hansen31}
-\end{align}
-が得られる\cite[定理3.1]{Hansen1987}．この不等式より，保持された最小特異値 $\sigma_k$ が摂動の大きさ $\lVert\bm{E}\rVert_2$ に比べて十分大きければ，摂動後の擬似逆行列のノルムの増大を抑制できることが分かる．
+\end{equation}
+が成り立つ．この不等式より，保持された最小特異値 $\sigma_k$ が摂動の大きさ $\lVert\bm{E}\rVert_2$ に比べて十分大きければ，摂動後の擬似逆行列のノルムの増大を抑制できることが分かる．
 
-\paragraph{擬似逆行列自体に対する摂動の影響}
-
-Hansen\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
+Hansenの定理3.2\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
 \begin{equation}
     \lVert\bm{E}\rVert_2<\sigma_k-\sigma_{k+1}
     \label{eq:tsvd_gap_condition}
@@ -1007,9 +983,7 @@ Hansen\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
 \end{equation}
 と表される．したがって，TSVDによって擬似逆行列の摂動を抑制するためには，$\kappa_k$ を小さくするだけでなく，$\eta_k$ および $\omega_k$ が十分小さくなるように打ち切り位置を選ぶことが重要である．特に，$\sigma_k$ と $\sigma_{k+1}$ の差が小さい場合には，微小な摂動で保持される特異部分空間が大きく変化する可能性があり，TSVD後の擬似逆行列の安定性も保証されにくくなる．なお，式\eqref{eq:tsvd_gap_condition}は $\eta_k+\omega_k<1$ と等価である．ただし，式\eqref{eq:tsvd_gap_condition}は摂動評価を導出するための十分条件であり，この条件を満たさない場合にTSVD解が必ず不安定となることを意味するものではない．この場合には，本評価によって摂動の影響を保証することができないことに注意されたい．
 
-\paragraph{TSVD解に対する摂動の影響}
-
-まず，行列 $\bm{A}$ に摂動がなく，右辺ベクトル $\bm{b}$ のみに摂動が存在する場合には，
+次に，TSVD解に対する摂動の影響について述べる．行列 $\bm{A}$ に摂動がなく，右辺ベクトル $\bm{b}$ のみに摂動が存在する場合には，
 \begin{equation}
     \overline{\bm{x}}_k-\bm{x}_k=\bm{A}_k^{\dagger}\bm{e}
     =\sum_{j=1}^{k}\frac{\bm{u}_j^{\mathrm{T}}\bm{e}}{\sigma_j}\bm{v}_j
@@ -1022,13 +996,7 @@ Hansen\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
 \end{equation}
 が成り立つ．式\eqref{eq:tsvd_rhs_error_absolute}と比較すると，TSVDにより誤差の最大増幅率が $1/\sigma_r$ から $1/\sigma_k$ に低減されることが分かる．
 
-次に，行列と右辺ベクトルの両方に摂動が存在する場合を考える．式\eqref{eq:tsvd_perturbed_solutions}から
-\begin{align}
-    \overline{\bm{x}}_k-\bm{x}_k
-    &=(\overline{\bm{A}}_k^{\dagger}-\bm{A}_k^{\dagger})\bm{b}
-    +\overline{\bm{A}}_k^{\dagger}\bm{e}
-\end{align}
-となるため，式\eqref{eq:tsvd_hansen31}および式\eqref{eq:tsvd_hansen32}を用いると，
+行列と右辺ベクトルの両方に摂動が存在する場合には，Hansenの定理3.1および定理3.2から，
 \begin{equation}
     \lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2
     \leq\frac{1}{\sigma_k(1-\eta_k)}
@@ -1036,46 +1004,24 @@ Hansen\cite[定理3.2]{Hansen1987}によれば，$k<n$ かつ
     +\lVert\bm{e}\rVert_2\right)
     \label{eq:tsvd_joint_absolute}
 \end{equation}
-が得られる．この評価は $\bm{x}_k=\bm{0}$ の場合にも用いることができる．
+が得られる（付録\ref{chap:hansen_appendix}参照）．この評価は $\bm{x}_k=\bm{0}$ の場合にも用いることができる．
 
-さらに，TSVD解の残差 $\bm{r}_k:=\bm{b}-\bm{A}\bm{x}_k$ を考慮することで，解の相対摂動について評価することもできる．Hansen\cite[定理3.3，3.4]{Hansen1987}では，行列の摂動による特異部分空間の変化を利用して，この評価を導出している．以下にその概要を示す．$\bm{A}_k$ と $\overline{\bm{A}}_k$ の列空間および行空間の最大主角をそれぞれ $\theta_k$，$\phi_k$ とする．最大主角は，2つの部分空間の方向の違いを表す指標である．例えば，$\bm{A}_k$および$\overline{\bm{A}}_k$の列空間への直交射影行列をそれぞれ$\bm{P}_k:=\bm{A}_k\bm{A}_k^{\dagger}$，$\overline{\bm{P}}_k:=\overline{\bm{A}}_k\overline{\bm{A}}_k^{\dagger}$とすると，
+さらに，TSVD解の残差 $\bm{r}_k:=\bm{b}-\bm{A}\bm{x}_k$ を考慮することで，解の相対摂動について評価することもできる．$\bm{A}_k$ と $\overline{\bm{A}}_k$ の列空間および行空間の最大主角をそれぞれ $\theta_k$，$\phi_k$ とする．最大主角は，2つの部分空間の方向の違いを表す指標である．例えば，$\bm{A}_k$および$\overline{\bm{A}}_k$の列空間への直交射影行列をそれぞれ$\bm{P}_k:=\bm{A}_k\bm{A}_k^{\dagger}$，$\overline{\bm{P}}_k:=\overline{\bm{A}}_k\overline{\bm{A}}_k^{\dagger}$とすると，
 \begin{equation}
     \sin\theta_k
     =\lVert\bm{P}_k-\overline{\bm{P}}_k\rVert_2
     \label{eq:tsvd_principal_angle}
 \end{equation}
-が成り立つ．したがって，$\sin\theta_k$が小さいほど，摂動前後で保持される左特異ベクトルによって張られる部分空間の変化が小さいことを意味する．条件\eqref{eq:tsvd_gap_condition}の下で，
+が成り立つ．したがって，$\sin\theta_k$が小さいほど，摂動前後で保持される左特異ベクトルによって張られる部分空間の変化が小さいことを意味する．Hansenの定理3.3\cite[定理3.3]{Hansen1987}によれば，条件\eqref{eq:tsvd_gap_condition}の下で，
 \begin{equation}
     \max\{\sin\theta_k,\sin\phi_k\}
     \leq\frac{\eta_k}{1-\eta_k-\omega_k}
     =:s_k
     \label{eq:tsvd_subspace_bound}
 \end{equation}
-が成り立つ\cite[定理3.3]{Hansen1987}．この上界が1を超える場合には，部分空間の変化に対する非自明な上界を与えないことに注意する．
+が成り立つ．この上界が1を超える場合には，部分空間の変化に対する非自明な上界を与えないことに注意する．
 
-$\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k$ であることに留意すると，
-\begin{align}
-    \overline{\bm{x}}_k-\bm{x}_k
-    &=\overline{\bm{A}}_k^{\dagger}(\bm{A}\bm{x}_k+\bm{r}_k+\bm{e})-\bm{x}_k\\
-    &=\overline{\bm{A}}_k^{\dagger}(-\bm{E}\bm{x}_k+\bm{r}_k+\bm{e})
-    -(\bm{I}_n-\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k)\bm{x}_k
-    \label{eq:tsvd_solution_decompose}
-\end{align}
-となる．ここで，$\bm{r}_k$ は $\bm{A}_k$ の列空間に直交し，$\bm{x}_k$ は $\bm{A}_k$ の行空間に属する．したがって，摂動によるそれぞれの部分空間の変化を考慮すると，
-\begin{align}
-    \lVert\overline{\bm{A}}_k^{\dagger}\bm{r}_k\rVert_2
-    &\leq\lVert\overline{\bm{A}}_k^{\dagger}\rVert_2\lVert\bm{r}_k\rVert_2\sin\theta_k,\\
-    \lVert(\bm{I}_n-\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k)\bm{x}_k\rVert_2
-    &\leq\lVert\bm{x}_k\rVert_2\sin\phi_k
-\end{align}
-が成り立つ．以上より，$\bm{x}_k\neq\bm{0}$ の場合，式\eqref{eq:tsvd_solution_decompose}に三角不等式を適用し，式\eqref{eq:tsvd_hansen31}および式\eqref{eq:tsvd_subspace_bound}を用いることで，
-\begin{equation}
-    \frac{\lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
-    \leq\frac{1}{\sigma_k(1-\eta_k)}
-    \left(\lVert\bm{E}\rVert_2+\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{x}_k\rVert_2}
-    +s_k\frac{\lVert\bm{r}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}\right)+s_k
-\end{equation}
-となる．ここで，$\bm{A}\bm{x}_k$ は $\bm{b}$ の $\bm{A}_k$ の列空間への直交射影であることから，$\lVert\bm{A}\bm{x}_k\rVert_2\leq\lVert\bm{b}\rVert_2$ である．一方，TSVD解に対する残差$\bm{r}_k$は一般に非零であるため，$\lVert\bm{b}\rVert_2\leq\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2$が成立するとは限らない．そこで，本論文では，上式を直接変形することによって得られる$\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2$を基準とした相対摂動の評価を用い，
+Hansenの定理3.4\cite[定理3.4]{Hansen1987}に基づくと，$\bm{x}_k\neq\bm{0}$ の場合，TSVD解の相対摂動は
 \begin{equation}
     \frac{\lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
     \leq\frac{\kappa_k}{1-\eta_k}
@@ -1085,16 +1031,14 @@ $\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\ov
     \right)+s_k
     \label{eq:tsvd_hansen34}
 \end{equation}
-を得る．
+と評価できる（付録\ref{chap:hansen_appendix}参照）．
 
 式\eqref{eq:tsvd_joint_absolute}および式\eqref{eq:tsvd_hansen34}は，TSVD解の摂動を抑制するためには，打ち切り後の最小非零特異値を十分大きく保つことに加えて，打ち切り位置に十分な特異値のギャップが存在することが重要であることを示している．また，これらの評価は摂動前後で同じ個数 $k$ の特異値を保持する場合のものであり，閾値に基づいて $k$ を決める場合には，摂動によって保持される特異値の個数が変化する可能性も考慮する必要がある．
 
-\section{特異値の打ち切り閾値と数値ランク}
-\label{subsec:tsvd_threshold}
-
+\paragraph{打ち切り閾値と数値ランク}
 数学的なランクは，厳密に非零である特異値の個数として定義される．これに対して，数値ランクは，有限精度演算において有意であるとみなされる特異値の個数を表す量である．したがって，数値ランクは行列そのものの性質だけでなく，数値計算の精度や閾値の設定にも依存する．
 
-有限精度演算においては，行列の成分に丸め誤差などが含まれるため，理論上0となるべき特異値が微小な正の値として計算される場合がある．このような場合に，計算された特異値が厳密に0であるか否かによって行列のランクを判定することは適切ではない．そこで，ある閾値 $\tau>0$ に対して，閾値以上の特異値の個数を数値ランクとみなすことを考える．本研究では，後述する提案手法\cite{TakahashiKitahara2026}の定義に合わせ，等号を保持側に含めて，
+有限精度演算においては，行列の成分に丸め誤差などが含まれるため，理論上0となるべき特異値が微小な正の値として計算される場合がある．このような場合に，計算された特異値が厳密に0であるか否かによって行列のランクを判定することは適切ではない．そこで，ある閾値 $\tau>0$ に対して，閾値以上の特異値の個数を数値ランクとみなすことを考える．本研究では，第3.2節の提案手法\cite{TakahashiKitahara2026}の定義に合わせ，等号を保持側に含めて，
 \begin{equation}
     k_{\tau}:=\#\{j\in\{1,\ldots,n\}\mid\sigma_j\geq\tau\}
     \label{eq:tsvd_numerical_rank}
@@ -1129,20 +1073,15 @@ $\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\ov
 が，摂動前後で保持される特異値の個数が変化しないための十分条件となる．これは，閾値の変化量が $\varepsilon\lVert\bm{E}\rVert_2$ 以下であることから従う．
 
 以上の議論より，TSVDの閾値は，行列の摂動の大きさ，特異値の分布および打ち切りによって失われる解の成分を考慮して設定する必要がある．特に，条件数の上限を小さくすることのみを目的として多くの特異値を打ち切ると，必要な解の成分まで除去される可能性がある．本研究では，これらの性質を利用して，TMSE窓設計におけるリーマンヘシアンの逆演算の数値安定化を行う．
+以上，本節では，線形逆問題における条件数と誤差増幅の関係，およびTSVDによる正則化の原理について述べた．TSVDによる数値安定化のためには，打ち切り後の有効条件数を小さくすることに加えて，打ち切り位置の前後の特異値に十分なギャップが存在すること，および摂動によって保持される特異値の個数が変化しないことが重要である．なお，相対閾値を用いた打ち切りによって，有効条件数に上限を設定することはできるが，打ち切り位置の前後に十分な特異値のギャップが存在することまでは保証されない．したがって，特異値が緩やかに減少する行列では，固定した相対閾値を用いることで，特異部分空間の変化に対して敏感な位置で打ち切りが行われる可能性がある．このことから，TSVDの閾値の設定においては，有効条件数のみならず，特異値の分布も考慮することが望ましい．次節では，これらの知見をTMSE窓設計におけるリーマンヘシアンの逆演算に適用し，TSVDを用いた数値安定化手法を提案する．
 
-以上，本章では，線形逆問題における摂動と条件数の関係，TSVDによる正則化の原理，Hansenの摂動解析，および特異値の打ち切り閾値と数値ランクについて述べた．以上の議論から，TSVDによる数値安定化のためには，打ち切り後の有効条件数を小さくすることに加えて，打ち切り位置の前後の特異値に十分なギャップが存在すること，および摂動によって保持される特異値の個数が変化しないことが重要であることが分かる．なお，相対閾値を用いた打ち切りによって，有効条件数に上限を設定することはできるが，打ち切り位置の前後に十分な特異値のギャップが存在することまでは保証されない．したがって，特異値が緩やかに減少する行列では，固定した相対閾値を用いることで，特異部分空間の変化に対して敏感な位置で打ち切りが行われる可能性がある．このことから，TSVDの閾値の設定においては，有効条件数のみならず，特異値の分布も考慮することが望ましい．次章では，これらの知見をTMSE窓設計におけるリーマンヘシアンの逆演算に適用し，TSVDを用いた数値安定化手法を提案する．
+\section{TMSE窓設計の数値安定化手法}
+\label{sec:tmse_stabilization}
 
-\chapter{打ち切り特異値分解を用いたTMSE窓設計の数値安定化}
-\label{chap:results}
-前章では，線形逆問題における条件数と摂動の関係，および打ち切り特異値分解（TSVD）による正則化の原理について述べた．本章では，これらの議論をTMSE窓設計におけるニュートン方向の計算に適用し，TSVDを用いたTMSE窓設計の数値安定化手法を提案する．
+\subsection{従来のTMSE窓設計における数値不安定性}
+\label{subsec:tmse_instability}
 
-本章の構成は以下のとおりである．まず第4.1節で，従来のTMSE窓設計における数値不安定性の原因を述べる．次に第4.2節で，TSVDに基づくニュートン方向の計算方法を示し，第4.3節で条件数に基づく計算手法の切り替えを導入する．第4.4節では，提案手法の数値安定化について前章の摂動解析を用いて考察する．最後に第4.5節で，提案手法の有効性を検証するための数値実験の設計について述べる．
-
-
-\section{従来のTMSE窓設計における数値不安定性}
-\label{sec:tmse_instability}
-
-まず，第2.5節で述べた従来のTMSE窓設計手法について，数値安定性の観点から改めて整理する．なお，本章では，第3章の一般的な表記と以下のように対応づけて用いる．第3章の係数行列$\bm{A}$，右辺ベクトル$\bm{b}$，解$\bm{x}$，保持する特異値の個数$k$は，それぞれ本章のリーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$，$-\bm{g}_{\widetilde{\bm{w}}}$，ニュートン方向$\bm{v}$，閾値以上の特異値の個数$k$に対応する．
+まず，第2.5節で述べた従来のTMSE窓設計手法について，数値安定性の観点から改めて整理する．なお，第3.2節では，第3.1節の一般的な表記と以下のように対応づけて用いる．第3.1節の係数行列$\bm{A}$，右辺ベクトル$\bm{b}$，解$\bm{x}$，保持する特異値の個数$k$は，それぞれ第3.2節のリーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$，$-\bm{g}_{\widetilde{\bm{w}}}$，ニュートン方向$\bm{v}$，閾値以上の特異値の個数$k$に対応する．
 
 長さ $K$ の実数値窓関数を $\bm{w}=(w[0],w[1],\ldots,w[K-1])^{\mathrm{T}}$ とし，シフト量を $a$（$0<a<K$）とする．第2章と同様に，$J_l=\lfloor(K+a-1-l)/a\rfloor$ とし，部分ベクトル
 \begin{equation}
@@ -1175,7 +1114,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \bm{w}_{a-1}^{\mathrm{T}}\bm{q}_{a-1}\bm{I}_{J_{a-1}})
     -\widetilde{\bm{Q}}_p
 \end{align}
-となる．なお，第2章で定義した行列$\bm{U}_{\widetilde{\bm{w}}}$と本章で定義する行列$\bm{U}_{\widetilde{\bm{w}}}$は符号が異なる．第2章では$\bm{U}_{\widetilde{\bm{w}}}=\widetilde{\bm{Q}}_p-a\,\operatorname{blkdiag}(h_l(\widetilde{\bm{w}})\bm{I}_{J_l})$と定義され，リーマン勾配は$\bm{g}_{\widetilde{\bm{w}}}=-\bm{U}_{\widetilde{\bm{w}}}\widetilde{\bm{w}}$，リーマンヘシアンは$\bm{H}_{\widetilde{\bm{w}}}=-(\bm{U}_{\widetilde{\bm{w}}}-a\bm{W}\bm{W}^{\mathrm{T}}\widetilde{\bm{Q}}_p)$と表される．これに対して，本章では$\bm{U}_{\widetilde{\bm{w}}}=a\,\operatorname{blkdiag}(\bm{w}_l^{\mathrm{T}}\bm{q}_l\bm{I}_{J_l})-\widetilde{\bm{Q}}_p$と定義され，リーマン勾配は$\bm{g}_{\widetilde{\bm{w}}}=\bm{U}_{\widetilde{\bm{w}}}\widetilde{\bm{w}}$，リーマンヘシアンは$\bm{H}_{\widetilde{\bm{w}}}=\bm{U}_{\widetilde{\bm{w}}}+a\bm{W}\bm{W}^{\mathrm{T}}\widetilde{\bm{Q}}_p$と表される．すなわち，第4章の$\bm{U}_{\widetilde{\bm{w}}}$は第2章の$\bm{U}_{\widetilde{\bm{w}}}$の符号を反転したものに等しいが，勾配とヘシアンの定義における符号も同時に反転しているため，勾配$\bm{g}_{\widetilde{\bm{w}}}$とヘシアン$\bm{H}_{\widetilde{\bm{w}}}$の値は第2章の定義と一致する．したがって，ニュートン方向$\bm{v}=-\bm{H}_{\widetilde{\bm{w}}}^{-1}\bm{g}_{\widetilde{\bm{w}}}$も両章で一致する．ここで $\bm{H}_{\widetilde{\bm{w}}}$ は $K\times K$ の行列表現であり，接空間上の作用素としてのリーマンヘシアンと区別して，この行列の特異値を用いる．従来手法では，第 $i$ 反復の窓 $\widetilde{\bm{w}}^{(i)}$ におけるニュートン方向 $\bm{v}^{(i)}$ を
+となる．なお，第2章で定義した行列$\bm{U}_{\widetilde{\bm{w}}}$と本節で定義する行列$\bm{U}_{\widetilde{\bm{w}}}$は符号が異なる．第2章では$\bm{U}_{\widetilde{\bm{w}}}=\widetilde{\bm{Q}}_p-a\,\operatorname{blkdiag}(h_l(\widetilde{\bm{w}})\bm{I}_{J_l})$と定義され，リーマン勾配は$\bm{g}_{\widetilde{\bm{w}}}=-\bm{U}_{\widetilde{\bm{w}}}\widetilde{\bm{w}}$，リーマンヘシアンは$\bm{H}_{\widetilde{\bm{w}}}=-(\bm{U}_{\widetilde{\bm{w}}}-a\bm{W}\bm{W}^{\mathrm{T}}\widetilde{\bm{Q}}_p)$と表される．これに対して，本節では$\bm{U}_{\widetilde{\bm{w}}}=a\,\operatorname{blkdiag}(\bm{w}_l^{\mathrm{T}}\bm{q}_l\bm{I}_{J_l})-\widetilde{\bm{Q}}_p$と定義され，リーマン勾配は$\bm{g}_{\widetilde{\bm{w}}}=\bm{U}_{\widetilde{\bm{w}}}\widetilde{\bm{w}}$，リーマンヘシアンは$\bm{H}_{\widetilde{\bm{w}}}=\bm{U}_{\widetilde{\bm{w}}}+a\bm{W}\bm{W}^{\mathrm{T}}\widetilde{\bm{Q}}_p$と表される．すなわち，本節の$\bm{U}_{\widetilde{\bm{w}}}$は第2章の$\bm{U}_{\widetilde{\bm{w}}}$の符号を反転したものに等しいが，勾配とヘシアンの定義における符号も同時に反転しているため，勾配$\bm{g}_{\widetilde{\bm{w}}}$とヘシアン$\bm{H}_{\widetilde{\bm{w}}}$の値は第2章の定義と一致する．したがって，ニュートン方向$\bm{v}=-\bm{H}_{\widetilde{\bm{w}}}^{-1}\bm{g}_{\widetilde{\bm{w}}}$も第2章の定義と一致する．ここで $\bm{H}_{\widetilde{\bm{w}}}$ は $K\times K$ の行列表現であり，接空間上の作用素としてのリーマンヘシアンと区別して，この行列の特異値を用いる．従来手法では，第 $i$ 反復の窓 $\widetilde{\bm{w}}^{(i)}$ におけるニュートン方向 $\bm{v}^{(i)}$ を
 \begin{equation}
     \bm{H}_{\widetilde{\bm{w}}^{(i)}}\bm{v}^{(i)}
     =-\bm{g}_{\widetilde{\bm{w}}^{(i)}}
@@ -1211,12 +1150,12 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 \end{equation}
 となる．したがって，メインローブ幅$p$が1に近づくにつれて，コスト関数の多様体上における変化が小さくなり，停留点の近傍における曲率も小さくなる．このような状況では，リーマンヘシアンの微小特異値に起因して，ニュートン方向の計算が数値計算誤差の影響を受けやすくなると考えられる．
 
-なお，以上の議論は$p\to1$におけるリーマンヘシアンの極限的な挙動を示すものであり，実際に数値不安定性が生じるメインローブ幅を直接与えるものではない．実際には，$p$が1に比べて十分小さい場合であっても，$\bm{Q}_p$の一部の固有値が1に近づくことで，特定の方向に対するコスト関数の変化が極めて小さくなる可能性がある．さらに，リーマンヘシアンの計算過程には行列同士の減算が含まれるため，互いに近い値を減算する際の有効桁数の減少の影響も考えられる．そこで，数値実験では，メインローブ幅$p$の増加に伴うリーマンヘシアンの特異値分布および条件数の変化を調べ，数値不安定性との関係について検討する．
+なお，以上の議論は$p\to1$におけるリーマンヘシアンの極限的な挙動を示すものであり，実際に数値不安定性が生じるメインローブ幅を直接与えるものではない．実際には，$p$が1に比べて十分小さい場合であっても，$\bm{Q}_p$の一部の固有値が1に近づくことで，特定の方向に対するコスト関数の変化が極めて小さくなる可能性がある．さらに，リーマンヘシアンの計算過程には行列同士の減算が含まれるため，互いに近い値を減算する際の有効桁数の減少の影響も考えられる．そこで，次章の数値実験では，メインローブ幅$p$の増加に伴うリーマンヘシアンの特異値分布および条件数の変化を調べ，数値不安定性との関係について検討する．
 
-\section{打ち切り特異値分解に基づくニュートン方向の計算}
-\label{sec:tmse_tsvd_direction}
+\subsection{打ち切り特異値分解を用いた提案アルゴリズム}
+\label{subsec:tmse_algorithm}
 
-本研究では，前章で述べたTSVDをリーマンヘシアンの逆演算に適用し，微小な特異値に起因するニュートン方向の数値不安定性を抑制する\cite{TakahashiKitahara2026}．以下では，表記の簡略化のために，反復番号 $i$ を一時的に省略する．リーマンヘシアンの行列表現を
+本研究では，第3.1節で述べたTSVDをリーマンヘシアンの逆演算に適用し，微小な特異値に起因するニュートン方向の数値不安定性を抑制する\cite{TakahashiKitahara2026}．以下では，表記の簡略化のために，反復番号 $i$ を一時的に省略する．リーマンヘシアンの行列表現を
 \begin{equation}
     \bm{H}_{\widetilde{\bm{w}}}=\bm{V}_1\bm{\Sigma}\bm{V}_2^{\mathrm{T}},\qquad
     \bm{\Sigma}=\operatorname{diag}(\sigma_1,\ldots,\sigma_K)
@@ -1255,9 +1194,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \label{eq:tmse_newton_expanded}
 \end{equation}
 と表すことができる．したがって，提案手法では，微小特異値に対応する方向の成分を更新方向から除去し，それらの特異値の逆数による誤差の増幅を抑制する．その後の窓の更新には従来手法と同じ式\eqref{eq:tmse_update}を用いる．すなわち，提案手法は目的関数やタイト窓の制約条件を変更するものではなく，ニュートン方程式の解の計算方法を変更するものである．なお，TSVDによって得られる近似ニュートン方向$\bm{v}^{(i)}$は，元のニュートン方程式の解とは限らず，接空間$T_{\widetilde{\bm{w}}^{(i)}}\mathcal{M}$上に厳密に留まらない場合がある．しかし，式\eqref{eq:tmse_update}では各部分ベクトルをノルム$1/\sqrt{a}$の球面へ射影するため，更新後の点列は常にOblique多様体$\mathcal{M}$上に留まる．
-
-\section{条件数に基づく計算手法の切り替え}
-\label{sec:tmse_tsvd_switch}
+\paragraph{条件数に基づく計算手法の切り替え}
 
 リーマンヘシアンの条件数が十分小さい場合には，従来のニュートン方向の計算をそのまま利用することが考えられる．一方で，条件数が大きい場合には，微小特異値に起因する数値計算誤差の影響が顕著になる可能性がある．そこで，提案手法では，各反復におけるリーマンヘシアンの条件数に応じて，従来のニュートン方向の計算とTSVDを用いた計算を切り替える．
 
@@ -1286,7 +1223,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \kappa(\bm{H}_{\widetilde{\bm{w}}})>\frac{1}{\varepsilon}
     \label{eq:tmse_actual_truncation}
 \end{equation}
-となる．したがって，$c<1/\varepsilon$ と設定した場合には，TSVDに基づく計算に切り替えたとしても，条件数によっては特異値の打ち切りが行われず，厳密演算では従来の逆行列と同じ行列が得られる．本研究では，条件数の判定に用いる閾値$c$と，特異値の打ち切りに用いる相対閾値$\varepsilon$をそれぞれ設定する．これにより，特異値の打ち切りが必要となる以前に，SVDに基づく逆演算へ切り替えることができる．ただし，特異値の打ち切りが行われない場合，厳密演算においてSVDに基づく逆演算は通常の逆行列と一致する．そのため，この段階における数値的な挙動の違いは，使用する数値解法および有限精度演算の影響に依存する．なお，条件数が$c$を超えた場合に実行する特異値分解の計算コストは，$K\times K$行列に対して$\mathcal O(K^3)$であり，反復ごとに発生する．第4.5節の実験設計では$K=2^9,2^{10},2^{11}$を用いるため，計算時間も評価の観点となる．
+となる．したがって，$c<1/\varepsilon$ と設定した場合には，TSVDに基づく計算に切り替えたとしても，条件数によっては特異値の打ち切りが行われず，厳密演算では従来の逆行列と同じ行列が得られる．本研究では，条件数の判定に用いる閾値$c$と，特異値の打ち切りに用いる相対閾値$\varepsilon$をそれぞれ設定する．これにより，特異値の打ち切りが必要となる以前に，SVDに基づく逆演算へ切り替えることができる．ただし，特異値の打ち切りが行われない場合，厳密演算においてSVDに基づく逆演算は通常の逆行列と一致する．そのため，この段階における数値的な挙動の違いは，使用する数値解法および有限精度演算の影響に依存する．なお，条件数が$c$を超えた場合に実行する特異値分解の計算コストは，$K\times K$行列に対して$\mathcal O(K^3)$であり，反復ごとに発生する．次章の数値実験では$K=2^9,2^{10},2^{11}$を用いるため，計算時間も評価の観点となる．
 
 著者らの先行発表における数値実験\cite{TakahashiKitahara2026}では，複数の閾値の組み合わせを検討した結果，
 \begin{equation}
@@ -1305,11 +1242,8 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \item 所定の終了条件を満たすまで以上の計算を繰り返す．
 \end{enumerate}
 なお，式\eqref{eq:tmse_newton_original}は逆行列を用いた数学的表現であり，数値計算上は必ずしも逆行列を陽に形成する必要はない．
-
-\section{提案手法の数値安定化に関する考察}
-\label{sec:tmse_tsvd_discussion}
-
-提案手法による数値安定化について，第3章の第\ref{subsec:tsvd_perturbation}節の摂動解析を用いて考察する．ここでは反復番号を省略し，リーマンヘシアンの行列表現とリーマン勾配をそれぞれ $\bm{H}$ および $\bm{g}$ と表す．閾値 $\tau$ 以上の特異値の個数を $k$（$k\geq1$）とすると，式\eqref{eq:tsvd_condition_cap}より，TSVD後の有効条件数は
+\paragraph{数値安定化に関する考察}
+提案手法による数値安定化について，第3.1.2項で前提としたHansenの摂動解析の結果を用いて考察する．ここでは反復番号を省略し，リーマンヘシアンの行列表現とリーマン勾配をそれぞれ $\bm{H}$ および $\bm{g}$ と表す．閾値 $\tau$ 以上の特異値の個数を $k$（$k\geq1$）とすると，式\eqref{eq:tsvd_condition_cap}より，TSVD後の有効条件数は
 \begin{equation}
     \lVert\bm{H}\rVert_2\lVert\bm{H}^{\tau,\dagger}\rVert_2
     =\frac{\sigma_1}{\sigma_k}\leq\frac{1}{\varepsilon}
@@ -1330,7 +1264,7 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 \end{equation}
 が成り立つ．一方，正則な $\bm{H}$ に対して従来手法を用いた場合の上界は $\lVert\Delta\bm{g}\rVert_2/\sigma_K$ となる．したがって，特異値が実際に打ち切られる場合，提案手法ではリーマン勾配の摂動に対する更新方向の誤差の最大増幅率を低減できる．なお，相対閾値は行列のスケールに対する増幅率を制御するものであり，$\sigma_1$ 自体が極めて小さい場合に絶対的な増幅率まで一定値以下に抑えるものではない．
 
-さらに，リーマンヘシアンにも摂動 $\Delta\bm{H}$ が加わる場合には，第3章の第\ref{subsec:tsvd_perturbation}節における
+さらに，リーマンヘシアンにも摂動 $\Delta\bm{H}$ が加わる場合には，第3.1.2項における
 \begin{equation}
     \eta_k=\frac{\lVert\Delta\bm{H}\rVert_2}{\sigma_k},\qquad
     \omega_k=\frac{\sigma_{k+1}}{\sigma_k}
@@ -1368,19 +1302,18 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 メインローブ幅$p$が大きくなり，メインローブエネルギーが1に近づく場合には，コスト関数の値の差が極めて小さくなる．一方で，サイドローブエネルギーは，全エネルギーとメインローブエネルギーとの差によって与えられるため，メインローブエネルギーの微小な差であっても，サイドローブエネルギーの相対的な大きさには大きな相対誤差を生じさせる可能性がある．したがって，メインローブ幅が大きい場合には，目的関数の値を高い精度で評価することに加え，ニュートン方向の数値計算誤差を抑制することが特に重要となる．なお，実験において$1-E_{\mathrm{main}}$からサイドローブエネルギーを求める際には，それ自体にも桁落ちが生じる可能性がある．
 
 なお，本研究で採用する相対閾値による打ち切りでは，打ち切り位置の前後の特異値に十分なギャップが存在することは保証されない．今後の課題として，有効条件数の上限$\kappa_{k^{*}}\leq1/\varepsilon$を維持しつつ，隣接する特異値の比$\sigma_{j+1}/\sigma_j$が最小となる位置$k^{*}$で打ち切る方法などが考えられる．ただし，この方法の有効性は数値実験によって確認する必要がある．
+以上，本章では，線形逆問題における条件数と誤差増幅の関係およびTSVDによる正則化の原理を整理したうえで，リーマンヘシアンの条件数に応じて逆演算をTSVDに基づく擬似逆演算へ切り替えるTMSE窓設計手法を提案した．本手法では，元の目的関数およびタイト窓の制約条件を変更することなく，微小特異値に起因するニュートン方向の数値不安定性の抑制を図る．提案手法によって広範囲のメインローブ幅に対して安定的にTMSE窓を設計できることについては，次章の数値実験により検証する．
 
-以上，本章では，悪条件な線形逆問題に対するTSVDの摂動抑制効果に基づき，リーマンヘシアンの条件数に応じて逆演算をTSVDに基づく擬似逆演算へ切り替えるTMSE窓設計手法を提案した．本手法では，元の目的関数およびタイト窓の制約条件を変更することなく，微小特異値に起因するニュートン方向の数値不安定性の抑制を図る．提案手法によって広範囲のメインローブ幅に対して安定的にTMSE窓を設計できることについては，第\ref{sec:experiment}節の数値実験により検証する．
+\chapter{数値実験}
+\label{chap:results}
+前章では，TSVDを用いたTMSE窓設計の数値安定化手法を提案した．本章では，提案手法の有効性を検証するための数値実験の設計について述べる．第4.1節では実験条件を示し，第4.2節では評価方法を示す．
 
-\section{数値実験}
-\label{sec:experiment}
-
-本節では，提案手法の有効性を検証するための数値実験の設計について述べる．
-
-\subsection{実験条件}
+\section{実験条件}
 
 窓長を$K=2^9,2^{10},2^{11}$，シフト量を$a=K/8,K/4,K/2$とし，メインローブ幅を$p=1/K,2/K,\ldots,(K-1)/K$のように拡大させながらTMSE窓を設計する．提案手法における条件数の判定閾値および特異値の打ち切り閾値は$c=10^{7}$，$\tau=\sigma_{1}\times10^{-10}$とする．数値安定性に関する比較を行うため，リーマン勾配のノルムに基づく終了条件は用いず，すべての実験条件に対して反復回数を100回に固定する．これにより，反復を100回継続した際の窓関数の数値的な挙動について検討する．
 
-\subsection{評価方法}
+\section{評価方法}
+\label{sec:experiment}
 
 従来手法（逆行列によるニュートン方向の計算）と提案手法で設計したTMSE窓について，時間領域における窓関数の形状と周波数応答を比較する．特に，メインローブ幅$p$の増加に伴う窓形状の変化およびサイドローブの大きさに着目し，提案手法によって従来手法で生じる数値不安定性を抑制できるかを検証する．
 
@@ -1427,7 +1360,6 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
     \label{eq:exp_global_eigenvalue}
 \end{equation}
 を用いて評価する．さらに，大域的最適値との誤差を評価する方法として，以下の上界を用いることができる．$\delta:=\max\{0,-\lambda_{\min}(\bm{\Lambda}-\widetilde{\bm{Q}}_p)\}$とおく．必要に応じてラグランジュ乗数の非負性も満たすように$\delta$を大きく設定すると，$\bm{\Lambda}+\delta\bm{I}_K-\widetilde{\bm{Q}}_p\succeq\bm{O}_K$となり，$\bm{\lambda}':=\bm{\lambda}+\delta\bm{1}$は双対問題の実行可能解となる．タイト性条件を厳密に満たす窓に対して，$\lambda_l=a\bm{w}_l^{\mathrm T}\bm{q}_l$と設定すれば，$h(\widetilde{\bm{w}})=-\frac{1}{2a}\sum_l\lambda_l$が成り立つ．一方，双対目的関数の値は$d(\bm{\lambda}')=-\frac{1}{2a}\sum_l(\lambda_l+\delta)$であるため，$0\leq h(\widetilde{\bm{w}})-h^{*}\leq h(\widetilde{\bm{w}})-d(\bm{\lambda}')=\frac{\delta}{2}$と評価できる．したがって，サイドローブエネルギーについても，$0\leq E_{\mathrm{side}}-E_{\mathrm{side}}^{*}\leq\delta$が得られる．ただし，厳密な数値的保証を得るためには，固有値計算の誤差やタイト性条件の残差も考慮した上界を使用する必要がある．
-
 \chapter{考察および結論} \label{chap:summary}
 
 考察は、「研究の背景」及び「目的」において提起した問題に正しく答えるようにする。得られた結果は満足すべきものだったか？不満があるならその理由はなにか？解決できそうなのか？また、「大きい理由」にも言及する。本研究によりどのような課題が見つかったかを書き、この分野における「研究の流れ」においてのような位置づけにあるかを説明した上で、今後、どのような発展の方向があるかについて書く。
@@ -1437,6 +1369,54 @@ $\bm{W}=\operatorname{blkdiag}(\bm{w}_0,\ldots,\bm{w}_{a-1})\in\mathbb{R}^{K\tim
 謝辞は卒業論文を執筆するにあたって、お世話になった人への感謝の気持ちを書く。まず指導教員、次にお世話になった先生、研究室の助教や研究員、その他研究の相談に載ってもらったり、アドバイスをもらった人への感謝を書く。次に研究室の仲間に一言ずつ。最後に家族、特に両親への感謝で締めると良い。
 
 \appendix
+
+\chapter{Hansenの摂動解析の詳細}
+\label{chap:hansen_appendix}
+本付録では，第3.1.2項で前提として用いたHansen\cite{Hansen1987}の摂動解析の結果について，本文の評価式を組み立てる過程を示す．Hansenの定理3.2および定理3.3自体の証明は，Hansen\cite{Hansen1987}を参照されたい．記号は第3.1.2項に従う．
+
+\section{擬似逆行列のノルムの評価}
+式\eqref{eq:tsvd_weyl}より，$\lVert\bm{E}\rVert_2<\sigma_k$ のとき，$\overline{\sigma}_k\geq\sigma_k-\lVert\bm{E}\rVert_2>0$ である．したがって，
+\begin{align}
+    \lVert\overline{\bm{A}}_k^{\dagger}\rVert_2
+    &=\frac{1}{\overline{\sigma}_k}
+    \leq\frac{1}{\sigma_k-\lVert\bm{E}\rVert_2}
+    =\frac{\lVert\bm{A}_k^{\dagger}\rVert_2}{1-\eta_k}
+\end{align}
+となり，Hansenの定理3.1の結論である式\eqref{eq:tsvd_hansen31}が得られる．
+
+\section{TSVD解の絶対誤差評価の組み立て}
+式\eqref{eq:tsvd_perturbed_solutions}から
+\begin{align}
+    \overline{\bm{x}}_k-\bm{x}_k
+    &=(\overline{\bm{A}}_k^{\dagger}-\bm{A}_k^{\dagger})\bm{b}
+    +\overline{\bm{A}}_k^{\dagger}\bm{e}
+\end{align}
+となる．右辺に三角不等式を適用し，式\eqref{eq:tsvd_hansen31}および式\eqref{eq:tsvd_hansen32}を用いることで，本文の式\eqref{eq:tsvd_joint_absolute}が得られる．
+
+\section{TSVD解の相対誤差評価の組み立て}
+$\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}=\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k$ であることに留意すると，
+\begin{align}
+    \overline{\bm{x}}_k-\bm{x}_k
+    &=\overline{\bm{A}}_k^{\dagger}(\bm{A}\bm{x}_k+\bm{r}_k+\bm{e})-\bm{x}_k\\
+    &=\overline{\bm{A}}_k^{\dagger}(-\bm{E}\bm{x}_k+\bm{r}_k+\bm{e})
+    -(\bm{I}_n-\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k)\bm{x}_k
+    \label{eq:tsvd_solution_decompose}
+\end{align}
+となる．ここで，$\bm{r}_k$ は $\bm{A}_k$ の列空間に直交し，$\bm{x}_k$ は $\bm{A}_k$ の行空間に属する．したがって，摂動によるそれぞれの部分空間の変化を考慮すると，
+\begin{align}
+    \lVert\overline{\bm{A}}_k^{\dagger}\bm{r}_k\rVert_2
+    &\leq\lVert\overline{\bm{A}}_k^{\dagger}\rVert_2\lVert\bm{r}_k\rVert_2\sin\theta_k,\\
+    \lVert(\bm{I}_n-\overline{\bm{A}}_k^{\dagger}\overline{\bm{A}}_k)\bm{x}_k\rVert_2
+    &\leq\lVert\bm{x}_k\rVert_2\sin\phi_k
+\end{align}
+が成り立つ．以上より，$\bm{x}_k\neq\bm{0}$ の場合，式\eqref{eq:tsvd_solution_decompose}に三角不等式を適用し，式\eqref{eq:tsvd_hansen31}および式\eqref{eq:tsvd_subspace_bound}を用いることで，
+\begin{equation}
+    \frac{\lVert\overline{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
+    \leq\frac{1}{\sigma_k(1-\eta_k)}
+    \left(\lVert\bm{E}\rVert_2+\frac{\lVert\bm{e}\rVert_2}{\lVert\bm{x}_k\rVert_2}
+    +s_k\frac{\lVert\bm{r}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}\right)+s_k
+\end{equation}
+となる．ここで，$\bm{A}\bm{x}_k$ は $\bm{b}$ の $\bm{A}_k$ の列空間への直交射影であることから，$\lVert\bm{A}\bm{x}_k\rVert_2\leq\lVert\bm{b}\rVert_2$ である．一方，TSVD解に対する残差$\bm{r}_k$は一般に非零であるため，$\lVert\bm{b}\rVert_2\leq\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2$が成立するとは限らない．そこで，本論文では，上式を直接変形することによって得られる$\lVert\bm{A}\rVert_2\lVert\bm{x}_k\rVert_2$を基準とした相対摂動の評価を用い，本文の式\eqref{eq:tsvd_hansen34}を得る．
 
 \chapter{ソースコード}
 
