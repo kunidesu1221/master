@@ -1039,31 +1039,54 @@ Hansen\cite{Hansen1987}の第3節では，TSVD解の摂動解析として定理3
 \subsection{従来のTMSE窓設計における数値不安定性}
 \label{subsec:tmse_instability}
 
-本項では，第2章で述べた従来のTMSE窓設計手法における数値不安定性について述べる．窓関数，部分ベクトル$\bm{w}_l$，並べ替えた窓$\widetilde{\bm{w}}$，Oblique多様体$\mathcal{M}$などの記号・定義は，第\ref{sec:standard_tight}節および第\ref{sec:tmse_design}節のものをそのまま用いる．すなわち，TMSE窓は式\eqref{scp_manifold}の最適化問題の解として求められ，リーマン勾配$\bm{g}_{\widetilde{\bm{w}}}$とリーマンヘシアンの$K\times K$行列表現$\bm{H}_{\widetilde{\bm{w}}}$はそれぞれ式\eqref{pro_gradient}と式\eqref{pro_Hessian}で与えられ，窓の更新には式\eqref{pro_update}を用いる（第\ref{subsec:tmse_newton_design}項）．以下では，この行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値と条件数に着目する．なお，第3.1節の係数行列$\bm{A}$，右辺ベクトル$\bm{b}$，解$\bm{x}$，保持する特異値の個数$k$は，それぞれ本節のリーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$，$-\bm{g}_{\widetilde{\bm{w}}}$，ニュートン方向$\bm{v}$，閾値以上の特異値の個数$k$に対応する．
-
-従来手法では，第$i$反復の窓$\widetilde{\bm{w}}^{(i)}$におけるニュートン方向$\bm{v}^{(i)}$を，式\eqref{solve}と等価なニュートン方程式
+本項では，第2章で述べた従来のTMSE窓設計手法において，メインローブ幅$p$を大きく設定した場合に生じる数値不安定性について述べる．窓関数，部分ベクトル$\bm{w}_l$，並べ替えた窓$\widetilde{\bm{w}}$，Oblique多様体$\mathcal{M}$などの記号・定義は，第\ref{sec:standard_tight}節および第\ref{sec:tmse_design}節のものをそのまま用いる．すなわち，TMSE窓は式\eqref{scp_manifold}の最適化問題の解として求められ，リーマン勾配$\bm{g}_{\widetilde{\bm{w}}}$とリーマンヘシアンの$K\times K$行列表現$\bm{H}_{\widetilde{\bm{w}}}$はそれぞれ式\eqref{pro_gradient}と式\eqref{pro_Hessian}で与えられ，窓の更新には式\eqref{pro_update}を用いる（第\ref{subsec:tmse_newton_design}項）．従来手法では，第$i$反復の窓$\widetilde{\bm{w}}^{(i)}$におけるニュートン方向$\bm{v}^{(i)}$を，式\eqref{solve}と等価なニュートン方程式
 \begin{equation}
     \bm{H}_{\widetilde{\bm{w}}^{(i)}}\bm{v}^{(i)}
     =-\bm{g}_{\widetilde{\bm{w}}^{(i)}}
     \label{eq:tmse_newton_system}
 \end{equation}
-の解として求め，式\eqref{pro_update}により窓を更新する．しかしながら，メインローブ幅$p$が大きい場合には，反復計算の過程で$\bm{H}_{\widetilde{\bm{w}}}$の条件数が増大し，数値的にランク落ちする場合があることが実験的に確認されている\cite{TakahashiKitahara2026}．このとき，式\eqref{eq:tmse_newton_system}を数値的に解く過程において，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が増幅される可能性がある．特に，式\eqref{eq:tsvd_joint_error}における$\bm{A}$，$\bm{b}$および$\bm{x}$をそれぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，リーマンヘシアンの条件数の増大がニュートン方向の数値誤差につながり得ることを説明できる．更新方向に大きな誤差が含まれる場合には，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．すなわち，条件数が大きい場合，丸め誤差がニュートン方向に与える影響が増幅され，目的関数を増加させる方向へ窓が更新される可能性がある．窓がタイト性条件を満たすことは，サイドローブエネルギーが小さいことを保証するものではない．このため，条件数の増大は，窓関数の形状の歪みやサイドローブの増大といった，設計されたTMSE窓の品質低下につながり得る．
+の解として求める．以下では，まず従来手法で実際に観測される設計の失敗の様子を示し，次にその原因がリーマンヘシアンの数値的なランク落ちにあることを述べる．
 
-この現象の一因は，$p$が1に近づいた場合の式\eqref{pro_Hessian}の挙動から考察できる．$p\to1$のとき，式\eqref{Q_p}の$\bm{Q}_p\to\bm{I}_K$であり，したがって$\widetilde{\bm{Q}}_p\to\bm{I}_K$となる．固定した$\widetilde{\bm{w}}\in\mathcal{M}$に対して，$\bm{q}_l\to\bm{w}_l$，$h_l(\widetilde{\bm{w}})\to\lVert\bm{w}_l\rVert_2^2=1/a$であることから，式\eqref{pro_gradient}と式\eqref{pro_Hessian}より，
+TMSE窓のメインローブ幅$p$は$0$から$1$の範囲で設定できるが，設定値を大きくすると，従来手法では数値不安定性が生じてTMSE窓を正しく求められなくなることが知られている\cite{TakahashiKitahara2026}．図\ref{fig:tmse_window_shape}に従来手法で設計した窓関数の形状を，図\ref{fig:tmse_sidelobe}にその周波数応答を示す．$p$が小さい場合には滑らかな単峰の窓が得られるのに対し，$p$を大きくしていくと窓の形状が歪み，両端付近に大きな盛り上がりや中心部の落ち込みが生じる．これに伴って周波数応答のサイドローブも増大し，サイドローブエネルギーの大きなタイト窓が求まってしまう．すなわち，従来手法では，$p$が大きい場合に式\eqref{scp_manifold}の目的関数を十分に小さくする窓が得られず，設計そのものが失敗する．
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{fig/tmse_window_shape.png}
+    \caption{従来手法により設計したTMSE窓の形状．メインローブ幅$p$を大きくすると窓の形状が歪む．}
+    \label{fig:tmse_window_shape}
+\end{figure}
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{fig/tmse_sidelobe.png}
+    \caption{従来手法により設計したTMSE窓の周波数応答．メインローブ幅$p$を大きくするとサイドローブが増大する．}
+    \label{fig:tmse_sidelobe}
+\end{figure}
+
+この設計の失敗の原因は，リーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値分布から説明できる．図\ref{fig:hessian_singular_values}に，反復計算の過程で得られた$\bm{H}_{\widetilde{\bm{w}}}$の特異値を最大特異値$\sigma_1$で正規化した値$\sigma_j/\sigma_1$を示す．$p$が大きい場合には，特異値が途中で急激に減少し，$\sigma_1$に対して$10^{-10}$以下，さらには倍精度浮動小数点演算の機械精度に近い水準まで落ち込む特異値が多数現れる．すなわち，$\bm{H}_{\widetilde{\bm{w}}}$は数値的にランク落ちした状態に陥っており，その条件数$\kappa(\bm{H}_{\widetilde{\bm{w}}})=\sigma_1/\sigma_K$は著しく増大する．このような状態で式\eqref{eq:tmse_newton_system}を数値的に解くと，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が，微小特異値の逆数倍に増幅される．実際，第3.1.1項の式\eqref{eq:tsvd_joint_error}における係数行列$\bm{A}$，右辺ベクトル$\bm{b}$および解$\bm{x}$を，それぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，条件数の増大がニュートン方向の数値誤差につながることが分かる．更新方向に大きな誤差が含まれると，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．このため，図\ref{fig:tmse_window_shape}および図\ref{fig:tmse_sidelobe}に示したような，窓形状の歪みやサイドローブの増大といった設計品質の低下が生じると考えられる．
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{fig/hessian_singular_values.png}
+    \caption{リーマンヘシアンの行列表現の正規化特異値$\sigma_j/\sigma_1$の分布（反復回数100回時点）．メインローブ幅$p$が大きい場合には，特異値が閾値$10^{-10}$以下まで落ち込み，数値的にランク落ちした状態になる．}
+    \label{fig:hessian_singular_values}
+\end{figure}
+
+$p$を大きくしたときに微小特異値が現れることは，$p\to1$における式\eqref{pro_Hessian}の挙動からも考察できる．$p\to1$のとき，式\eqref{Q_p}の$\bm{Q}_p\to\bm{I}_K$であり，したがって$\widetilde{\bm{Q}}_p\to\bm{I}_K$となる．固定した$\widetilde{\bm{w}}\in\mathcal{M}$に対して，$\bm{q}_l\to\bm{w}_l$，$h_l(\widetilde{\bm{w}})\to\lVert\bm{w}_l\rVert_2^2=1/a$であることから，式\eqref{pro_gradient}と式\eqref{pro_Hessian}より，
 \begin{equation}
     \bm{U}_{\widetilde{\bm{w}}}\to\bm{O},\qquad
     \bm{H}_{\widetilde{\bm{w}}}\to a\bm{W}\bm{W}^{\mathrm{T}},\qquad
     \bm{g}_{\widetilde{\bm{w}}}\to\bm{0}
     \label{eq:tmse_hessian_limit}
 \end{equation}
-となる．$\bm{W}^{\mathrm{T}}\bm{W}=\bm{I}_a/a$であることから，極限の行列$a\bm{W}\bm{W}^{\mathrm{T}}$はランク$a$の直交射影行列である．したがって，$K-a$個の特異値は0に近づき，残りの$a$個の特異値は1に近づく．また，接空間上の方向$\bm{z}$は$\bm{W}^{\mathrm{T}}\bm{z}=\bm{0}$を満たすため，極限では$a\bm{W}\bm{W}^{\mathrm{T}}\bm{z}=\bm{0}$となる．これは，$p=1$では式\eqref{scp_manifold}の目的関数が多様体上で一定となることとも整合する．ただし，この議論は$p$が1に近づくにつれて当該行列表現が特異な行列に近づくことを示すものであり，任意の$p$や反復点で条件数が単調に増大することを保証するものではない．また，$\bm{g}_{\widetilde{\bm{w}}}\to\bm{0}$であることは，メインローブ幅$p$が1に近づくにつれてコスト関数の多様体上における変化が小さくなり，停留点の近傍における曲率も小さくなることに対応する．このような状況では，リーマンヘシアンの微小特異値に起因して，ニュートン方向の計算が数値計算誤差の影響を受けやすくなると考えられる．
+となる．$\bm{W}^{\mathrm{T}}\bm{W}=\bm{I}_a/a$であることから，極限の行列$a\bm{W}\bm{W}^{\mathrm{T}}$はランク$a$の直交射影行列である．したがって，$K-a$個の特異値は0に近づき，残りの$a$個の特異値は1に近づく．これは，$p=1$では式\eqref{scp_manifold}の目的関数が多様体上で一定となり，停留点の近傍における曲率が小さくなることとも整合する．ただし，この議論は$p$が1に近づくにつれて当該行列表現が特異な行列に近づくことを示すものであり，任意の$p$や反復点で条件数が単調に増大することを保証するものではない．また，実際に数値不安定性が生じるメインローブ幅を直接与えるものでもない．実際には，$p$が1に比べて十分小さい場合であっても，$\bm{Q}_p$の一部の固有値が1に近づくことで，特定の方向に対するコスト関数の変化が極めて小さくなる可能性がある．さらに，リーマンヘシアンの計算過程には行列同士の減算が含まれるため，互いに近い値を減算する際の有効桁数の減少の影響も考えられる．
 
-なお，以上の議論は$p\to1$におけるリーマンヘシアンの極限的な挙動を示すものであり，実際に数値不安定性が生じるメインローブ幅を直接与えるものではない．実際には，$p$が1に比べて十分小さい場合であっても，$\bm{Q}_p$の一部の固有値が1に近づくことで，特定の方向に対するコスト関数の変化が極めて小さくなる可能性がある．さらに，リーマンヘシアンの計算過程には行列同士の減算が含まれるため，互いに近い値を減算する際の有効桁数の減少の影響も考えられる．そこで，次項では，このような微小特異値に起因する誤差増幅を抑制するために，TSVDを用いた数値安定化手法を提案する．また，第4章の数値実験では，メインローブ幅$p$の増加に伴うリーマンヘシアンの特異値分布および条件数の変化を調べ，数値不安定性との関係について検討する．
+以上より，従来手法における設計の失敗は，リーマンヘシアンの逆行列計算が，微小特異値に起因して不安定になることが原因であると考えられる．そこで次項では，各反復でリーマンヘシアンの条件数を参照し，その値が非常に大きい場合には逆行列をTSVDに基づく擬似逆行列に置き換えることで，数値安定化を図る手法を提案する．
 
 \subsection{打ち切り特異値分解を用いた提案アルゴリズム}
 \label{subsec:tmse_algorithm}
 
-本研究では，第3.1節で述べたTSVDをリーマンヘシアンの逆演算に適用し，微小な特異値に起因するニュートン方向の数値不安定性を抑制する\cite{TakahashiKitahara2026}．以下では，表記の簡略化のために，反復番号 $i$ を一時的に省略する．リーマンヘシアンの行列表現を
+本研究では，前項で述べた問題を解消するために，各反復でリーマンヘシアンの条件数を参照し，その値が非常に大きい場合には式\eqref{eq:tmse_newton_system}の逆行列を，第3.1節で述べたTSVDに基づく擬似逆行列に置き換えることを提案する\cite{TakahashiKitahara2026}．これにより，微小特異値に起因する逆行列計算の数値不安定性を抑制しながら，TMSE窓を設計する．以下では，表記の簡略化のために，反復番号 $i$ を一時的に省略する．リーマンヘシアンの行列表現を
 \begin{equation}
     \bm{H}_{\widetilde{\bm{w}}}=\bm{V}_1\bm{\Sigma}\bm{V}_2^{\mathrm{T}},\qquad
     \bm{\Sigma}=\operatorname{diag}(\sigma_1,\ldots,\sigma_K)
