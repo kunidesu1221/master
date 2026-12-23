@@ -1029,16 +1029,16 @@ TMSE窓のメインローブ幅$p$は$0$から$1$の範囲で設定できるが�
         \includegraphics[width=\linewidth]{fig/tmse_sidelobe.png}
         \centerline{(b) 周波数応答}
     \end{minipage}
-    \caption{従来手法により設計したTMSE窓．メインローブ幅$p$を大きくすると，(a)窓の形状が歪み，(b)サイドローブが増大する．}
+    \caption{従来手法により設計したTMSE窓の(a)形状と(b)周波数応答}
     \label{fig:tmse_window_shape}
 \end{figure}
 
-この設計の失敗の原因は，リーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値分布から説明できる．図\ref{fig:hessian_singular_values}に，反復計算の過程で得られた$\bm{H}_{\widetilde{\bm{w}}}$の特異値を最大特異値$\sigma_1$で正規化した値$\sigma_j/\sigma_1$を示す．$p$が大きい場合には，特異値が途中で急激に減少し，$\sigma_1$に対して$10^{-10}$以下，さらには倍精度浮動小数点演算の機械精度に近い水準まで落ち込む特異値が多数現れる．すなわち，$\bm{H}_{\widetilde{\bm{w}}}$は数値的にランク落ちした状態に陥っており，その条件数$\kappa(\bm{H}_{\widetilde{\bm{w}}})=\sigma_1/\sigma_K$は著しく増大する．このような状態で式\eqref{eq:tmse_newton_system}を数値的に解くと，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が，微小特異値の逆数倍に増幅される．実際，第3.1.1項の式\eqref{eq:tsvd_joint_error}における係数行列$\bm{A}$，右辺ベクトル$\bm{b}$および解$\bm{x}$を，それぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，条件数の増大がニュートン方向の数値誤差につながることが分かる．更新方向に大きな誤差が含まれると，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．このため，図\ref{fig:tmse_window_shape}に示したような，窓形状の歪みやサイドローブの増大といった設計品質の低下が生じると考えられる．
+この設計の失敗の原因は，リーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値分布から説明できる．図\ref{fig:hessian_singular_values}に，反復回数100回時点で得られた$\bm{H}_{\widetilde{\bm{w}}}$の特異値を最大特異値$\sigma_1$で正規化した値$\sigma_j/\sigma_1$を示す．$p$が大きい場合には，特異値が途中で急激に減少し，$\sigma_1$に対して$10^{-10}$以下，さらには倍精度浮動小数点演算の機械精度に近い水準まで落ち込む特異値が多数現れる．すなわち，$\bm{H}_{\widetilde{\bm{w}}}$は数値的にランク落ちした状態に陥っており，その条件数$\kappa(\bm{H}_{\widetilde{\bm{w}}})=\sigma_1/\sigma_K$は著しく増大する．このような状態で式\eqref{eq:tmse_newton_system}を数値的に解くと，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が，微小特異値の逆数倍に増幅される．実際，第3.1.1項の式\eqref{eq:tsvd_joint_error}における係数行列$\bm{A}$，右辺ベクトル$\bm{b}$および解$\bm{x}$を，それぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，条件数の増大がニュートン方向の数値誤差につながることが分かる．更新方向に大きな誤差が含まれると，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．このため，図\ref{fig:tmse_window_shape}に示したような，窓形状の歪みやサイドローブの増大といった設計品質の低下が生じると考えられる．
 
 \begin{figure}[tb]
     \centering
     \includegraphics[width=0.9\linewidth]{fig/hessian_singular_values.png}
-    \caption{リーマンヘシアンの行列表現の正規化特異値$\sigma_j/\sigma_1$の分布（反復回数100回時点）．メインローブ幅$p$が大きい場合には，特異値が閾値$10^{-10}$以下まで落ち込み，数値的にランク落ちした状態になる．}
+    \caption{リーマンヘシアンの行列表現の正規化特異値分布}
     \label{fig:hessian_singular_values}
 \end{figure}
 
