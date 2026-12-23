@@ -309,7 +309,18 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
     \begin{equation}
         \mathop{\mathrm{maximize}}_{\bm{w}\,\in\, \mathcal S_{1}^{K-1}}\,\bm{w}^{\mathrm{T}}\bm{Q}_{p}\bm{w}\label{scp_sphere}
     \end{equation}
-    と表現できる．
+    
+    なお，タイト性を課さない通常のSlepian窓の設計においても，数値不安定性は生じ得る．行列$\bm{Q}_{p}$の固有値は，およそ$pK$個が$1$の近くに，残りが$0$の近くに集まり，その間を急激に遷移することが知られている\cite{slepian}．特に$pK$が大きい場合，最大固有値と第2固有値はいずれも$1$に極めて近く，その差は指数関数的に小さくなる．固有値がこのように密集した行列に対して固有値分解を直接適用すると，丸め誤差の影響により，密集した固有値に対応する固有ベクトル同士が混ざり合い，最大固有値に対応する固有ベクトルであるSlepian窓を安定に求めることが困難になる．
+
+    この問題は，$\bm{Q}_{p}$と可換な対称三重対角行列を用いることで解消できる．Slepianは，成分が
+    \begin{equation}
+        T_{l,l}=\left(\frac{K-1}{2}-l\right)^{2}\cos(\pi p),\qquad
+        T_{l,l+1}=T_{l+1,l}=\frac{(l+1)(K-1-l)}{2}
+        \quad (l=0,1,\ldots,K-2)
+        \label{eq:slepian_tridiagonal}
+    \end{equation}
+    で与えられる対称三重対角行列$\bm{T}\in\mathbb R^{K\times K}$が$\bm{Q}_{p}$と可換であることを示した\cite{slepian}．可換な対称行列同士は固有ベクトルを共有するため，$\bm{Q}_{p}$の固有ベクトルは$\bm{T}$の固有ベクトルとして求めることができる．$\bm{T}$の固有値は互いに十分離れているため，その固有ベクトルは数値的に安定に計算でき，得られた固有ベクトルのうち$\bm{Q}_{p}$に対するレイリー商が最大のものを選ぶことで，Slepian窓を安定に設計できる．
+と表現できる．
     
 
 \section{標準タイト窓}
