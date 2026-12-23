@@ -810,6 +810,7 @@ $\bm A$が正則な行列の場合には$\bm A^{\dagger}=\bm A^{-1}$となる．
 次に，$\bm E\neq \bm O_{d\times d}$として，$\bm A$と$\bm b$の両方に摂動が加わる場合について考える．摂動が加わった後の行列$\widetilde{\bm A}$の特異値を降順に$\widetilde{\sigma}_1,\widetilde{\sigma}_1,\ldots,\widetilde{\sigma}_{d}$とすると，Weylの不等式\cite{Stewart1990}
 \begin{equation}
     |\widetilde{\sigma}_j - \sigma_j|\leq \|\bm E\|_\text{op},\hspace{1cm} j=1,2,\ldots,d
+    \label{eq:tsvd_weyl}
 \end{equation}
 が成り立つ．この不等式は，行列に生じた摂動の作用素ノルムが，各特異値の変化量の絶対値の上限となることを示している．
 
@@ -828,12 +829,14 @@ $\text{rank}(\widetilde{\bm A})=\text{rank}(\bm A)=r$として擬似逆行列を
 文献 \cite{Wedin1973} の定理2.1に示されている擬似逆行列の分解に対して，作用素ノルムの三角不等式および劣乗法性を適用することで，摂動前後の擬似逆行列の差の作用素ノルムについて，以下の不等式
 \begin{equation}
     \|\widetilde{\bm A}^\dagger - \bm A^\dagger\|_\text{op}\leq \|\bm E \|_\text{op}\left(\|\widetilde{\bm A}^\dagger \|_\text{op}\|\bm A^\dagger \|_\text{op} +\|\widetilde{\bm A}^\dagger \|_\text{op}^2+\|\bm A^\dagger \|_\text{op}^2 \right)
+    \label{eq:tsvd_pinv_perturbation}
 \end{equation}
 が成り立つ．さらに，式(3.23)を用いると
 \begin{align}
     \frac{\|\widetilde{\bm A}^\dagger - \bm A^\dagger\|_\text{op}}{\|\bm A^\dagger \|_\text{op}}
     &\leq \eta_r\left( \frac{1}{1-\eta_r} + \frac{1}{(1-\eta_r)^2}+1 \right) \\
     &\leq \frac{3\eta_r}{(1-\eta_r)^2}=\frac{3\kappa_r}{(1-\eta_r)^2}\frac{\|\bm E\|_\text{op}}{\|\bm A \|_\text{op}}
+    \label{eq:tsvd_inverse_relative}
 \end{align}
 が得られる．式(3.26)より，$\eta_r$が1に近い場合は上界が大きくなるため，$\eta_r$が1に比べて十分小さいことが重要である．以上の議論を式(3.13)に適用することで，係数行列および右辺ベクトルの諜報に摂動が存在する場合の解の絶対誤差について
 \begin{align}
@@ -841,6 +844,7 @@ $\text{rank}(\widetilde{\bm A})=\text{rank}(\bm A)=r$として擬似逆行列を
     &\leq \| \widetilde{\bm A}^\dagger - \bm A^\dagger \|_{\text{op}}\|\bm b\|_2 + \|\widetilde{\bm A}^\dagger\|_{\text{op}}\|\bm e\|_2 \\
     &\leq \frac{3\eta_r\|\bm A^{\dagger}\|_\text{op}}{(1-\eta_r)^2}\|\bm b\|_2 +\frac{\|\bm A^{\dagger}\|_\text{op}}{1-\eta_r}\|\bm e\|_2\\
     &=\frac{1}{\sigma_r}\left( \frac{3\eta_r}{(1-\eta_r)^2}\|\bm b\|_2+ \frac{1}{1-\eta_r}\|\bm e\|_2\right)
+    \label{eq:tsvd_joint_error}
 \end{align}
 が得られる．さらに，式(3.19)を用いることで
 \begin{equation}
@@ -1001,27 +1005,12 @@ TSVD後の有効条件数を
 これらの評価は摂動前後で同じ個数 $k$ の特異値を保持する場合のものである．式 (3.49) より，保持する最小特異値 $\sigma_k$ が摂動の大きさに比べて十分に大きく，かつ打ち切り位置における特異値間のギャップ $\sigma_k/\sigma_{k+1}$ が十分に大きい場合には，摂動に起因する TSVD 解の相対誤差の上限を小さく抑えられることが分かる．したがって，TSVD によって数値安定性を向上させるためには，微小特異値を除去することで有効条件数を小さくするだけでなく，特異値間に十分なギャップが存在する位置で打ち切ることも重要である．また，ここで評価した誤差は，摂動前の行列に対して TSVD を適用した解と，摂動後の行列に対して TSVD を適用した解との差であり，元の最小ノルム最小二乗解に対する誤差とは異なる．元の解に対する誤差を評価するためには，摂動に起因する誤差に加え，式 (3.39) で表される打ち切りによる近似誤差も考慮する必要がある．したがって，TSVD を用いる際には，摂動に対する安定性と元の解に対する近似精度との間のトレードオフを考慮して，打ち切り位置を決定することも重要である．
 
 \section{TMSE窓設計の数値安定化手法}
-\label{sec:tsvd_tmse}
-
-\subsection{従来のTMSE窓設計における数値不安定性}
-\label{subsec:tmse_instability}
-本項では，第2章で述べた従来のTMSE窓設計手法における数値不安定性について述べる．窓関数，部分ベクトル$\bm{w}_l$，並べ替えた窓$\widetilde{\bm{w}}$，Oblique多様体$\mathcal{M}$などの記号・定義は，第\ref{sec:standard_tight}節および第\ref{sec:tmse_design}節のものをそのまま用いる．すなわち，TMSE窓は式\eqref{scp_manifold}の最適化問題の解として求められ，リーマン勾配$\bm{g}_{\widetilde{\bm{w}}}$とリーマンヘシアンの$K\times K$行列表現$\bm{H}_{\widetilde{\bm{w}}}$はそれぞれ式\eqref{pro_gradient}と式\eqref{pro_Hessian}で与えられ，窓の更新には式\eqref{pro_update}を用いる（第\ref{subsec:tmse_newton_design}項）．以下では，この行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値と条件数に着目する．なお，第3.1節の係数行列$\bm{A}$，右辺ベクトル$\bm{b}$，解$\bm{x}$，保持する特異値の個数$k$は，それぞれ本節のリーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$，$-\bm{g}_{\widetilde{\bm{w}}}$，ニュートン方向$\bm{v}$，閾値以上の特異値の個数$k$に対応する．
-
-従来手法では，第$i$反復の窓$\widetilde{\bm{w}}^{(i)}$におけるニュートン方向$\bm{v}^{(i)}$を，式\eqref{solve}と等価なニュートン方程式
-\begin{equation}
-    \bm{H}_{\widetilde{\bm{w}}^{(i)}}\bm{v}^{(i)}
-    =-\bm{g}_{\widetilde{\bm{w}}^{(i)}}
-    \label{eq:tmse_newton_system}
-\end{equation}
-の解として求め，式\eqref{pro_update}により窓を更新する．しかしながら，メインローブ幅$p$が大きい場合には，反復計算の過程で$\bm{H}_{\widetilde{\bm{w}}}$の条件数が増大し，数値的にランク落ちする場合があることが実験的に確認されている\cite{TakahashiKitahara2026}．このとき，式\eqref{eq:tmse_newton_system}を数値的に解く過程において，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が増幅される可能性がある．特に，式\eqref{eq:tsvd_joint_error}における$\bm{A}$，$\bm{b}$および$\bm{x}$をそれぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，リーマンヘシアンの条件数の増大がニュートン方向の数値誤差につながり得ることを説明できる．更新方向に大きな誤差が含まれる場合には，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．すなわち，条件数が大きい場合，丸め誤差がニュートン方向に与える影響が増幅され，目的関数を増加させる方向へ窓が更新される可能性がある．窓がタイト性条件を満たすことは，サイドローブエネルギーが小さいことを保証するものではない．このため，条件数の増大は，窓関数の形状の歪みやサイドローブの増大といった，設計されたTMSE窓の品質低下につながり得る．
-
-\section{TMSE窓設計の数値安定化手法}
 \label{sec:tmse_stabilization}
 
 \subsection{従来のTMSE窓設計における数値不安定性}
 \label{subsec:tmse_instability}
 
-本項では，第2章で述べた従来のTMSE窓設計手法において，メインローブ幅$p$を大きく設定した場合に生じる数値不安定性について述べる．窓関数，部分ベクトル$\bm{w}_l$，並べ替えた窓$\widetilde{\bm{w}}$，Oblique多様体$\mathcal{M}$などの記号・定義は，第\ref{sec:standard_tight}節および第\ref{sec:tmse_design}節のものをそのまま用いる．すなわち，TMSE窓は式\eqref{scp_manifold}の最適化問題の解として求められ，リーマン勾配$\bm{g}_{\widetilde{\bm{w}}}$とリーマンヘシアンの$K\times K$行列表現$\bm{H}_{\widetilde{\bm{w}}}$はそれぞれ式\eqref{pro_gradient}と式\eqref{pro_Hessian}で与えられ，窓の更新には式\eqref{pro_update}を用いる（第\ref{subsec:tmse_newton_design}項）．従来手法では，第$i$反復の窓$\widetilde{\bm{w}}^{(i)}$におけるニュートン方向$\bm{v}^{(i)}$を，式\eqref{solve}と等価なニュートン方程式
+本項では，第2章で述べた従来のTMSE窓設計手法において，メインローブ幅$p$を大きく設定した場合に生じる数値不安定性について述べる．窓関数，部分ベクトル$\bm{w}_l$，並べ替えた窓$\widetilde{\bm{w}}$，Oblique多様体$\mathcal{M}$などの記号・定義は，第\ref{sec:standard_tight}節および第\ref{sec:tmse_design}節のものをそのまま用いる．すなわち，TMSE窓は式\eqref{scp_manifold}の最適化問題の解として求められ，リーマン勾配$\bm{g}_{\widetilde{\bm{w}}}$とリーマンヘシアンの$K\times K$行列表現$\bm{H}_{\widetilde{\bm{w}}}$はそれぞれ式\eqref{pro_gradient}と式\eqref{pro_Hessian}で与えられ，窓の更新には式\eqref{pro_update}を用いる（第\ref{subsec:tmse_newton_design}項）．なお，第3.1節の係数行列$\bm{A}$，右辺ベクトル$\bm{b}$，解$\bm{x}$，保持する特異値の個数$k$は，それぞれ本節のリーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$，$-\bm{g}_{\widetilde{\bm{w}}}$，ニュートン方向$\bm{v}$，閾値以上の特異値の個数$k$に対応する．従来手法では，第$i$反復の窓$\widetilde{\bm{w}}^{(i)}$におけるニュートン方向$\bm{v}^{(i)}$を，式\eqref{solve}と等価なニュートン方程式
 \begin{equation}
     \bm{H}_{\widetilde{\bm{w}}^{(i)}}\bm{v}^{(i)}
     =-\bm{g}_{\widetilde{\bm{w}}^{(i)}}
@@ -1308,7 +1297,7 @@ TMSE窓のメインローブ幅$p$は$0$から$1$の範囲で設定できるが�
     &+(\bm{I}_n-\widetilde{\bm{A}}^{\dagger}\widetilde{\bm{A}})
     \bm{E}^{\mathrm{T}}(\bm{A}^{\dagger})^{\mathrm{T}}\bm{A}^{\dagger}
 \end{align}
-が成り立つ．直交射影のノルムが1以下であることから三角不等式を適用すると，式\eqref{eq:tsvd_pinv_perturbation}の第2式が得られ，$\lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}$ の評価と合わせることで式\eqref{eq:tsvd_inverse_relative}が得られる．
+が成り立つ．直交射影のノルムが1以下であることから三角不等式を適用すると，式\eqref{eq:tsvd_pinv_perturbation}が得られ，$\lVert\widetilde{\bm{A}}^{\dagger}\rVert_{\mathrm{op}}$ の評価と合わせることで式\eqref{eq:tsvd_inverse_relative}が得られる．
 
 \section{擬似逆行列のノルムの評価}
 式\eqref{eq:tsvd_weyl}より，$\lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k$ のとき，$\widetilde{\sigma}_k\geq\sigma_k-\lVert\bm{E}\rVert_{\mathrm{op}}>0$ である．したがって，
