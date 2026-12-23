@@ -675,7 +675,7 @@ ISTFTは，式\eqref{eq:yn}，式\eqref{eq:yvec}と同様の表現を用いて
 
 ここで，本研究のアプローチの位置づけを述べておく．係数行列そのものをタイトにすることで条件数を$1$に近づけるという方向性も考えられるが，本研究では異なる方針を採用する．リーマンヘシアンは目的関数とタイト性条件から決まるため，STFT行列のように自由に設計することはできない．リーマンヘシアンが悪条件のままであっても，逆演算の側で微小な特異値を切り捨てることで，誤差の増幅を抑制する．すなわち，係数行列そのものの条件数を改善するのではなく，逆演算を安定化させることで数値安定化を図る．
 
-本章では，まず第3.1節で打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）について述べる．第3.1.1項では線形逆問題における条件数と誤差増幅の関係を整理し，第3.1.2項ではTSVDによる線形逆問題の正則化について述べる．その際，Hansen\cite{Hansen1987}により示されている摂動解析の定理は，既知の結果として成り立つ前提で用いることとし，本文ではその条件と結論のみを示す．詳細な導出は付録\ref{chap:hansen_appendix}に示す．次に第3.2節でTMSE窓設計の数値安定化手法を提案する．第3.2.1項では従来のTMSE窓設計における数値不安定性について述べ，第3.2.2項ではTSVDを用いた提案アルゴリズムを示し，その数値安定化について考察する．次章では，提案手法の有効性を検証するための数値実験について述べる．
+本章では，まず第3.1節で打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）について述べる．第3.1.1項では線形逆問題における条件数と誤差増幅の関係を整理し，第3.1.2項ではTSVDによる線形逆問題の正則化について述べる．その際，Hansen\cite{Hansen1987}により示されている摂動解析の定理は，既知の結果として成り立つ前提で用いることとし，本文では定理としてその条件と結論を記載する．詳細な導出は付録\ref{chap:hansen_appendix}に示す．次に第3.2節でTMSE窓設計の数値安定化手法を提案する．第3.2.1項では従来のTMSE窓設計における数値不安定性について述べ，第3.2.2項ではTSVDを用いた提案アルゴリズムを示し，その数値安定化について考察する．次章では，提案手法の有効性を検証するための数値実験について述べる．
 
 \section{打ち切り特異値分解（Truncated SVD）}
 \label{sec:tsvd}
@@ -913,7 +913,7 @@ TSVD後の有効条件数を
 % \end{equation}
 % と分解され，第1項（失われる解の成分）と第2項（増幅される観測誤差）のトレードオフを考慮して $k$ を選ぶ必要がある．
 
-以下では，Hansenによる文献\cite{Hansen1987}の第3節に示されている定理3.1～3.4に基づき，各定理の成立条件および結論を示すとともに，TSVD解の摂動に対する安定性について議論する．なお，各定理の証明については付録\ref{chap:hansen_appendix}に示す．摂動前後の行列を同じランク $k$ で打ち切り，TSVD解を
+以下では，Hansenによる文献\cite{Hansen1987}の第3節に示されている定理3.1～3.4を述べ，TSVD解の摂動に対する安定性について議論する．なお，定理3.2および定理3.3の証明は文献\cite{Hansen1987}を参照されたい．定理3.1の結論の導出と，定理3.4の評価式の組み立てについては付録\ref{chap:hansen_appendix}に示す．摂動前後の行列を同じランク $k$ で打ち切り，TSVD解を
 \begin{equation}
     \bm{x}_k=\bm{A}_k^{\dagger}\bm{b},\qquad
     \widetilde{\bm{x}}_k=\widetilde{\bm{A}}_k^{\dagger}\widetilde{\bm{b}}
@@ -931,18 +931,22 @@ TSVD後の有効条件数を
 \end{align}
 と定義する．$\omega_k$ が小さいほど打ち切り位置に相対的に大きな特異値のギャップが存在する．
 
-定理3.1\cite{Hansen1987}によれば，$\lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k$ のとき
+［定理 3.1（Hansen\cite{Hansen1987}）］$\lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k$ のとき，
 \begin{equation}
     \lVert\widetilde{\bm{A}}_k^{\dagger}\rVert_{\mathrm{op}}
     \leq\frac{\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}}{1-\eta_k}
     \label{eq:tsvd_hansen31}
 \end{equation}
-が成り立つ．定理3.2\cite{Hansen1987}によれば，$k<n$ かつ
+が成り立つ．
+
+定理3.1の条件は $\eta_k<1$ と等価であり，摂動の大きさが保持する最小特異値 $\sigma_k$ より小さいことを要求する．このとき，摂動後の擬似逆行列のノルムは，摂動前のノルムの $1/(1-\eta_k)$ 倍以下に抑えられる．
+
+［定理 3.2（Hansen\cite{Hansen1987}）］$k<n$ かつ
 \begin{equation}
     \lVert\bm{E}\rVert_{\mathrm{op}}<\sigma_k-\sigma_{k+1}
     \label{eq:tsvd_gap_condition}
 \end{equation}
-のとき
+のとき，
 \begin{equation}
     \frac{\lVert\bm{A}_k^{\dagger}-\widetilde{\bm{A}}_k^{\dagger}\rVert_{\mathrm{op}}}
     {\lVert\bm{A}_k^{\dagger}\rVert_{\mathrm{op}}}
@@ -951,7 +955,9 @@ TSVD後の有効条件数を
     \frac{\lVert\bm{E}\rVert_{\mathrm{op}}}{\lVert\bm{A}\rVert_{\mathrm{op}}}
     \label{eq:tsvd_hansen32}
 \end{equation}
-が成り立つ．式\eqref{eq:tsvd_gap_condition}は $\eta_k+\omega_k<1$ と等価な十分条件であり，満たさない場合に直ちに不安定となることを意味するものではない．
+が成り立つ．
+
+式\eqref{eq:tsvd_gap_condition}は $\eta_k+\omega_k<1$ と等価な十分条件であり，満たさない場合に直ちに不安定となることを意味するものではない．定理3.2より，擬似逆行列自体の相対変化は，有効条件数 $\kappa_k$ と相対摂動 $\lVert\bm{E}\rVert_{\mathrm{op}}/\lVert\bm{A}\rVert_{\mathrm{op}}$ の積に比例する形で評価でき，その比例係数は $\eta_k$ と $\omega_k$ が小さいほど $3$ に近づく．
 
 右辺のみに摂動がある場合には $\widetilde{\bm{x}}_k-\bm{x}_k=\bm{A}_k^{\dagger}\bm{e}$ より
 \begin{equation}
@@ -967,13 +973,19 @@ TSVD後の有効条件数を
     +\lVert\bm{e}\rVert_2\right)
     \label{eq:tsvd_joint_absolute}
 \end{equation}
-が得られる．さらに，$\bm{A}_k$ と $\widetilde{\bm{A}}_k$ の列空間および行空間の最大主角を $\theta_k$，$\phi_k$ とすると，定理3.3\cite{Hansen1987}より，条件\eqref{eq:tsvd_gap_condition}の下で
+が得られる．
+
+［定理 3.3（Hansen\cite{Hansen1987}）］$\bm{A}_k$ と $\widetilde{\bm{A}}_k$ の列空間および行空間の最大主角をそれぞれ $\theta_k$，$\phi_k$ とする．条件\eqref{eq:tsvd_gap_condition}の下で，
 \begin{equation}
     \max\{\sin\theta_k,\sin\phi_k\}
     \leq\frac{\eta_k}{1-\eta_k-\omega_k}=:s_k
     \label{eq:tsvd_subspace_bound}
 \end{equation}
-が成り立つ．残差 $\bm{r}_k:=\bm{b}-\bm{A}\bm{x}_k$ を用いると，定理3.4\cite{Hansen1987}に基づき，$\bm{x}_k\neq\bm{0}$ の場合に相対誤差は
+が成り立つ．
+
+定理3.3は，打ち切りによって保持される列空間および行空間が，摂動によってどれだけ回転するかを評価するものである．$\eta_k$ と $\omega_k$ が小さいほど $s_k$ は小さくなり，部分空間の変化は抑えられる．
+
+［定理 3.4（Hansen\cite{Hansen1987}）］残差を $\bm{r}_k:=\bm{b}-\bm{A}\bm{x}_k$ とし，$s_k$ を定理3.3の右辺とする．条件\eqref{eq:tsvd_gap_condition}の下で，$\bm{x}_k\neq\bm{0}$ の場合に，TSVD解の相対誤差は
 \begin{equation}
     \frac{\lVert\widetilde{\bm{x}}_k-\bm{x}_k\rVert_2}{\lVert\bm{x}_k\rVert_2}
     \leq\frac{\kappa_k}{1-\eta_k}
@@ -984,7 +996,9 @@ TSVD後の有効条件数を
     \right)+s_k
     \label{eq:tsvd_hansen34}
 \end{equation}
-と評価できる．これらの評価は摂動前後で同じ個数 $k$ の特異値を保持する場合のものである．式 (3.49) より，保持する最小特異値 $\sigma_k$ が摂動の大きさに比べて十分に大きく，かつ打ち切り位置における特異値間のギャップ $\sigma_k/\sigma_{k+1}$ が十分に大きい場合には，摂動に起因する TSVD 解の相対誤差の上限を小さく抑えられることが分かる．したがって，TSVD によって数値安定性を向上させるためには，微小特異値を除去することで有効条件数を小さくするだけでなく，特異値間に十分なギャップが存在する位置で打ち切ることも重要である．また，ここで評価した誤差は，摂動前の行列に対して TSVD を適用した解と，摂動後の行列に対して TSVD を適用した解との差であり，元の最小ノルム最小二乗解に対する誤差とは異なる．元の解に対する誤差を評価するためには，摂動に起因する誤差に加え，式 (3.39) で表される打ち切りによる近似誤差も考慮する必要がある．したがって，TSVD を用いる際には，摂動に対する安定性と元の解に対する近似精度との間のトレードオフを考慮して，打ち切り位置を決定することも重要である．
+と評価できる．
+
+これらの評価は摂動前後で同じ個数 $k$ の特異値を保持する場合のものである．式 (3.49) より，保持する最小特異値 $\sigma_k$ が摂動の大きさに比べて十分に大きく，かつ打ち切り位置における特異値間のギャップ $\sigma_k/\sigma_{k+1}$ が十分に大きい場合には，摂動に起因する TSVD 解の相対誤差の上限を小さく抑えられることが分かる．したがって，TSVD によって数値安定性を向上させるためには，微小特異値を除去することで有効条件数を小さくするだけでなく，特異値間に十分なギャップが存在する位置で打ち切ることも重要である．また，ここで評価した誤差は，摂動前の行列に対して TSVD を適用した解と，摂動後の行列に対して TSVD を適用した解との差であり，元の最小ノルム最小二乗解に対する誤差とは異なる．元の解に対する誤差を評価するためには，摂動に起因する誤差に加え，式 (3.39) で表される打ち切りによる近似誤差も考慮する必要がある．したがって，TSVD を用いる際には，摂動に対する安定性と元の解に対する近似精度との間のトレードオフを考慮して，打ち切り位置を決定することも重要である．
 
 \section{TMSE窓設計の数値安定化手法}
 \label{sec:tsvd_tmse}
