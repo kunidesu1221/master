@@ -1,7 +1,7 @@
 \documentclass[titlepage]{jsreport}
 
 \usepackage{graphicx}
-\usepackage{color}
+\usepackage[dvipdfmx]{color}
 \usepackage{latexsym}
 \usepackage{diagbox}
 \usepackage{amsmath,amsfonts}
@@ -1015,23 +1015,25 @@ TSVD後の有効条件数を
 \end{equation}
 の解として求める．以下では，まず従来手法で実際に観測される設計の失敗の様子を示し，次にその原因がリーマンヘシアンの数値的なランク落ちにあることを述べる．
 
-TMSE窓のメインローブ幅$p$は$0$から$1$の範囲で設定できるが，設定値を大きくすると，従来手法では数値不安定性が生じてTMSE窓を正しく求められなくなることが知られている\cite{TakahashiKitahara2026}．図\ref{fig:tmse_window_shape}に従来手法で設計した窓関数の形状を，図\ref{fig:tmse_sidelobe}にその周波数応答を示す．$p$が小さい場合には滑らかな単峰の窓が得られるのに対し，$p$を大きくしていくと窓の形状が歪み，両端付近に大きな盛り上がりや中心部の落ち込みが生じる．これに伴って周波数応答のサイドローブも増大し，サイドローブエネルギーの大きなタイト窓が求まってしまう．すなわち，従来手法では，$p$が大きい場合に式\eqref{scp_manifold}の目的関数を十分に小さくする窓が得られず，設計そのものが失敗する．
+TMSE窓のメインローブ幅$p$は$0$から$1$の範囲で設定できるが，設定値を大きくすると，従来手法では数値不安定性が生じてTMSE窓を正しく求められなくなることが知られている\cite{TakahashiKitahara2026}．図\ref{fig:tmse_window_shape}(a)に従来手法で設計した窓関数の形状を，同図(b)にその周波数応答を示す．$p$が小さい場合には滑らかな単峰の窓が得られるのに対し，$p$を大きくしていくと窓の形状が歪み，両端付近に大きな盛り上がりや中心部の落ち込みが生じる．これに伴って周波数応答のサイドローブも増大し，サイドローブエネルギーの大きなタイト窓が求まってしまう．すなわち，従来手法では，$p$が大きい場合に式\eqref{scp_manifold}の目的関数を十分に小さくする窓が得られず，設計そのものが失敗する．
 
 \begin{figure}[tb]
     \centering
-    \includegraphics[width=0.8\linewidth]{fig/tmse_window_shape.png}
-    \caption{従来手法により設計したTMSE窓の形状．メインローブ幅$p$を大きくすると窓の形状が歪む．}
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/tmse_window_shape.png}
+        \centerline{(a) 窓関数の形状}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fig/tmse_sidelobe.png}
+        \centerline{(b) 周波数応答}
+    \end{minipage}
+    \caption{従来手法により設計したTMSE窓．メインローブ幅$p$を大きくすると，(a)窓の形状が歪み，(b)サイドローブが増大する．}
     \label{fig:tmse_window_shape}
 \end{figure}
 
-\begin{figure}[tb]
-    \centering
-    \includegraphics[width=0.8\linewidth]{fig/tmse_sidelobe.png}
-    \caption{従来手法により設計したTMSE窓の周波数応答．メインローブ幅$p$を大きくするとサイドローブが増大する．}
-    \label{fig:tmse_sidelobe}
-\end{figure}
-
-この設計の失敗の原因は，リーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値分布から説明できる．図\ref{fig:hessian_singular_values}に，反復計算の過程で得られた$\bm{H}_{\widetilde{\bm{w}}}$の特異値を最大特異値$\sigma_1$で正規化した値$\sigma_j/\sigma_1$を示す．$p$が大きい場合には，特異値が途中で急激に減少し，$\sigma_1$に対して$10^{-10}$以下，さらには倍精度浮動小数点演算の機械精度に近い水準まで落ち込む特異値が多数現れる．すなわち，$\bm{H}_{\widetilde{\bm{w}}}$は数値的にランク落ちした状態に陥っており，その条件数$\kappa(\bm{H}_{\widetilde{\bm{w}}})=\sigma_1/\sigma_K$は著しく増大する．このような状態で式\eqref{eq:tmse_newton_system}を数値的に解くと，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が，微小特異値の逆数倍に増幅される．実際，第3.1.1項の式\eqref{eq:tsvd_joint_error}における係数行列$\bm{A}$，右辺ベクトル$\bm{b}$および解$\bm{x}$を，それぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，条件数の増大がニュートン方向の数値誤差につながることが分かる．更新方向に大きな誤差が含まれると，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．このため，図\ref{fig:tmse_window_shape}および図\ref{fig:tmse_sidelobe}に示したような，窓形状の歪みやサイドローブの増大といった設計品質の低下が生じると考えられる．
+この設計の失敗の原因は，リーマンヘシアンの行列表現$\bm{H}_{\widetilde{\bm{w}}}$の特異値分布から説明できる．図\ref{fig:hessian_singular_values}に，反復計算の過程で得られた$\bm{H}_{\widetilde{\bm{w}}}$の特異値を最大特異値$\sigma_1$で正規化した値$\sigma_j/\sigma_1$を示す．$p$が大きい場合には，特異値が途中で急激に減少し，$\sigma_1$に対して$10^{-10}$以下，さらには倍精度浮動小数点演算の機械精度に近い水準まで落ち込む特異値が多数現れる．すなわち，$\bm{H}_{\widetilde{\bm{w}}}$は数値的にランク落ちした状態に陥っており，その条件数$\kappa(\bm{H}_{\widetilde{\bm{w}}})=\sigma_1/\sigma_K$は著しく増大する．このような状態で式\eqref{eq:tmse_newton_system}を数値的に解くと，リーマン勾配やリーマンヘシアンに含まれる丸め誤差などの影響が，微小特異値の逆数倍に増幅される．実際，第3.1.1項の式\eqref{eq:tsvd_joint_error}における係数行列$\bm{A}$，右辺ベクトル$\bm{b}$および解$\bm{x}$を，それぞれ$\bm{H}_{\widetilde{\bm{w}}^{(i)}}$，$-\bm{g}_{\widetilde{\bm{w}}^{(i)}}$および$\bm{v}^{(i)}$とみなすことで，条件数の増大がニュートン方向の数値誤差につながることが分かる．更新方向に大きな誤差が含まれると，式\eqref{pro_update}によって窓のタイト性が保たれていても，サイドローブエネルギーが小さい窓に更新されるとは限らない．このため，図\ref{fig:tmse_window_shape}に示したような，窓形状の歪みやサイドローブの増大といった設計品質の低下が生じると考えられる．
 
 \begin{figure}[tb]
     \centering
