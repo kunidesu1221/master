@@ -91,23 +91,27 @@ Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs ar
 \chapter{はじめに} \label{chap:introduction}
 \pagenumbering{arabic}
 
-「はじめに」もしくは「緒言」では、研究背景、目的、そして論文の構成を書く。第一章の前に目次をつける場合、目次のページ番号はi, ii,とローマ数字にして、本文からアラビア数字にするのが一般的だ。それを実現するため、\verb|\begin{document}|の直後にページ番号をローマ数字にするコマンド\verb|\pagenumbering{roman}|が、最初の\verb|\chapter|の後にアラビア数字にするコマンド\verb|\pagenumbering{arabic}|が挿入されている。
-
 \section{研究の背景}
 
-研究の背景は「なぜこの研究をしなければならないか」を、「大きい理由から小さい理由」へ書いていく。「大きい理由」は、「エネルギー問題」「安全」「便利」といった、「多くの人がほぼ納得するような理由」を挙げる。次に、その「大きな理由」を実現するために、これまでどのような試みがなされてきたかを説明する。これまでに読んだ論文のイントロダクションを参考に、必要な文献を引用しながら説得力のある文章を書くこと。
+音声や振動などの非定常信号の解析では，信号を短い区間に切り分けて周波数成分を求める短時間フーリエ変換（Short-Time Fourier Transform: STFT）が広く用いられている．STFTでは，解析区間の切り出しに用いる窓関数の選択が，周波数分解能やスペクトル漏れといった時間周波数表現の性質を大きく左右する\cite{leakage}．一般に，メインローブを狭くすることとサイドローブを低くすることは両立しにくく，窓関数の設計はこのトレードオフの中で行われる\cite{uncertainty,slepian}．
+
+STFTによる解析結果から元の信号を復元するためには，解析窓と合成窓の組が完全再構成条件を満たす必要がある．特に，解析と合成に同じ窓を用いて完全再構成が成り立つ窓はタイト窓と呼ばれ，その特徴付けと構成法が研究されてきた\cite{tight,robust1,robust2}．タイト窓を用いることで安定な解析と再構成が保証される一方で，与えられた条件の下でサイドローブをどこまで小さくできるかは，窓の設計方法に依存する．
+
+このような背景の下で，タイト性の制約の下でサイドローブエネルギーを最小化する窓，すなわちTMSE（Tight Minimum Sidelobe Energy）窓が提案されている\cite{tms}．TMSE窓の設計は，タイト窓の集合であるOblique多様体上の最適化問題として定式化され，リーマン多様体上の最適化手法\cite{riemannian_opt,hodai}，特にリーマン多様体上のニュートン法によって解かれる．著者の卒業研究では，この方法で設計されたTMSE窓について，大域的最適性に対する十分条件の検証や，対称性を利用した計算量削減が検討された\cite{takahashi2025}．
+
+しかし，TMSE窓の設計には数値計算上の課題が残されている．メインローブ幅が大きい場合には，更新方向の計算に現れるリーマンヘシアンの条件数が反復の過程で増大し，数値的にランク落ちする場合があることが実験的に確認されている\cite{TakahashiKitahara2026}．条件数が大きい行列を含む線形方程式を解く過程では，丸め誤差などの微小な摂動が増幅され，得られる更新方向に大きな誤差が含まれ得る．その結果，タイト性が保たれたまま，窓形状の歪みやサイドローブの増大といった品質低下が生じる可能性がある．したがって，TMSE窓を広い範囲のメインローブ幅に対して安定に設計するためには，更新方向の計算に対する数値安定化が不可欠である．
 
 \section{研究の目的}
 
-研究の背景を受けて、この研究分野は重要であるが、なんらかの不満点があることを述べる。その不満点は解決すべき問題であることを文献を引用しながら読者に納得させる。本研究の目的は、その不満点を解消することであることを述べ、その方法について簡単に述べる。
+本研究の目的は，TMSE窓設計における更新方向の計算の数値不安定性を抑制し，メインローブ幅が大きい場合を含めてTMSE窓を安定に設計できる手法を構築することである．
+
+具体的には，打ち切り特異値分解（Truncated Singular Value Decomposition: TSVD）\cite{Hansen1987}を用いた数値安定化手法を提案する．提案手法では，各反復においてリーマンヘシアンの条件数を参照し，条件数が閾値を超えた場合に，逆行列をTSVDに基づく擬似逆行列に置き換えて更新方向を計算する．微小特異値に対応する成分を打ち切ることで，条件数の増大に伴う誤差の増幅を抑えながら，窓の更新を継続できることが期待される．
+
+あわせて本論文では，提案手法の理論的な裏付けとして，線形方程式の解を求める際の条件数と数値誤差の関係，およびTSVDによる数値安定化の原理を整理し，摂動解析の観点から提案手法が数値安定化に寄与する仕組みを考察する．さらに，数値実験により従来手法と提案手法で設計されるTMSE窓を比較し，提案手法の有効性を検証する．窓長$K=512$の場合，従来手法ではメインローブ幅を大きくすると窓形状の歪みとサイドローブの増大が生じたのに対して，提案手法では$p=511/K$まで自然な形状と低いサイドローブを維持した窓が得られた．窓長$K=1024,2048$の場合にも，提案手法により最後まで設計できることを確認した．
 
 \section{本論文の構成}
 
-論文の構成を説明する。まず本研究の目的を一行で書いてから、各章に何が書いてあるかを説明する。以下は例である。
-
-\begin{quotation}
-	本研究では、では、分野Aにおける手法Xの精度改善を行う。以下に本論文の構成を示す。第\ref{chap:introduction}章では、分野Aにおける手法の概観を紹介し、手法Xが広く用いられていることを示した。第\ref{chap:method}章では、本研究で用いる手法X、及びその改善手法であるX'について説明する。第\ref{chap:results}章では、本研究で提案した手法X'と、もととなった手法Xとの精度の比較を行う。第\ref{chap:summary}章では本研究で得られた知見を総括し、結論と今後の展望について述べる。
-\end{quotation}
+本論文は以下のように構成される．第\ref{chap:method}章では，STFTと逆STFT，既存の窓関数，標準タイト窓について述べた後，リーマン多様体上のニュートン法によるTMSE窓の設計法を説明する．さらに，設計されたTMSE窓が大域的最適解であるための十分条件と，対称性を利用した計算量削減手法を示す．第\ref{chap:tsvd}章では，線形方程式の解を求める際の条件数と数値誤差の関係，およびTSVDによる数値安定化の原理を整理した上で，従来のTMSE窓設計における数値不安定性について説明し，TSVDを用いた提案アルゴリズムを示す．第4章では，提案アルゴリズムによるTMSE窓設計時の数値安定性を数値実験により検証し，あわせてメインローブ幅の設計間隔が結果に及ぼす影響について述べる．最後に第5章で，本研究で得られた知見を総括し，結論と今後の展望を述べる．
 
 \chapter{サイドローブエネルギー最小のタイト窓} \label{chap:method}
 本章では，まず第2.1節で本論文で使う記号を定義する．その後第2.2節ではSTFTとISTFTの理論を説明し，第2.3節では既存の窓関数とその性質について説明する．～
@@ -274,6 +278,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     
 
 \section{標準タイト窓}
+\label{sec:standard_tight}
     窓関数の特殊なクラスとしてタイト窓と呼ばれるものがある．
     STFTの際にタイト窓を用いると，周波数成分をノイズに頑健な状態で解析でき，かつ，ISTFTの際に不自然なノイズやアーチファクトを生じさせないことが知られている\cite{tight,robust1,robust2}．タイト窓とは，標準双対窓がSTFTの窓関数の定数倍になる，つまり，ある$\lambda>0$に対して
     \begin{equation}
@@ -307,6 +312,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     標準タイト窓を利用することで，以下の2ステップのタイト窓設計手法が考えられる．まず第1ステップでは，タイト性を考慮しない状態で何らかの尺度で最適な窓関数を設計する．具体例としては，第2.3.2節で紹介したSlepian窓や，凸関数で評価できる何らかの尺度での最適な窓関数\cite{inverse3}などが挙げられる．第2ステップでは，第1ステップで得られた窓関数の標準タイト窓を計算する．これにより，第1ステップの窓関数に二乗誤差の意味で最も近いタイト窓が得られる．このアプローチは分かりやすいが，タイト窓の集合の中で与えられた尺度で最適な窓関数を設計しているわけではない．特に，第1ステップで得られた窓関数がタイト窓の集合$\mathcal M_{\lambda}$からかけ離れているとき，距離射影$P _{\mathcal M_{\lambda}}$によって窓関数の形状が大きく変更され，第1ステップのときに有していた窓関数の性質も大きく損なわれてしまう．
 
 \section{サイドローブエネルギー最小のタイト窓}
+\label{sec:tmse_design}
     上記のような2ステップの設計手法では，最後の距離射影$P _{\mathcal M_{\lambda}}$の計算時に窓関数の性質が大きく変更してしまう恐れがあった．これを防ぐためには，最初からタイト性条件を課した状態で，何らかの尺度において最適な窓関数を求める必要がある．文献\cite{tms}では式(2.19)のスペクトル集中問題をタイト性条件下で解くことを提案している．この節では，表記の添え字を簡単にするために,
     $K/a =: J = J_0 = J_1 = \cdots = J_{a-1} \in \mathbb N $のように窓長$K$がシフト量$a$で割り切れるとする．ただし，割り切れない場合に対しても各数式を容易に一般化できる．まず，窓関数$\bm w$の$a$個の長さ$J$の部分ベクトルを$\bm{w}_l \coloneq (w[l],w[l+a], \cdots,w[l+a(J-1)])^{\mathrm{T}} \in \mathbb{R}^J (l=0,1,\cdots,a-1)$と定義する．この部分ベクトルを用いると，式(2.22)のタイト性条件は
     \[
@@ -320,7 +326,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \begin{equation}
         \mathop{\mathrm{maximize}}_{\bm{w}\,\in\, \mathcal S_{1}^{K-1}}\,\bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}\quad\mbox{subject to }\forall l\  \lVert \bm{w}_{l}\rVert_{2}^{2}=\frac{1}{a}\label{proposed_problem}
     \end{equation}
-    をタイト性条件下でのスペクトル集中問題とした．これは文献\cite{research_tight}で現れる最適化問題を任意の窓長$K$とシフト量$a$に対して一般化したものである．文献\cite{tms}では式(2.26)の最適化問題をリーマン多様体上の最適化問題\cite{riemannian_opt}に帰着させて，リーマン多様体上のニュートン法\cite{riemannian_newton}を用いて解を計算した．次節で，リーマン多様体上のニュートン法を説明する．
+    をタイト性条件下でのスペクトル集中問題とした．これは文献\cite{research_tight}で現れる最適化問題を任意の窓長$K$とシフト量$a$に対して一般化したものである．文献\cite{tms}では式(2.26)の最適化問題をリーマン多様体上の最適化問題\cite{riemannian_opt}に帰着させて，リーマン多様体上のニュートン法\cite{zhang2010}を用いて解を計算した．次節で，リーマン多様体上のニュートン法を説明する．
 
 \subsection{リーマン多様体上のニュートン法}
     ユークリッド空間に埋め込まれたリーマン多様体を$\mathcal M$ ($\subset \mathbb R^{N}$)とし，$\mathcal M$上のベクトル$\bm{x} \in \mathcal M$における接空間を$T_{\bm x} \mathcal M$ ($\subset \mathbb R^{N}$)で表す．
@@ -361,6 +367,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
 
 
 \subsection{リーマン多様体上のニュートン法によるTMSE窓の設計}
+\label{subsec:tmse_newton_design}
     リーマン多様体上のニュートン法を適用するために，式(\ref{proposed_problem})の最適化問題を書き換える．
     まず表記を簡単にするため，$\bm w$の成分を並べ替えて$\widetilde{\bm{w}}:=(\bm{w}^{\mathrm T}_{0},\bm{w}^{\mathrm T}_{1},\ldots,\bm{w}^{\mathrm T}_{a-1})^{\mathrm T}\in\mathbb R^{K}$とする．それに合わせて行列$\bm{Q}_{p}$の成分を$\bm{w}^{\mathrm T}\bm{Q}_{p}\bm{w}=\widetilde{\bm{w}}^{\mathrm T}\widetilde{\bm{Q}}_{p}\widetilde{\bm{w}}$を満たすように並べ替えたものを$\widetilde{\bm{Q}}_{p}\in\mathbb R^{K\times K}$とする．
     さらに制約条件$\lVert \bm{w}_{l}\rVert_{2}^{2}=1/a$ ($\Leftrightarrow\lVert \bm{w}_{l}\rVert_{2}=1/\sqrt{a}$)より，$\bm{w}_{l}$が$\bm{w}_{l}\in \mathcal S^{J-1}_{1/\sqrt{a}}$($l = 0,1,\cdots,a-1$)を満たすことから，式(2.23)のタイト窓の集合(を$\lambda = M/a$として$\bm w$の各成分を並べ替えて$\widetilde{\bm w}$にしたもの)は
@@ -451,7 +458,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     &\forall l\, \, g_{l}(\widetilde{\bm{w}}^{*})\leq0\,\mbox{ and }\,\lambda_{l}g_{l}(\widetilde{\bm{w}}^{*})=0
     \end{aligned}\right. \label{KKT}
 \end{equation}
-式\eqref{eq:global_kkt}と$\widetilde{\bm{Q}}_{p}$の正定値性から以下の補題が証明できる．
+式\eqref{KKT}と$\widetilde{\bm{Q}}_{p}$の正定値性から以下の補題が証明できる．
 
 \noindent \textbf{［補題1］}$\widetilde{\bm{w}}^{*}$が式{\rm (3.2)}の問題の局所解ならば，$\forall l\ g_{l}(\widetilde{\bm{w}}^{*})=0$，つまり，$\forall l\ \lVert\widetilde{\bm{w}}^{*}_{l}\rVert^{2}_{2}=\frac{1}{a}$が成り立つ．
 
@@ -488,7 +495,7 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \end{bmatrix}\nonumber\\
     &={-}\frac{1}{2}\sum_{l=0}^{a-1}\lambda_{l}\lVert\bm{w}^{*}_{l}\rVert^{2}_{2}={-}\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l} \label{cost}
 \end{align}
-となる．式\eqref{eq:global_kkt_reduced}を満たす$\widetilde{\bm{w}}^{*}$と$\bm{\lambda}:=(\lambda_{0},\lambda_{1},\ldots,\lambda_{a-1})^{\mathrm{T}}$を探す問題は，多変数固有値問題(Multivariate Eigenvalue Problem: MEP)\cite{eigenvalue_sens,engenvalue_1}と呼ばれ，$\widetilde{\bm{w}}^{*}$を多変数固有値$\bm{\lambda}$に属する固有ベクトルと呼ぶ．MEPでは$\forall l\ \lVert\bm{w}_{l}\rVert_{2}=1$のようにサブベクトルを正規化してMEPを記述\mbox{する}ことが多いが，本論文では$\lVert\widetilde{\bm{w}}\rVert_{2}=1$のようにベクトル全体を正規化した．式\eqref{cost}からコスト関数の最大化を達成するには多変数固有値の総和$\sum_{l=0}^{a-1}\lambda_{l}$を最大にすればよいことが分かる．このことから式\eqref{qcqp_eq}や式\eqref{qcqp_leq}の最適化問題の最適解は行列$\widetilde{\bm{Q}}_{p}$の総和最大となる多変数固有値に属する固有ベクトルであることが分かる．実対称行列の多変数固有値$\bm{\lambda}$は実ベクトルになり，固有ベクトルも実ベクトルの範囲で得られる．また，$\widetilde{\bm{Q}}_{p}$の固有値は全て異なる値だったので，多変数固有値と固有ベクトルの組の数は$\prod_{l=0}^{a-1}2J_{l}$個となる．ただし，ある固有ベクトル$\bm x$に対して$-\bm x$も別の固有ベクトルとして数える．
+となる．式\eqref{hituyou}を満たす$\widetilde{\bm{w}}^{*}$と$\bm{\lambda}:=(\lambda_{0},\lambda_{1},\ldots,\lambda_{a-1})^{\mathrm{T}}$を探す問題は，多変数固有値問題(Multivariate Eigenvalue Problem: MEP)\cite{eigenvalue_sens,engenvalue_1}と呼ばれ，$\widetilde{\bm{w}}^{*}$を多変数固有値$\bm{\lambda}$に属する固有ベクトルと呼ぶ．MEPでは$\forall l\ \lVert\bm{w}_{l}\rVert_{2}=1$のようにサブベクトルを正規化してMEPを記述\mbox{する}ことが多いが，本論文では$\lVert\widetilde{\bm{w}}\rVert_{2}=1$のようにベクトル全体を正規化した．式\eqref{cost}からコスト関数の最大化を達成するには多変数固有値の総和$\sum_{l=0}^{a-1}\lambda_{l}$を最大にすればよいことが分かる．このことから式\eqref{eq:global_qcqp}や式\eqref{eq:global_qcqp_ineq}の最適化問題の最適解は行列$\widetilde{\bm{Q}}_{p}$の総和最大となる多変数固有値に属する固有ベクトルであることが分かる．実対称行列の多変数固有値$\bm{\lambda}$は実ベクトルになり，固有ベクトルも実ベクトルの範囲で得られる．また，$\widetilde{\bm{Q}}_{p}$の固有値は全て異なる値だったので，多変数固有値と固有ベクトルの組の数は$\prod_{l=0}^{a-1}2J_{l}$個となる．ただし，ある固有ベクトル$\bm x$に対して$-\bm x$も別の固有ベクトルとして数える．
 
 式\eqref{eq:global_qcqp_ineq}のQCQPに対するラグランジュ双対関数は
 \begin{equation}
@@ -544,9 +551,9 @@ $a$と$M$の仮定から$MN > L$であり, STFTは冗長な変換であるため
     \end{aligned}\right. \label{jubun}
 \end{equation}
 
-［証明］式\eqref{eq:global_sufficient}を満たす$\bm{\lambda}=(\lambda_{0},\lambda_{1},\ldots,\lambda_{a-1})^{\mathrm{T}}\in\mathbb R^{a}_{+}$に対し，式\eqref{eq:global_cost}と式\eqref{eq:global_dual_reduced}から，$d(\bm{\lambda})=-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}=h(\widetilde{\bm{w}}^{*})$となる．式\eqref{eq:global_weak_duality}から，$h(\widetilde{\bm{w}})$の値は$d(\bm{\lambda})$の値より小さくならないので，$\widetilde{\bm{w}}^{*}$が式\eqref{eq:global_qcqp_ineq}の問題の最適解となる．また，$\bm{\lambda}$も式\eqref{eq:global_dual}の問題の最適解$\bm{\lambda}^{*}$であり，双対ギャップ$h(\widetilde{\bm{w}}^{*})-d(\bm{\lambda}^{*})$が$0$になる．すなわち，式\eqref{eq:global_sufficient}を満たすとき，強双対性\cite{zheng2012}が成り立つ．■
+［証明］式\eqref{jubun}を満たす$\bm{\lambda}=(\lambda_{0},\lambda_{1},\ldots,\lambda_{a-1})^{\mathrm{T}}\in\mathbb R^{a}_{+}$に対し，式\eqref{cost}と式\eqref{eq:global_dual_reduced}から，$d(\bm{\lambda})=-\frac{1}{2a}\sum_{l=0}^{a-1}\lambda_{l}=h(\widetilde{\bm{w}}^{*})$となる．式\eqref{eq:global_weak_duality}から，$h(\widetilde{\bm{w}})$の値は$d(\bm{\lambda})$の値より小さくならないので，$\widetilde{\bm{w}}^{*}$が式\eqref{eq:global_qcqp_ineq}の問題の最適解となる．また，$\bm{\lambda}$も式\eqref{eq:global_dual}の問題の最適解$\bm{\lambda}^{*}$であり，双対ギャップ$h(\widetilde{\bm{w}}^{*})-d(\bm{\lambda}^{*})$が$0$になる．すなわち，式\eqref{jubun}を満たすとき，強双対性\cite{zheng2012}が成り立つ．■
 
-設計されたTMSE窓の大域的最適性は，定理2.2の十分条件を検証することで調べることができる．リーマン多様体上のニュートン法で得られたTMSE窓は局所解であるため，式\eqref{eq:global_sufficient}の第1式と第2式は満たされる．したがって，第3式の半正定値条件$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}\succeq\bm{O}_{K}$を満たすかどうかを調べればよい．実際には，$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}$の固有値を計算し，その最小固有値が数値誤差の範囲内で$0$以上であるかどうかを確認することで，大域的最適性を検証できる\cite{takahashi2025}．
+設計されたTMSE窓の大域的最適性は，定理2.2の十分条件を検証することで調べることができる．リーマン多様体上のニュートン法で得られたTMSE窓は局所解であるため，式\eqref{jubun}の第1式と第2式は満たされる．したがって，第3式の半正定値条件$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}\succeq\bm{O}_{K}$を満たすかどうかを調べればよい．実際には，$\bm{\Lambda}-\widetilde{\bm{Q}}_{p}$の固有値を計算し，その最小固有値が数値誤差の範囲内で$0$以上であるかどうかを確認することで，大域的最適性を検証できる\cite{takahashi2025}．
 
 \section{TMSE窓の対称性を利用した計算量削減手法}
 第2.3.2節で述べたように，Slepian窓は対称性と正値性を満たすことが知られている．リーマン多様体上のニュートン法で設計されたTMSE窓も，窓の中心を基準に対称になることが知られている\cite{tms}．本節では，その対称性を利用して，窓関数の前半部分のみを計算することで計算量を削減する手法について述べる\cite{takahashi2025}．
@@ -844,9 +851,10 @@ $\bm A$が正則な行列の場合には$\bm A^{\dagger}=\bm A^{-1}$となる．
 \end{equation}
 のように相対誤差の条件に関する不等式が得られる．ここで，右辺の$\kappa_r$は式(3.15)で定義した有効特異値である．式(3.20)からわかるように，$\kappa_r$の値が大きくなるほど推定解の相対誤差も大きくなりやすい．$\kappa_r$の最小値は条件数と同じく1であり，このとき全ての非ゼロ特異値$\sigma_1,\sigma_2,\ldots,\sigma_r$が等しくなる．
 
-次に，$\bm E\neq \bm O_{d\times d}$として，$\bm A$と$\bm b$の両方に摂動が加わる場合について考える．摂動が加わった後の行列$\widetilde{\bm A}$の特異値を降順に$\widetilde{\sigma}_1,\widetilde{\sigma}_1,\ldots,\widetilde{\sigma}_{d}$とすると，Weylの不等式\cite{Stewart1990}
+次に，$\bm E\neq \bm O_{d\times d}$として，$\bm A$と$\bm b$の両方に摂動が加わる場合について考える．摂動が加わった後の行列$\widetilde{\bm A}$の特異値を降順に$\widetilde{\sigma}_1,\widetilde{\sigma}_1,\ldots,\widetilde{\sigma}_{d}$とすると，Weylの不等式\cite{StewartSun1990}
 \begin{equation}
     |\widetilde{\sigma}_j - \sigma_j|\leq \|\bm E\|_\text{op},\hspace{1cm} j=1,2,\ldots,d
+    \label{eq:tsvd_weyl}
 \end{equation}
 が成り立つ．この不等式は，行列に生じた摂動の作用素ノルムが，各特異値の変化量の絶対値の上限となることを示している．
 
@@ -865,12 +873,13 @@ $\text{rank}(\widetilde{\bm A})=\text{rank}(\bm A)=r$として擬似逆行列を
 文献 \cite{Wedin1973} の定理2.1に示されている擬似逆行列の分解に対して，作用素ノルムの三角不等式および劣乗法性を適用することで，摂動前後の擬似逆行列の差の作用素ノルムについて，以下の不等式
 \begin{equation}
     \|\widetilde{\bm A}^\dagger - \bm A^\dagger\|_\text{op}\leq \|\bm E \|_\text{op}\left(\|\widetilde{\bm A}^\dagger \|_\text{op}\|\bm A^\dagger \|_\text{op} +\|\widetilde{\bm A}^\dagger \|_\text{op}^2+\|\bm A^\dagger \|_\text{op}^2 \right)
+    \label{eq:tsvd_pinv_perturbation}
 \end{equation}
 が成り立つ．さらに，式(3.23)を用いると
 \begin{align}
     \frac{\|\widetilde{\bm A}^\dagger - \bm A^\dagger\|_\text{op}}{\|\bm A^\dagger \|_\text{op}}
     &\leq \eta_r\left( \frac{1}{1-\eta_r} + \frac{1}{(1-\eta_r)^2}+1 \right) \\
-    &\leq \frac{3\eta_r}{(1-\eta_r)^2}=\frac{3\kappa_r}{(1-\eta_r)^2}\frac{\|\bm E\|_\text{op}}{\|\bm A \|_\text{op}}
+    &\leq \frac{3\eta_r}{(1-\eta_r)^2}=\frac{3\kappa_r}{(1-\eta_r)^2}\frac{\|\bm E\|_\text{op}}{\|\bm A \|_\text{op}} \label{eq:tsvd_inverse_relative}
 \end{align}
 が得られる．式(3.26)より，$\eta_r$が1に近い場合は上界が大きくなるため，$\eta_r$が1に比べて十分小さいことが重要である．以上の議論を式(3.13)に適用することで，係数行列および右辺ベクトルの諜報に摂動が存在する場合の解の絶対誤差について
 \begin{align}
@@ -1392,7 +1401,7 @@ $\bm H_{\widetilde{\bm w}}$ に対して
 特異値分布に応じて保持する特異値の個数を調整する．
 
 以上より，提案手法では，第 $i$ 反復における
-ニュートン方向を
+更新方向を
 \begin{equation}
     \bm{v}^{(i)}
     =-\bm{H}_{\widetilde{\bm{w}}^{(i)}}^{\tau,\dagger}
@@ -1431,7 +1440,7 @@ $\bm H_{\widetilde{\bm w}}$ に対して
 % \end{equation}
 % と設定する．全特異値が0である行列に対しては，$\tau=0$ となるため，式\eqref{eq:tmse_truncated_sigma}をそのまま適用せず，擬似逆行列を零行列と定義する必要がある．
 
-ここで，$c$ はTSVDを適用するか否かを判定するための閾値であり，$\tau$ はTSVDの適用時に保持する特異値を決定する閾値である．$\sigma_K>0$ の場合，式\eqref{eq:tmse_threshold}によって実際に特異値が打ち切られる条件は
+ここで，$c$ はTSVDを適用するか否かを判定するための閾値であり，$\tau$ はTSVDの適用時に保持する特異値を決定する閾値である．$\sigma_K>0$ の場合，式\eqref{eq:tmse_switch}によって実際に特異値が打ち切られる条件は
 \begin{equation}
     \sigma_K<\tau
     \quad\Longleftrightarrow\quad
@@ -1477,7 +1486,7 @@ $\bm H_{\widetilde{\bm w}}$ に対して
 本章では，提案手法の有効性を検証するための数値実験の設計について述べる．第4.1節では第3章で示した提案アルゴリズムでTMSE窓を設計した結果について述べる．その後，第4.2節ではメインローブ幅の設計間隔を変えた場合の結果について述べる．
 \section{提案アルゴリズムによるTMSE窓の設計時の数値安定性の検証}
 \subsection{実験内容}
-窓長を$K=2^9,2^{10},2^{11},2^{12}$，シフト量を$a=K/8,K/4,K/2$とし，メインローブ幅を$p=1/K,2/K,\ldots,(K-1)/K$のように拡大させながらTMSE窓を設計する．提案手法における条件数の判定閾値および特異値の打ち切り閾値は$c=10^{7}$，$\tau=\sigma_{1}\times10^{-10}$とする．提案手法の数値安定性に関する検証を行うため，提案手法による設計の際にはリーマン勾配のノルムに基づく終了条件は用いず，すべての実験条件に対して反復回数を100回に固定する．これにより，反復を100回継続した際の窓関数の数値的な挙動について検討する．
+窓長を$K=2^9,2^{10},2^{11}$，シフト量を$a=K/8,K/4,K/2$とし，メインローブ幅を$p=1/K,2/K,\ldots,(K-1)/K$のように拡大させながらTMSE窓を設計する．提案手法における条件数の判定閾値および特異値の打ち切り閾値は$c=10^{7}$，$\tau=\sigma_{1}\times10^{-10}$とする．提案手法の数値安定性に関する検証を行うため，提案手法による設計の際にはリーマン勾配のノルムに基づく終了条件は用いず，すべての実験条件に対して反復回数を100回に固定する．これにより，反復を100回継続した際の窓関数の数値的な挙動について検討する．
 
 \subsection{実験結果}
 \subsection*{$K=512$の場合}
@@ -1487,13 +1496,13 @@ $\bm H_{\widetilde{\bm w}}$ に対して
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\linewidth]{fig/kizon.png}
-    \caption{既存手法で設計したTMSE窓の形状(左)と周波数応答(右)}
+    \caption{従来手法で設計したTMSE窓の形状と周波数応答}
     \label{fig:kizon}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\linewidth]{fig/propose1.png}
-    \caption{提案手法による設計結果}
+    \caption{提案手法で設計したTMSE窓の形状と周波数応答}
     \label{fig:propose1}
 \end{figure}
 \subsubsection*{$K=1024,2048$の場合}
@@ -1503,21 +1512,26 @@ $\bm H_{\widetilde{\bm w}}$ に対して
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\linewidth]{fig/propose2.png}
-    \caption{提案手法による設計結果}
+    \caption{提案手法で設計したTMSE窓の形状と周波数応答}
     \label{fig:propose2}
 \end{figure}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\linewidth]{fig/propose3.png}
-    \caption{提案手法による設計結果}
+    \caption{提案手法で設計したTMSE窓の形状と周波数応答}
     \label{fig:propose3}
 \end{figure}
 
+以上の結果から，従来手法ではメインローブ幅の増大に伴って更新方向の計算が不安定化し，窓形状の歪みとサイドローブの増大という形で設計品質が低下するのに対して，提案手法では微小特異値に対応する成分を打ち切ることでその影響を抑え，広い範囲のメインローブ幅に対して自然な形状のTMSE窓を設計できることが確認できた．これは第3章で述べた，リーマンヘシアンの数値的なランク落ちが不安定化の原因であり，TSVDによる擬似逆演算が誤差増幅を抑制するという考察と整合する．
+
+なお，本実験では反復回数を100回に固定し，設計された窓の形状と周波数応答によって安定性を評価した．サイドローブエネルギーや目的関数値による定量的な比較については，今後の課題とする．
+
 \section{メインローブ幅の設計間隔が結果に及ぼす影響の検証}
 \subsection{実験内容}
-\subsection{実験結果}
+第4.1節の実験では，メインローブ幅を$p=1/K$から$1/K$刻みで拡大させながらTMSE窓を設計した．このようにメインローブ幅を少しずつ変える場合には，前のメインローブ幅で得られた窓を次の設計の初期値として利用できるため，設計間隔の大きさが結果に影響する可能性がある．本節では，メインローブ幅の設計間隔$\Delta p$を変えた場合に，設計されるTMSE窓の形状と周波数応答がどのように変化するかを検証する．窓長，シフト量，条件数の判定閾値，特異値の打ち切り閾値および反復回数は，第4.1節と同じ設定を用いる．【要記入：検証した$\Delta p$の値と，初期値の与え方】
 
-考察は、「研究の背景」及び「目的」において提起した問題に正しく答えるようにする。得られた結果は満足すべきものだったか？不満があるならその理由はなにか？解決できそうなのか？また、「大きい理由」にも言及する。本研究によりどのような課題が見つかったかを書き、この分野における「研究の流れ」においてのような位置づけにあるかを説明した上で、今後、どのような発展の方向があるかについて書く。
+\subsection{実験結果}
+【要記入：設計間隔ごとの結果図と，形状・サイドローブへの影響の記述】
 
 \begin{figure}[tb]
     \centering
