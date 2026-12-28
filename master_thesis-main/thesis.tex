@@ -63,18 +63,16 @@ captionpos=t
 
 % 和文要旨
 \japaneseabstract{%
-象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。
+短時間フーリエ変換（STFT）では，窓関数の選択が時間周波数表現の性質を大きく左右する．完全再構成を保証するタイト窓のうち，サイドローブエネルギーを最小化するTMSE（Tight Minimum Sidelobe Energy）窓は，Oblique多様体上の最適化問題として定式化され，リーマン多様体上のニュートン法によって設計される．しかし，メインローブ幅が大きい場合には，更新方向の計算に現れるリーマンヘシアンの条件数が増大して数値的にランク落ちし，設計される窓の形状の歪みやサイドローブの増大といった品質低下が生じ得る．
 
-象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。象の卵はおいしいぞう。
+本論文では，この数値不安定性に対する安定化手法として，条件数に基づく判定と打ち切り特異値分解（TSVD）を組み合わせた更新方向の計算方法を提案する．リーマンヘシアンの条件数が閾値を超えた場合に，逆行列をTSVDに基づく擬似逆行列に置き換え，微小特異値に対応する成分を打ち切ることで，誤差の増幅を抑えた更新方向を求める．あわせて，線形方程式の解を求める際の条件数と数値誤差の関係，およびTSVDによる数値安定化の原理を整理し，提案手法の仕組みを摂動解析の観点から考察する．数値実験では，窓長$K=512$の場合，従来手法ではメインローブ幅を大きくすると$p=27/K$までに窓形状の歪みとサイドローブの増大が生じたのに対して，提案手法では$p=511/K$まで自然な形状と低いサイドローブを維持した窓が得られた．窓長$K=1024,2048$の場合にも，提案手法によりメインローブ幅を最後まで拡大して設計できることを確認した．
 }
 
 % 英文要旨
 \englishabstract{%
-Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious.
+In the short-time Fourier transform (STFT), the choice of window function strongly affects the properties of the time-frequency representation. Among tight windows, which guarantee perfect reconstruction, the tight minimum sidelobe energy (TMSE) window is formulated as an optimization problem on the oblique manifold and designed by Newton's method on Riemannian manifolds. However, when the mainlobe width is large, the condition number of the Riemannian Hessian appearing in the computation of the update direction can grow large and the matrix can become numerically rank-deficient, which may degrade the quality of the designed window through distortion of its shape and an increase in sidelobe energy.
 
-Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious.
-
-Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious. Elephant eggs are so delicious.
+In this thesis, we propose a stabilization method for this numerical instability that combines a condition-number-based criterion with the truncated singular value decomposition (TSVD) in computing the update direction. When the condition number of the Riemannian Hessian exceeds a threshold, the inverse is replaced by a pseudoinverse based on TSVD, truncating components corresponding to small singular values so that the amplification of errors is suppressed. We also review the relation between condition numbers and numerical errors in solving linear equations and the principle of stabilization by TSVD, and discuss the mechanism of the proposed method from the viewpoint of perturbation analysis. In numerical experiments with window length $K=512$, the conventional method produced distorted windows with increased sidelobes by $p=27/K$ as the mainlobe width increased, whereas the proposed method yielded windows with a natural shape and low sidelobes up to $p=511/K$. For $K=1024$ and $2048$ as well, the proposed method successfully designed windows up to the largest mainlobe width.
 }
 
 \begin{document}
@@ -1545,7 +1543,20 @@ $\bm H_{\widetilde{\bm w}}$ に対して
 
 \chapter{まとめ}
 \section{結論}
+
+本論文では，短時間フーリエ変換（STFT）におけるタイト窓のうち，サイドローブエネルギーを最小化するTMSE（Tight Minimum Sidelobe Energy）窓の設計について，更新方向の計算に現れる数値不安定性の抑制を目的として検討を行った．
+
+第2章では，TMSE窓設計の基礎として，タイト窓とTMSE窓の設計法を整理し，あわせて設計された窓が大域的最適解であるための十分条件と，対称性を利用した計算量削減手法を示した．これにより，TMSE窓設計がOblique多様体上の最適化問題として定式化され，リーマン多様体上のニュートン法によって解かれること，およびその解の最適性と計算コストに関する性質を確認した．
+
+第3章では，まず線形方程式の解を求める際の条件数と数値誤差の関係，および打ち切り特異値分解（TSVD）による数値安定化の原理を整理した．条件数が大きい行列を含む線形方程式では，丸め誤差などの微小な摂動が微小特異値に対応する成分において増幅され，解に大きな誤差が含まれ得る．TSVDは，そのような成分を打ち切ることで誤差の増幅を抑える手法である．次に，従来のTMSE窓設計では，メインローブ幅を表すパラメータ$p$が大きくなるにつれて窓形状の歪みやサイドローブの増大が生じ，その原因がリーマンヘシアンの数値的なランク落ちと，その逆行列の不安定性にあることを示した．これに対して，条件数に基づく判定とTSVDを組み合わせて更新方向を計算する提案アルゴリズムを示し，微小特異値に対応する成分を打ち切ることで，誤差の増幅を抑えながら窓の更新を継続できることを述べた．
+
+第4章では，数値実験により従来手法と提案手法を比較した．窓長$K=512$，シフト量$a=K/8,K/4,K/2$の場合，従来手法ではいずれのシフト量においても，メインローブ幅を大きくすると$p=27/K$までに窓形状の歪みとサイドローブの増大が生じたのに対して，提案手法では$p=511/K$まで自然な形状と低いサイドローブを維持した窓が得られた．窓長$K=1024,2048$の場合にも，提案手法によりメインローブ幅を最後まで拡大して設計できることを確認した．
+
+以上の結果から，TMSE窓設計における品質低下は，タイト性の喪失ではなく，更新方向の計算過程における条件数の増大に伴う誤差増幅に起因するものであり，TSVDによる打ち切りはその抑制に有効な手段であると考えられる．
+
 \section{今後の展望}
+
+今後の課題としては，まず，サイドローブエネルギーや目的関数値による定量的な比較が挙げられる．本論文の数値実験では反復回数を100回に固定し，設計された窓の形状と周波数応答によって安定性を評価したため，提案手法が到達する目的関数値や収束の速さに与える影響を定量的に評価することが望まれる．また，打ち切りは本来の更新方向の一部を切り捨てる操作でもあるため，条件数の判定閾値および特異値の打ち切り閾値の選び方に対する感度の検証と，閾値の適応的な決定方法の検討が必要である．さらに，より大きな窓長や異なるシフト量に対する提案手法の適用範囲の確認，および設計されたTMSE窓を用いた実際の信号解析における有効性の検証も今後の課題である．
 
 \chapter*{謝辞}
 
